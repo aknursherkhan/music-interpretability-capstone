@@ -1,0 +1,120 @@
+_target_: sae_components.musicgen_saeconfig.MusicGenSAERunnerConfig
+
+# Data Generating Function (Model, Training Distribution)
+model_name: ${model.path}
+model_class_name: HookedTransformer
+hook_name: hook_layers.${saeconfig.hook_layer}
+hook_layer: 21
+hook_head_index: null
+dataset_path: ${dataset.dataset_path}
+dataset_trust_remote_code: true
+streaming: ${dataset.streaming}
+is_dataset_tokenized: true
+context_size: ${dataset.context_size}
+use_cached_activations: false
+cached_activations_path: null # Defaults to "activations/{data set}/{model}/{full_hook_name}_{hook_point_head_index}"
+
+duration: ${dataset.duration}
+module_name: ""
+
+# SAE Parameters
+architecture: standard
+d_in: ${model.d_model}
+d_sae: null
+b_dec_init_method: geometric_median
+expansion_factor: 4 # defaults to 4 if d_sae and expansion_factor is None
+activation_fn: topk  # relu, tanh-relu, topk
+activation_fn_kwargs:
+  k: 32 # for topk
+normalize_sae_decoder: true
+noise_scale: 0.0
+from_pretrained_path: null
+apply_b_dec_to_input: true
+decoder_orthogonal_init: false
+decoder_heuristic_init: false
+init_encoder_as_decoder_transpose: false
+
+# Activation Store Parameters
+n_batches_in_buffer: 2
+training_tokens: null # Should be computed at runtime normally
+finetuning_tokens: 0
+store_batch_size_prompts: 32
+train_batch_size_tokens: 32
+normalize_activations: none  # none, expected_average_only_in (Anthropic April Update), constant_norm_rescale (Anthropic Feb Update)
+seqpos_slice:
+  - null
+
+# Misc
+device: cuda
+act_store_device: with_model  # will be set by post init if with_model
+seed: ${system.seed}
+dtype: float32  # type: ignore #
+prepend_bos: true
+
+# JumpReLU Parameters
+jumprelu_init_threshold: 0.001
+jumprelu_bandwidth: 0.001
+
+# Performance - see compilation section of lm_runner.py for info
+autocast: false # autocast to autocast_dtype during training
+autocast_lm: false # autocast lm during activation fetching
+compile_llm: false # use torch.compile on the LLM
+llm_compilation_mode: null # which torch.compile mode to use
+compile_sae: false # use torch.compile on the SAE
+sae_compilation_mode: null
+
+# Training Parameters
+mse_loss_normalization: null
+l1_coefficient: 1e-3
+lp_norm: 1
+scale_sparsity_penalty_by_decoder_norm: false
+l1_warm_up_steps: 0
+
+## Adam
+adam_beta1: 0
+adam_beta2: 0.999
+
+# Evals
+n_eval_batches: 10
+eval_batch_size_prompts: null # useful if evals cause OOM
+
+## Learning Rate Schedule
+lr: 0.0003
+lr_scheduler_name: constant # constant, cosineannealing, cosineannealingwarmrestarts
+lr_warm_up_steps: 0
+lr_end: null # only used for cosine annealing, default is lr / 10
+lr_decay_steps: 0
+n_restart_cycles: 1 # used only for cosineannealingwarmrestarts
+
+## FineTuning
+finetuning_method: null # scale, decoder or unrotated_decoder
+
+# Resampling protocol args
+use_ghost_grads: false
+feature_sampling_window: 2000
+feature_sampling_method: anthropic # None or Anthropic
+resample_batches: 32
+feature_reinit_scale: 0.2
+dead_feature_window: 1000  # unless this window is larger feature sampling,
+dead_feature_estimation_method: no_fire
+dead_feature_threshold: 0.00000001
+
+# WANDB
+log_to_wandb: true
+log_activations_store_to_wandb: false
+log_optimizer_state_to_wandb: false
+wandb_project: mg-sae
+wandb_id: null
+run_name: null
+wandb_entity: null
+wandb_log_frequency: 10
+eval_every_n_wandb_logs: 1000000000
+
+# Misc
+resume: false
+n_checkpoints: 1
+checkpoint_path: checkpoints
+verbose: true
+model_kwargs: {}
+model_from_pretrained_kwargs:
+  center_writing_weights: false

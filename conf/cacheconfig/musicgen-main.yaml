@@ -1,0 +1,37 @@
+_target_: sae_lens.config.CacheActivationsRunnerConfig
+
+dataset_path: ${saeconfig.dataset_path}
+model_name: ${saeconfig.model_name}
+model_batch_size: 32
+hook_name: ${saeconfig.hook_name}
+hook_layer: ${saeconfig.hook_layer}
+d_in: ${saeconfig.d_in}
+training_tokens: ${saeconfig.training_tokens}
+
+context_size: ${saeconfig.context_size}
+model_class_name: HookedTransformer
+new_cached_activations_path: null # Defaults to "activations/{dataset}/{model}/{full_hook_name}_{hook_head_index}"
+shuffle: true
+seed: ${saeconfig.seed}
+dtype: ${saeconfig.dtype}
+device: ${saeconfig.device}
+buffer_size_gb: 2.0  # HF datasets writer has problems with shards > 2GB
+
+# Huggingface Integration
+hf_repo_id: null
+hf_num_shards: null
+hf_revision: main
+hf_is_private_repo: false
+
+# Model
+model_kwargs: ${saeconfig.model_kwargs}
+model_from_pretrained_kwargs: ${saeconfig.model_from_pretrained_kwargs}
+compile_llm: ${saeconfig.compile_llm}
+llm_compilation_mode: ${saeconfig.llm_compilation_mode}
+
+# Activation Store
+prepend_bos: ${saeconfig.prepend_bos}
+seqpos_slice: ${saeconfig.seqpos_slice}
+streaming: ${saeconfig.streaming}
+autocast_lm: ${saeconfig.autocast_lm}
+dataset_trust_remote_code: true

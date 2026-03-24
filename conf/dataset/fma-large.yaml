@@ -1,0 +1,6 @@
+dataset_path: benjamin-paine/free-music-archive-large
+cache_dir: ${general.cache_dir}
+n_samples: 105024
+streaming: false
+context_size: 1501
+duration: 30

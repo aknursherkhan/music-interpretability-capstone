@@ -1,0 +1,44 @@
+##################
+# Defaults
+##################
+
+defaults:
+  - dataset: fma-small
+  - model: musicgen-small
+  - saeconfig: musicgen-main
+  - cacheconfig: musicgen-main
+  - _self_
+
+#######################
+# General Settings
+#######################
+
+general:
+  # Directory to log results
+  log_dir: ${hydra:runtime.cwd}/logs
+  # Cache directory for datasets
+  cache_dir: ${oc.env:HOME}/.cache/huggingface/datasets
+
+#######################
+# Evaluation Settings
+#######################
+
+evaluation:
+  # Directory from which to load checkpoints
+  checkpoints_dir: ${hydra:runtime.cwd}/checkpoints
+  # Number of workers for data loading
+  num_workers: 8
+  # Batch size for evaluation
+  batch_size: 16
+  # Split to evaluate on
+  split: validation
+
+######################
+# System Settings
+######################
+
+system:
+  # Random seed for reproducibility
+  seed: 42
+  # Device to run the model on
+  device: cuda

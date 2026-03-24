@@ -1,0 +1,6 @@
+dataset_path: ManzhenWei/MusicSet
+cache_dir: ${general.cache_dir}
+n_samples: 126093
+streaming: false
+context_size: 501
+duration: 10
