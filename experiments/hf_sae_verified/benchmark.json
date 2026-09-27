@@ -1,0 +1,26 @@
+{
+  "cpu_full_decoder_s": 0.7927912919985829,
+  "cpu_12_block_s": 0.18389254200155847,
+  "truncation_max_abs_error": {
+    "layer6": 0.0,
+    "layer12": 0.0
+  },
+  "mps_available": true,
+  "note": "CPU EnCodec; timings synchronized; first call separated from warmed timings",
+  "mps_4s_decoder_seconds": [
+    3.698381291003898,
+    0.08718850000150269,
+    0.08341991699853679,
+    0.0811067080067005
+  ],
+  "mps_cpu_relative_rmse": {
+    "layer6": 4.592623383814498e-07,
+    "layer12": 5.959853410786309e-07
+  },
+  "cpu_encode_10s_s": 0.854460750000726,
+  "mps_10s_decoder_seconds": [
+    1.344500250001147,
+    0.19111737500497838,
+    0.18926783299684757
+  ]
+}

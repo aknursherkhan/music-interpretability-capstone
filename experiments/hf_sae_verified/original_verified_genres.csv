@@ -1,0 +1,76 @@
+track_id,genre_top,artist_id,old_genre_labels
+005006,Rock,1075,"['Punk', 'Garage']"
+004080,International,1134,['Latin America']
+010458,Folk,2492,['Folk']
+003722,Rock,876,"['Noise-Rock', 'Psych-Rock']"
+001683,International,1259,['International']
+006363,International,1836,"['International', 'Middle East', 'Balkan']"
+000690,Rock,137,['Rock']
+001929,Experimental,314,['Avant-Garde']
+001661,Pop,269,['Pop']
+007379,Experimental,10,"['Audio Collage', 'Experimental']"
+007527,Pop,1939,['Pop']
+005171,Folk,1625,['Folk']
+003913,Folk,559,['Folk']
+001704,Folk,278,['Folk']
+000615,Experimental,126,['Electroacoustic']
+010693,Hip-Hop,2631,['Hip-Hop']
+003537,Pop,610,['Experimental Pop']
+000714,Folk,143,['Folk']
+000890,Folk,168,['Free-Folk']
+009918,Experimental,1232,"['Audio Collage', 'Noise', 'Experimental']"
+007488,Hip-Hop,1953,['Hip-Hop']
+003920,Folk,851,['Folk']
+011671,International,2795,['Latin America']
+000825,Rock,156,"['Rock', 'Loud-Rock', 'Psych-Rock', 'Indie-Rock']"
+008259,Folk,698,['Folk']
+006783,Folk,1346,['Folk']
+011779,Hip-Hop,3089,['Hip-Hop']
+006407,Folk,1061,['Psych-Folk']
+001277,Experimental,222,['Audio Collage']
+001427,Rock,240,['Rock']
+011239,Experimental,2240,"['Avant-Garde', 'Noise', 'Experimental']"
+010186,International,2419,['Reggae - Dub']
+008372,Experimental,120,['Audio Collage']
+006674,Experimental,1771,['Noise']
+006854,Folk,1615,['Folk']
+001259,Experimental,163,['Noise']
+000821,Pop,155,['Pop']
+010447,Folk,77,['Folk']
+000676,Hip-Hop,136,['Hip-Hop']
+004037,Folk,1622,['Singer-Songwriter']
+000002,Hip-Hop,1,['Hip-Hop']
+004779,Rock,823,['Rock']
+004684,Hip-Hop,618,['Hip-Hop']
+006443,Hip-Hop,706,['Hip-Hop']
+003840,Rock,190,['Rock']
+006342,International,1837,"['International', 'Middle East']"
+000705,International,140,['Latin America']
+001193,Folk,215,['Folk']
+005879,Folk,308,['Freak-Folk']
+003775,International,932,"['Latin America', 'Polka']"
+009560,Rock,1917,['Rock']
+000256,Rock,81,['Metal']
+004799,Rock,834,['Rock']
+010535,Experimental,2580,['Unclassifiable']
+003707,Folk,844,['Folk']
+004838,Rock,1119,['Rock']
+004849,International,911,['Middle East']
+000666,International,135,['Reggae - Dub']
+002097,Folk,153,['Folk']
+006382,International,1832,"['International', 'Balkan']"
+000998,Experimental,177,['Noise']
+009511,Rock,1222,"['Psych-Rock', 'Garage']"
+008056,Rock,651,['Garage']
+001883,Rock,304,['Rock']
+003598,Folk,127,['Folk']
+005940,Folk,1797,['Singer-Songwriter']
+006609,Hip-Hop,1882,['Hip-Hop']
+010527,Experimental,2532,['Unclassifiable']
+009152,Experimental,2247,"['Avant-Garde', 'Noise', 'Experimental']"
+011206,Electronic,2888,['IDM']
+010673,Rock,2630,['Industrial']
+007011,Electronic,1907,['Electronic']
+011333,Experimental,1048,['Experimental']
+006463,Folk,458,['Folk']
+006390,International,1834,"['International', 'Balkan', 'Europe']"

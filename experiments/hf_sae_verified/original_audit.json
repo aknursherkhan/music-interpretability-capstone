@@ -1,0 +1,29 @@
+{
+  "tracks": 75,
+  "vectors": 14775,
+  "train_tracks": 60,
+  "validation_tracks": 15,
+  "checkpoint_epoch": 60,
+  "reproduced_validation_mse": 0.6163548827171326,
+  "reported_validation_mse": 0.6163618575094517,
+  "official_artist_overlap": [],
+  "normalization_training_only": true,
+  "genre_top_counts": {
+    "Folk": 20,
+    "Rock": 15,
+    "Experimental": 14,
+    "International": 12,
+    "Hip-Hop": 8,
+    "Pop": 4,
+    "Electronic": 2
+  },
+  "defects": [
+    "One-shard convenience sample",
+    "Only 15 validation tracks; no untouched test",
+    "Four-second excerpts; only five minutes total",
+    "No genre probe or reconstruction baseline beyond mean",
+    "Exploratory top features selected using all clips",
+    "CPU-only availability was sandbox-dependent, not a hardware limitation",
+    "Activation extraction and SAE formulation verified as reasonable adaptation; no fabrication found"
+  ]
+}
