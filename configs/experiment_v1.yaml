@@ -1,0 +1,80 @@
+experiment:
+  name: experiment_v1
+  status: frozen_before_full_extraction
+  frozen_before_main_sae_comparisons: true
+
+dataset:
+  name: fma-small
+  expected_metadata_tracks: 8000
+  split_policy:
+    source: official_fma
+    preserve_original_splits: true
+    train_split: training
+    validation_split: validation
+    test_split: test
+
+audio:
+  duration_seconds: 30.0
+  start_seconds: 0.0
+  channels: mono
+  sample_rate_hz: 32000
+  expected_samples: 960000
+  short_track_policy:
+    action: zero_pad
+    target_duration_seconds: 30.0
+  long_track_policy:
+    action: crop
+    start_seconds: 0.0
+    target_duration_seconds: 30.0
+
+model:
+  implementation: audiocraft
+  model_name: facebook/musicgen-small
+  hooked_wrapper:
+    class_name: HookedMusicGen
+    source_repository: PapayaResearch/musicdiscovery
+    upstream_commit: a378cbb264f409c5b79413e78e7f2f10f19a45dc
+  conditioning: unconditional
+
+activations:
+  layers:
+    - paper_layer: 2
+      hook_name: hook_layers.1
+    - paper_layer: 6
+      hook_name: hook_layers.5
+    - paper_layer: 12
+      hook_name: hook_layers.11
+    - paper_layer: 18
+      hook_name: hook_layers.17
+    - paper_layer: 22
+      hook_name: hook_layers.21
+  hidden_width: 1024
+  expected_sequence_length: 1501
+  compute_dtype: float32
+  storage_dtype: float16
+
+storage:
+  format: npz
+  compressed: false
+  atomic_writes: true
+  resume:
+    validate_existing_artifacts: true
+    require_matching_protocol_and_provenance: true
+    skip_only_complete_valid_tracks: true
+
+validation:
+  require_finite_audio: true
+  require_finite_activations: true
+  require_finite_stored_activations: true
+  require_audio_shape: true
+  require_activation_shape: true
+  expected_activation_shape_per_layer: [1501, 1024]
+  require_all_requested_layers: true
+  require_storage_dtype: true
+
+failures:
+  record_failures: true
+  record_track_id_split_stage_and_reason: true
+  exclude_failed_tracks_from_primary_analysis: true
+  replace_failed_tracks: false
+  preserve_original_split_assignments: true
