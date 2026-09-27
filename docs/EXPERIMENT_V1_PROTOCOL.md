@@ -52,7 +52,11 @@ The expected hidden width is 1,024 and the expected sequence length is 1,501. Ea
 
 ## Precision and validation
 
-Compute model activations in float32 and store them in float16. Check that audio and computed activations are finite, that all requested layers are present, and that each activation array has the expected shape. After conversion to float16, check finiteness again to catch overflow and verify the stored dtype. Reject artifacts that fail these checks and record the failure.
+Model computation follows the pinned authors’ `HookedMusicGen` with CUDA autocast / mixed precision enabled. This does not assign a single dtype to every internal operation. Hook outputs observed under the validated setup are float32; validate this dtype and shape `(1, 1501, 1024)` before removing the batch dimension and converting to float16 for persistent storage. Check that audio and computed activations are finite, that all requested layers are present, and that each activation array has the expected shape. After conversion to float16, check finiteness again to catch overflow and verify the stored dtype. Reject artifacts that fail these checks and record the failure.
+
+### Protocol amendment — compute precision
+
+Before any full-dataset extraction, inspection of the pinned wrapper showed that `torch.amp.autocast("cuda")` is enabled. This amendment replaces the earlier, overly broad `compute_dtype: float32` claim with separate compute-mode, observed hook-output dtype, and storage-dtype fields. Keep the authors’ autocast behavior unchanged; do not force full float32 computation. The earlier one-track and 10-track feasibility benchmarks already used this wrapper behavior, so their timing and memory results remain representative and do not need to be discarded. The finished production extractor still requires a 10-track integration smoke run. Every other frozen choice is unchanged.
 
 ## Persistence and resumability
 

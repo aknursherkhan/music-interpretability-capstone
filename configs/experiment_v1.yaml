@@ -50,7 +50,8 @@ activations:
       hook_name: hook_layers.21
   hidden_width: 1024
   expected_sequence_length: 1501
-  compute_dtype: float32
+  compute_mode: authors_cuda_autocast_mixed_precision
+  observed_hook_output_dtype: float32
   storage_dtype: float16
 
 storage:
