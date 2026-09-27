@@ -169,3 +169,34 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# Capstone portable workflow (2026-09-27)
+.venv-capstone/
+.env.*
+!.env.example
+capstone.local.sh
+*.pem
+*.key
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.npy
+*.npz
+*.parquet
+*.zip
+*.tar
+activations/
+datasets/
+runs/
+model-cache/
+/experiments/hf_sae_verified/run
+/experiments/hf_sae_verified/tracks.csv
+/experiments/hf_sae_verified/genres.csv
+/experiments/hf_sae_verified/fma_metadata/

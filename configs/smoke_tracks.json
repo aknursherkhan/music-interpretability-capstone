@@ -1,0 +1,75 @@
+{
+  "purpose": "Engineering smoke test only; ten previously exposed official training tracks. No research estimates.",
+  "tracks": [
+    {
+      "track_id": "000005",
+      "split": "train",
+      "artist_id": 1,
+      "genre_top": "Hip-Hop",
+      "source_audio_sha256": "b7cbb36c72c887574089105f87739c0745c0fe6b75ac3b16c8763e1902972cc2"
+    },
+    {
+      "track_id": "000141",
+      "split": "train",
+      "artist_id": 54,
+      "genre_top": "Folk",
+      "source_audio_sha256": "714b1bc525b716d6071302d7459fd2a768d038e7467f2ce915e7a3fc7d7d0e1a"
+    },
+    {
+      "track_id": "000197",
+      "split": "train",
+      "artist_id": 127,
+      "genre_top": "Folk",
+      "source_audio_sha256": "13558e854da5438b0be3b53571179a43ca271509d1b6e741e6e755ce4b8846d0"
+    },
+    {
+      "track_id": "000368",
+      "split": "train",
+      "artist_id": 84,
+      "genre_top": "Rock",
+      "source_audio_sha256": "191ff2495adcef0ba945ea0a5c9802c1ea7201aae881b5af6a17687babbd2912"
+    },
+    {
+      "track_id": "000667",
+      "split": "train",
+      "artist_id": 135,
+      "genre_top": "International",
+      "source_audio_sha256": "8695e5b2800ea5d4ebed7bc6b99c1c8bed0ce057cc55b3c7f4244b0aa1cb9891"
+    },
+    {
+      "track_id": "000695",
+      "split": "train",
+      "artist_id": 138,
+      "genre_top": "Hip-Hop",
+      "source_audio_sha256": "d839c49f62c34796f70a08896ea1d00453f3ecdb51e29fdf8a0567da7cbb9971"
+    },
+    {
+      "track_id": "000716",
+      "split": "train",
+      "artist_id": 143,
+      "genre_top": "Folk",
+      "source_audio_sha256": "c398daddb2a59d4ea96f6e6de0f14e61477927bd5efcfd2fb101502c8d8302e3"
+    },
+    {
+      "track_id": "001082",
+      "split": "train",
+      "artist_id": 199,
+      "genre_top": "International",
+      "source_audio_sha256": "62867195b035492489125b29f0ea93076cd9cdaf19f828a5036737a4be420018"
+    },
+    {
+      "track_id": "001083",
+      "split": "train",
+      "artist_id": 200,
+      "genre_top": "Experimental",
+      "source_audio_sha256": "d720711d1309b1d2c9022370e038b4153e8f4ccf7673f29d11484a17d4186d89"
+    },
+    {
+      "track_id": "001102",
+      "split": "train",
+      "artist_id": 203,
+      "genre_top": "Rock",
+      "source_audio_sha256": "8a71387786b3376a3cc154d648b9c374928aa8cf5417fa0f7be3bc0bd76396d7"
+    }
+  ]
+}

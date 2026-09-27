@@ -1,3 +1,5 @@
+> **Capstone Mac + Colab setup:** start with [the setup guide](docs/CAPSTONE_SETUP.md). The new runner is limited to ten tracks. Historical experiments and outputs are preserved.
+
 # Discovering and Steering Interpretable Concepts in Large Generative Music Models
 
 ![Python version](https://img.shields.io/badge/python-3.10-blue)
