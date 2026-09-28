@@ -71,3 +71,7 @@ On resumption, skip a track only after checking that its existing artifact is co
 Earlier Hugging Face experiments are preliminary work and are not part of the primary Experiment V1 results. Their source, outputs, and reports remain historical process documentation, archived at `hf-preliminary`. Existing Hugging Face activation caches must not be presented as AudioCraft Experiment V1 extractions or mixed into its primary SAE comparisons.
 
 The freeze adds only the new configuration and this protocol document on `audiocraft-v1`. It does not alter the archived experiments or `main`.
+
+Production extraction CLI usage, output layout, ledger contents, resume checks,
+and the operational definition of a `COMPLETE` artifact are documented in
+[`EXPERIMENT_V1_EXTRACTION.md`](./EXPERIMENT_V1_EXTRACTION.md).
