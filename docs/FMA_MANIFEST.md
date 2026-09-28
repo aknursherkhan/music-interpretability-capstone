@@ -1,4 +1,4 @@
-# Official FMA-small manifest
+# Official FMA subset manifests
 
 ## Inspection and provenance
 
@@ -34,6 +34,47 @@ The builder records the input fingerprint and whether it matches that copy.
 A different CSV must still satisfy strict population/schema checks; review its
 provenance before treating it as the same dataset release.
 
+### FMA-medium metadata audit (2026-09-29)
+
+The same local CSV above was read in full and its SHA-256 matched the reviewed
+fingerprint. Its 106,574 rows have exclusive subset labels: 8,000 `small`,
+17,000 `medium`, and 81,574 `large`. Following the
+[official nested-subset selection](https://github.com/mdeff/fma/blob/master/usage.ipynb),
+medium membership is **`set.subset` in `{small, medium}`**, giving the nominal
+**25,000 tracks**. Selecting only rows labeled `medium` would omit 8,000 tracks.
+Membership and split labels come from each metadata row; expected counts are
+release validation invariants, never instructions to sample or reassign tracks.
+
+| Official split | Tracks | Unique artist IDs |
+| --- | ---: | ---: |
+| training | 19,922 | 4,499 |
+| validation | 2,505 | 531 |
+| test | 2,573 | 515 |
+| Total | 25,000 | 5,545 |
+
+Pairwise artist-ID intersections: training/validation **0**, training/test **0**,
+validation/test **0**. Every selected row has an artist ID and top genre.
+Artist separation is measured by catalog ID; it does not establish that aliases
+or collaborations cannot link artists across splits.
+
+Expected audio identity is `fma_medium.zip`, member
+`fma_medium/NNN/NNNNNN.mp3`. The official release lists its archive SHA-1 as
+`c67b69ea232021025fca9231fc1c7c1a063ab50b`. This audit did not download or inspect
+that archive, check audio paths, or decode audio. **Audio-present, missing,
+corrupt, and decode-success counts are unknown**, not zero. All 25,000 manifest
+rows remain `download_status=not_checked`, `decode_status=not_attempted`, and
+`validation_status=not_checked`, with null audio hashes and measured properties.
+Metadata durations do not prove the duration of distributed clips. CSV and
+builder SHA-256 hashes identify the inputs/code; snapshot filenames hash the
+serialized output. Archive URLs/member paths express expected provenance, not
+verified local audio availability or archive authenticity.
+
+The minimal input is the official `fma_metadata/tracks.csv` (this copy is
+260,414,445 bytes, approximately 248 MiB). If absent, supply that file from the
+[official metadata archive](https://os.unil.cloud.switch.ch/fma/fma_metadata.zip)
+(342 MiB compressed according to the release); no audio archive, features table,
+or genre table is needed for this audit. The tool never downloads inputs.
+
 ### Reuse decisions
 
 - Retain the official two-level header interpretation, numeric track IDs,
@@ -63,16 +104,24 @@ From the repository root (Python 3.10; existing locked environment):
 
 ```sh
 .venv-capstone/bin/python -m capstone.fma_manifest \
+  --subset medium \
   --metadata experiments/hf_sae_verified/tracks.csv \
   --output-dir /absolute/path/outside-repo/manifests
 ```
 
-Inventory an already unpacked archive by passing its **`fma_small` directory**:
+Use `--subset small` for the original small inventory. Omitting `--subset`
+also retains small behavior. The Python functions `load_population`,
+`validate_rows`, and `build_manifest` accept the same keyword (`subset="small"`
+by default). Supported selections are `small` and `medium`; `large` is not
+exposed because its metadata requirements need separate validation.
+
+Inventory an already unpacked archive by passing its **`fma_medium` directory**:
 
 ```sh
 .venv-capstone/bin/python -m capstone.fma_manifest \
+  --subset medium \
   --metadata /absolute/path/fma_metadata/tracks.csv \
-  --audio-root /absolute/path/fma_small \
+  --audio-root /absolute/path/fma_medium \
   --decode \
   --output-dir /absolute/path/manifests
 ```
@@ -86,12 +135,12 @@ Missing decoder dependencies abort the run instead of marking every track bad.
 
 ## Colab
 
-Check out `audiocraft-v1`, make the official metadata and optionally unpacked
+Check out the updated `hf-capstone-v1`, make the official metadata and optionally unpacked
 audio available under `/content`, and run from the checkout:
 
 ```python
 !pip install numpy==1.26.4 soundfile==0.13.1
-!python -m capstone.fma_manifest --metadata /content/fma_metadata/tracks.csv --audio-root /content/fma_small --decode --output-dir /content/fma-manifests
+!python -m capstone.fma_manifest --subset medium --metadata /content/fma_metadata/tracks.csv --audio-root /content/fma_medium --decode --output-dir /content/fma-manifests
 ```
 
 Use local `/content` storage for atomic snapshot creation, then copy completed
@@ -103,7 +152,7 @@ for tests or metadata-only operation.
 
 The JSON envelope records metadata path/hash/archive/member, reviewed-copy
 match, builder source SHA-256, audio root/layout, decoder versions (when used),
-split counts, and a `tracks` table sorted by six-digit `track_id`.
+the selected `dataset` (`fma-small` or `fma-medium`), split counts, and a `tracks` table sorted by six-digit `track_id`.
 JSON `null` means unavailable or not measured; it never means zero.
 
 | Row field | Meaning |
@@ -112,7 +161,7 @@ JSON `null` means unavailable or not measured; it never means zero.
 | `official_split` | Exact `training`, `validation`, or `test` value |
 | `artist_id`, `genre_top` | Official metadata values; required |
 | `metadata_duration_seconds` | Catalog duration from `track.duration`, which can describe the full song; nullable |
-| `source_archive`, `archive_member` | Expected official archive URL and `fma_small/NNN/NNNNNN.mp3` member |
+| `source_archive`, `archive_member` | Expected official archive URL and `fma_<subset>/NNN/NNNNNN.mp3` member (including small-labeled tracks in a medium inventory) |
 | `local_audio_path` | Absolute path to an observed file; null when absent/uninspected |
 | `download_status` | `not_checked`, `missing`, `present`, or `read_error`; presence is observed, not a claim this tool downloaded it |
 | `audio_sha256` | SHA-256 of the complete local source bytes, including corrupt audio when readable |
@@ -133,12 +182,13 @@ provenance, not a remotely verified per-track checksum.
 ## Determinism, restart behavior, and failures
 
 Population validation happens before audio inspection. Duplicate IDs, malformed
-headers/rows, missing required labels/artist IDs, unexpected split counts, or
+headers/rows, unknown subset labels, missing required labels/artist IDs, unexpected
+split counts for the selected subset, or
 artist overlap abort publication. Audio failures retain their original row and
 split. Output contains no randomized order or timestamps. Identical inputs,
 paths, builder, and decoder versions produce identical bytes and filenames.
 
-Completed files are named `fma-small-<manifest SHA-256>.json`. The builder writes
+Completed files are named `fma-<subset>-<manifest SHA-256>.json`. The builder writes
 and fsyncs a unique temporary file, atomically hard-links it to its final name,
 and fsyncs the directory. It does not overwrite existing snapshots. Concurrent
 identical publications reuse the same validated bytes; an existing corrupt
@@ -162,12 +212,15 @@ pilot tracks, train models, extract activations, or select an analysis cohort.
 ## Tests
 
 ```sh
-.venv-capstone/bin/python -m unittest discover -s tests -v
+.venv-capstone/bin/python -m unittest discover -s tests -p test_fma_manifest.py -v
 ```
 
 Synthetic tests run offline. The integration test reads the ignored official CSV
 when present (or `FMA_TRACKS_CSV`), checks its reviewed fingerprint, exact IDs and
-labels, 8,000 / 6,400 / 800 / 800 counts, genre counts, and artist separation.
+labels for both subsets, their exact split counts, small genre counts, medium
+artist counts, and artist separation. Synthetic tests cover nested membership,
+subset/archive consistency, default/explicit CLI selection, count guards,
+deterministic snapshots, and retention of medium-only missing/corrupt tracks.
 Only this integration test skips on fresh clones without metadata; an explicitly
 configured missing file fails. Audio tests use tiny generated files and corrupt
 bytes; no archive download or model inference is performed.

@@ -1,4 +1,4 @@
-"""Build an official FMA-small inventory without downloading or filtering tracks."""
+"""Build an official FMA subset inventory without downloading or filtering tracks."""
 
 import argparse
 from collections import Counter
@@ -13,7 +13,13 @@ import tempfile
 
 REPO = Path(__file__).resolve().parents[1]
 SOURCE = "https://os.unil.cloud.switch.ch/fma/"
+# These are release invariants, never a source of track membership or new splits.
 SPLITS = {"training": 6400, "validation": 800, "test": 800}
+SUBSET_SPLITS = {
+    "small": SPLITS,
+    "medium": {"training": 19922, "validation": 2505, "test": 2573},
+}
+SUBSET_LABELS = {"small": {"small"}, "medium": {"small", "medium"}}
 REVIEWED_METADATA_SHA256 = "f73260fd112b8cd42bcd4f7c8918fc66b19d9d4c7b97f4faedce524b59e95d6b"
 OBSERVATION_DEFAULTS = dict(
     local_audio_path=None, download_status="not_checked", decode_status="not_attempted",
@@ -36,8 +42,10 @@ def sha256(path):
     return digest.hexdigest()
 
 
-def load_population(path):
+def load_population(path, *, subset="small"):
     """Parse the official two-level CSV header; never infer membership from audio."""
+    if subset not in SUBSET_LABELS:
+        raise ValueError(f"Unsupported FMA subset: {subset}")
     required = [("set", "subset"), ("set", "split"), ("artist", "id"),
                 ("track", "genre_top"), ("track", "duration")]
     rows, seen = [], set()
@@ -56,7 +64,10 @@ def load_population(path):
             if len(values) != len(columns):
                 raise ValueError(f"Malformed metadata row {line}")
             record = dict(zip(columns, values))
-            if record[("set", "subset")] != "small":
+            label = record[("set", "subset")]
+            if label not in {"small", "medium", "large"}:
+                raise ValueError(f"Invalid subset label at row {line}: {label!r}")
+            if label not in SUBSET_LABELS[subset]:
                 continue
             raw_id = values[0]
             if not re.fullmatch(r"[0-9]{1,6}", raw_id) or int(raw_id) <= 0:
@@ -76,17 +87,19 @@ def load_population(path):
                 track_id=tid, official_split=record[("set", "split")],
                 artist_id=int(artist), genre_top=record[("track", "genre_top")],
                 metadata_duration_seconds=duration,
-                source_archive=SOURCE + "fma_small.zip",
-                archive_member=f"fma_small/{tid[:3]}/{tid}.mp3",
+                source_archive=SOURCE + f"fma_{subset}.zip",
+                archive_member=f"fma_{subset}/{tid[:3]}/{tid}.mp3",
                 **OBSERVATION_DEFAULTS,
             ))
     rows.sort(key=lambda row: row["track_id"])
-    validate_rows(rows)
+    validate_rows(rows, subset=subset)
     return rows
 
 
-def validate_rows(rows, *, require_population=True):
+def validate_rows(rows, *, subset="small", require_population=True):
     """Validate schema, status consistency, uniqueness, order and official boundaries."""
+    if subset not in SUBSET_SPLITS:
+        raise ValueError(f"Unsupported FMA subset: {subset}")
     ids, artists = [], {}
     for row in rows:
         if set(row) != FIELDS:
@@ -103,8 +116,8 @@ def validate_rows(rows, *, require_population=True):
         artists[artist] = split
         if not isinstance(row["genre_top"], str) or not row["genre_top"].strip():
             raise ValueError(f"Missing genre_top: {tid}")
-        if (row["source_archive"] != SOURCE + "fma_small.zip"
-                or row["archive_member"] != f"fma_small/{tid[:3]}/{tid}.mp3"):
+        if (row["source_archive"] != SOURCE + f"fma_{subset}.zip"
+                or row["archive_member"] != f"fma_{subset}/{tid[:3]}/{tid}.mp3"):
             raise ValueError("Invalid source identity")
         for key in ("metadata_duration_seconds", "original_duration_seconds"):
             value = row[key]
@@ -156,8 +169,8 @@ def validate_rows(rows, *, require_population=True):
             raise ValueError("Decoded audio requires measured properties")
     if ids != sorted(set(ids)):
         raise ValueError("Track IDs must be unique and sorted")
-    if require_population and Counter(row["official_split"] for row in rows) != SPLITS:
-        raise ValueError("Expected official FMA-small counts: 6400 training, 800 validation, 800 test")
+    if require_population and Counter(row["official_split"] for row in rows) != SUBSET_SPLITS[subset]:
+        raise ValueError(f"Expected official FMA-{subset} counts: {SUBSET_SPLITS[subset]}")
 
 
 def decode_audio(path):
@@ -229,10 +242,11 @@ def inspect_audio(rows, audio_root=None, *, decode=False, layout="official"):
     return result
 
 
-def build_manifest(metadata, audio_root=None, *, decode=False, layout="official"):
+def build_manifest(metadata, audio_root=None, *, subset="small", decode=False, layout="official"):
     metadata = Path(metadata).expanduser().resolve()
     before = sha256(metadata)
-    rows = load_population(metadata)  # Reconcile the whole population before touching audio.
+    # Reconcile the whole population before touching audio.
+    rows = load_population(metadata, subset=subset)
     if sha256(metadata) != before:
         raise ValueError("Metadata changed while reading")
     decoder = None
@@ -242,8 +256,8 @@ def build_manifest(metadata, audio_root=None, *, decode=False, layout="official"
         decoder = {"soundfile": sf.__version__, "libsndfile": sf.__libsndfile_version__,
                    "numpy": np.__version__}
     rows = inspect_audio(rows, audio_root, decode=decode, layout=layout)
-    validate_rows(rows)
-    return {"schema_version": 1, "dataset": "fma-small",
+    validate_rows(rows, subset=subset)
+    return {"schema_version": 1, "dataset": f"fma-{subset}",
             "builder_sha256": sha256(Path(__file__)),
             "metadata": {"path": str(metadata), "sha256": before,
                          "source_archive": SOURCE + "fma_metadata.zip",
@@ -258,7 +272,12 @@ def build_manifest(metadata, audio_root=None, *, decode=False, layout="official"
 
 def write_snapshot(manifest, output_dir):
     """Publish a content-addressed JSON snapshot; prior observations remain intact."""
-    validate_rows(manifest["tracks"])
+    datasets = {f"fma-{subset}": subset for subset in SUBSET_LABELS}
+    if manifest["dataset"] not in datasets:
+        raise ValueError("Unsupported manifest dataset")
+    validate_rows(manifest["tracks"], subset=datasets[manifest["dataset"]])
+    if manifest["split_counts"] != dict(Counter(r["official_split"] for r in manifest["tracks"])):
+        raise ValueError("Manifest split counts do not match tracks")
     output_dir = Path(output_dir).expanduser().resolve()
     inputs = [Path(manifest["metadata"]["path"]).resolve()]
     if manifest["inspection"]["audio_root"]:
@@ -269,7 +288,7 @@ def write_snapshot(manifest, output_dir):
         raise ValueError("Store manifests separately from metadata and audio inputs")
     payload = (json.dumps(manifest, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
     output_dir.mkdir(parents=True, exist_ok=True)
-    destination = output_dir / ("fma-small-" + hashlib.sha256(payload).hexdigest() + ".json")
+    destination = output_dir / (manifest["dataset"] + "-" + hashlib.sha256(payload).hexdigest() + ".json")
     with tempfile.NamedTemporaryFile(dir=output_dir, prefix=".manifest-", delete=False) as stream:
         temporary = Path(stream.name)
         try:
@@ -298,6 +317,8 @@ def write_snapshot(manifest, output_dir):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--subset", choices=tuple(SUBSET_LABELS), default="small",
+                        help="Official nested subset (default: small)")
     parser.add_argument("--metadata", type=Path, required=True, help="Official tracks.csv")
     parser.add_argument("--audio-root", type=Path, help="Directory containing NNN/NNNNNN.mp3")
     parser.add_argument("--layout", choices=("official", "flat"), default="official")
@@ -306,7 +327,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.decode and args.audio_root is None:
         parser.error("--decode requires --audio-root")
-    manifest = build_manifest(args.metadata, args.audio_root, decode=args.decode, layout=args.layout)
+    manifest = build_manifest(args.metadata, args.audio_root, subset=args.subset,
+                              decode=args.decode, layout=args.layout)
     print(write_snapshot(manifest, args.output_dir))
     print(json.dumps({"splits": manifest["split_counts"], "validation": dict(Counter(
         r["validation_status"] for r in manifest["tracks"]))}, sort_keys=True))

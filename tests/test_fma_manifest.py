@@ -1,6 +1,7 @@
 """Offline regression tests; official metadata integration runs when available."""
 import copy
 import csv
+import io
 import json
 import os
 from pathlib import Path
@@ -188,34 +189,160 @@ class ManifestTests(unittest.TestCase):
                 fma.build_manifest(self.metadata)
 
 
+class MediumManifestTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        self.metadata = self.root / "input" / "tracks.csv"
+        self.metadata.parent.mkdir()
+        self.audio = self.root / "audio"
+        self.audio.mkdir()
+        self.records = []
+        tid = 1
+        # Independent expected release counts; small is nested inside medium.
+        for label, counts in [("small", (6400, 800, 800)),
+                              ("medium", (13522, 1705, 1773))]:
+            for split, count in zip(("training", "validation", "test"), counts):
+                for _ in range(count):
+                    self.records.append([tid, label, split, tid, "Rock", 123])
+                    tid += 1
+        self.records.append([99999, "large", "training", 99999, "", 456])
+        fixture(self.metadata, list(reversed(self.records)))
+
+    def test_nested_membership_splits_and_archive_identity(self):
+        small = fma.load_population(self.metadata)
+        self.assertEqual(small, fma.load_population(self.metadata, subset="small"))
+        medium = fma.load_population(self.metadata, subset="medium")
+        self.assertEqual(len(small), 8000)
+        self.assertEqual(len(medium), 25000)
+        expected = {f"{r[0]:06d}": (r[2], r[3]) for r in self.records if r[1] != "large"}
+        self.assertEqual({r["track_id"]: (r["official_split"], r["artist_id"])
+                          for r in medium}, expected)
+        self.assertEqual({r["track_id"] for r in small},
+                         {r["track_id"] for r in medium[:8000]})
+        self.assertEqual(fma.Counter(r["official_split"] for r in medium),
+                         {"training": 19922, "validation": 2505, "test": 2573})
+        for row in medium:
+            tid = row["track_id"]
+            self.assertEqual(row["source_archive"], fma.SOURCE + "fma_medium.zip")
+            self.assertEqual(row["archive_member"], f"fma_medium/{tid[:3]}/{tid}.mp3")
+            self.assertEqual(row["download_status"], "not_checked")
+            self.assertEqual(row["decode_status"], "not_attempted")
+            self.assertIsNone(row["audio_sha256"])
+
+    def test_population_guards(self):
+        cases = []
+        for index, column, value in [(8000, 1, "unknown"), (8000, 2, "train"),
+                                      (8000, 2, "test"), (8000, 0, 1),
+                                      (24999, 3, 1)]:
+            records = copy.deepcopy(self.records)
+            records[index][column] = value
+            cases.append(records)
+        cases.append(self.records[:-2])  # A missing track is not silently accepted.
+        for records in cases:
+            with self.subTest(changed=records[8000]):
+                fixture(self.metadata, records)
+                with self.assertRaises(ValueError):
+                    fma.load_population(self.metadata, subset="medium")
+        for subset in ("large", "full", "Medium", ""):
+            with self.subTest(subset=subset), self.assertRaises(ValueError):
+                fma.load_population(self.metadata, subset=subset)
+            with self.assertRaises(ValueError):
+                fma.validate_rows([], subset=subset)
+
+    def test_deterministic_metadata_snapshot_and_envelope_guards(self):
+        manifest = fma.build_manifest(self.metadata, subset="medium")
+        output = self.root / "manifests"
+        first = fma.write_snapshot(manifest, output)
+        second = fma.write_snapshot(fma.build_manifest(self.metadata, subset="medium"), output)
+        self.assertEqual(first, second)
+        self.assertEqual(json.loads(first.read_text()), manifest)
+        self.assertEqual(first.name, "fma-medium-" + fma.sha256(first) + ".json")
+        self.assertEqual(manifest["metadata"]["sha256"], fma.sha256(self.metadata))
+        self.assertEqual(manifest["builder_sha256"], fma.sha256(fma.__file__))
+        self.assertIsNone(manifest["inspection"]["audio_root"])
+        self.assertIsNone(manifest["inspection"]["decoder"])
+        fixture(self.metadata, self.records)  # Row order changes input hash, not population.
+        reordered = fma.build_manifest(self.metadata, subset="medium")
+        self.assertEqual(manifest["tracks"], reordered["tracks"])
+        self.assertNotEqual(manifest["metadata"]["sha256"], reordered["metadata"]["sha256"])
+        for field, value in [("dataset", "fma-small"), ("dataset", "fma-large"),
+                             ("split_counts", {"training": 25000})]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                fma.write_snapshot(dict(manifest, **{field: value}), output)
+
+    def test_failure_retention_and_history(self):
+        bad = self.audio / "008001.mp3"  # A medium-only track.
+        bad.write_bytes(b"corrupt audio")
+        manifest = fma.build_manifest(self.metadata, self.audio, subset="medium",
+                                      decode=True, layout="flat")
+        rows = manifest["tracks"]
+        self.assertEqual(len(rows), 25000)
+        self.assertEqual(rows[8000]["decode_status"], "failed")
+        self.assertEqual(rows[8000]["audio_sha256"], fma.sha256(bad))
+        self.assertEqual(rows[8001]["failure_reason"], "audio_missing")
+        expected = fma.load_population(self.metadata, subset="medium")
+        self.assertEqual([(r["track_id"], r["official_split"]) for r in rows],
+                         [(r["track_id"], r["official_split"]) for r in expected])
+        output = self.root / "manifests"
+        first = fma.write_snapshot(manifest, output)
+        bad.unlink()
+        second = fma.write_snapshot(fma.build_manifest(self.metadata, self.audio,
+            subset="medium", decode=True, layout="flat"), output)
+        self.assertNotEqual(first, second)
+        self.assertEqual(json.loads(first.read_text())["tracks"][8000]["decode_status"], "failed")
+
+    def test_cli_subset_and_default(self):
+        for flags, expected in [([], "small"), (["--subset", "medium"], "medium")]:
+            with patch.object(fma, "build_manifest", return_value={"split_counts": {}, "tracks": []}) as build, \
+                    patch.object(fma, "write_snapshot"), patch("sys.stdout", new_callable=io.StringIO):
+                fma.main(["--metadata", str(self.metadata), "--output-dir", str(self.root / "out")] + flags)
+            self.assertEqual(build.call_args.kwargs["subset"], expected)
+        with patch("sys.stderr", new_callable=io.StringIO), self.assertRaises(SystemExit):
+            fma.main(["--metadata", str(self.metadata), "--output-dir", str(self.root), "--subset", "large"])
+
+
 class OfficialMetadataTests(unittest.TestCase):
-    def test_local_official_population(self):
+    def test_local_official_populations(self):
         path = Path(os.environ.get("FMA_TRACKS_CSV", str(
             fma.REPO / "experiments/hf_sae_verified/tracks.csv")))
         if not path.is_file():
             if "FMA_TRACKS_CSV" in os.environ:
                 self.fail("FMA_TRACKS_CSV was set but the file is missing")
             self.skipTest("Official tracks.csv is local ignored data; set FMA_TRACKS_CSV")
-        rows = fma.load_population(path)
         self.assertEqual(fma.sha256(path), fma.REVIEWED_METADATA_SHA256)
-        self.assertEqual(len(rows), 8000)
-        self.assertEqual(fma.Counter(r["official_split"] for r in rows), fma.SPLITS)
-        artists = {s: {r["artist_id"] for r in rows if r["official_split"] == s}
-                   for s in fma.SPLITS}
-        for a, b in [("training", "validation"), ("training", "test"), ("validation", "test")]:
-            self.assertFalse(artists[a] & artists[b])
-        self.assertEqual(sorted(fma.Counter(r["genre_top"] for r in rows).values()), [1000] * 8)
-        # Compare every membership/split/artist/genre directly with the official CSV.
+        # Independently compare every selected ID/split/artist/genre with the CSV.
+        expected = {"small": {}, "medium": {}}
         with path.open(newline="") as stream:
             reader = csv.reader(stream)
             header = list(zip(next(reader), next(reader)))
             next(reader)
             subset, split, artist, genre = [header.index(k) for k in
                 [("set", "subset"), ("set", "split"), ("artist", "id"), ("track", "genre_top")]]
-            expected = {f"{int(r[0]):06d}": (r[split], int(r[artist]), r[genre])
-                        for r in reader if r[subset] == "small"}
-        self.assertEqual({r["track_id"]: (r["official_split"], r["artist_id"], r["genre_top"])
-                          for r in rows}, expected)
+            for r in reader:
+                for name, labels in [("small", {"small"}), ("medium", {"small", "medium"})]:
+                    if r[subset] in labels:
+                        expected[name][f"{int(r[0]):06d}"] = (r[split], int(r[artist]), r[genre])
+        populations = {}
+        for name, counts in [("small", {"training": 6400, "validation": 800, "test": 800}),
+                             ("medium", {"training": 19922, "validation": 2505, "test": 2573})]:
+            with self.subTest(subset=name):
+                rows = fma.load_population(path, subset=name)
+                populations[name] = {r["track_id"] for r in rows}
+                self.assertEqual(len(rows), sum(counts.values()))
+                self.assertEqual(fma.Counter(r["official_split"] for r in rows), counts)
+                self.assertEqual({r["track_id"]: (r["official_split"], r["artist_id"], r["genre_top"])
+                                  for r in rows}, expected[name])
+                artists = {s: {r["artist_id"] for r in rows if r["official_split"] == s} for s in counts}
+                for a, b in [("training", "validation"), ("training", "test"), ("validation", "test")]:
+                    self.assertFalse(artists[a] & artists[b])
+                if name == "small":
+                    self.assertEqual(sorted(fma.Counter(r["genre_top"] for r in rows).values()), [1000] * 8)
+                else:
+                    self.assertEqual({s: len(a) for s, a in artists.items()},
+                                     {"training": 4499, "validation": 531, "test": 515})
+        self.assertLess(populations["small"], populations["medium"])
 
 
 if __name__ == "__main__":
