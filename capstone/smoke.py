@@ -60,20 +60,22 @@ def audio_path(root, tid):
     raise FileNotFoundError(f"Missing {tid}.mp3 under {root}; no automatic download")
 
 
-def waveform(path):
+def waveform(path, *, start_s=5, seconds=10):
     import numpy as np
     import soundfile as sf
     from scipy.signal import resample_poly
     with sf.SoundFile(path) as f:
         sr = f.samplerate
-        if len(f) < 15 * sr:
-            raise ValueError(f"{path.name}: shorter than 15 seconds")
-        f.seek(5 * sr)
-        y = f.read(10 * sr, dtype="float32", always_2d=True).mean(axis=1)
+        if start_s < 0 or seconds <= 0:
+            raise ValueError("Invalid audio window")
+        if len(f) < (start_s + seconds) * sr:
+            raise ValueError(f"{path.name}: shorter than requested window")
+        f.seek(round(start_s * sr))
+        y = f.read(round(seconds * sr), dtype="float32", always_2d=True).mean(axis=1)
     divisor = math.gcd(sr, 32000)
     y = resample_poly(y, 32000 // divisor, sr // divisor).astype(np.float32)
-    if y.shape != (320000,) or not np.isfinite(y).all():
-        raise ValueError(f"{path.name}: invalid ten-second waveform")
+    if y.shape != (round(seconds * 32000),) or not np.isfinite(y).all():
+        raise ValueError(f"{path.name}: invalid waveform")
     rms = float(np.sqrt(np.mean(y ** 2)))
     if rms <= 1e-7:
         raise ValueError(f"{path.name}: silent excerpt")
