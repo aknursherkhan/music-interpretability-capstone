@@ -3,6 +3,7 @@
 Default mode is a read-only dry run. Real inference is MPS only; never trains SAEs.
 """
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import importlib.metadata
 from pathlib import Path
@@ -15,7 +16,9 @@ from capstone.activation_store import (
     AzureStore, canonical, digest, durable_file, read_json, run_lock, sync_dir, write_json,
 )
 from capstone.fma_manifest import build_manifest, REVIEWED_METADATA_SHA256
-from capstone.hf_benchmark import LAYERS, PROTOCOL, benchmark_waveform, validate_model
+from capstone.hf_benchmark import (
+    AudioQualityError, LAYERS, PROTOCOL, benchmark_waveform, validate_model,
+)
 from capstone.smoke import REPO, REVISION, safe_output
 
 GROUP_TRACKS = 16
@@ -26,7 +29,8 @@ STAGE_BOUND = 1536 * 1024**2
 SCHEMA = 'hf-fma-medium-f32-v1'
 PRODUCTION_PROTOCOL = dict(PROTOCOL, storage_dtype='float32', normalization='none',
     temporal_subsampling=1, device='mps', expected_retained_tokens=TOKENS,
-    group_tracks=GROUP_TRACKS, expansions=[4, 32], top_k=[32, 100])
+    group_tracks=GROUP_TRACKS, expansions=[4, 32], top_k=[32, 100],
+    source_audio_decoder='SoundFile; ffmpeg fallback on decode failure with -xerror')
 
 
 def groups(rows):
@@ -93,15 +97,17 @@ class MusicGenExtractor:
         from experiments.hf_sae_verified.extraction_core import encode, hidden
         if not __debug__:
             raise ValueError('Python optimization disables validated codebook assertions')
+        try:
+            waveform, rms, preprocessing = benchmark_waveform(path)
+        except AudioQualityError:
+            raise
+        except ValueError as error:
+            raise TrackValidationError(str(error)) from error
         if self.model is None:
             self.model = load_model('mps')  # local checkpoint only; no implicit downloads
             validate_model(self.model)
             if any(p.dtype != torch.float32 for p in self.model.parameters()):
                 raise ValueError('Model must use float32')
-        try:
-            waveform, rms, preprocessing = benchmark_waveform(path)
-        except ValueError as error:
-            raise TrackValidationError(str(error)) from error
         pattern, keep = encode(self.model, waveform)
         indices = keep.nonzero().flatten().tolist()
         # Derive mask first, then enforce the validated 30s invariant. Never crop it.
@@ -125,19 +131,54 @@ def disk_guard(root):
 
 
 def validate_commit(commit, run_id, key, rows, store):
+    selected_ids = [r['track_id'] for r in rows]
+    selected_positions = {track_id: i for i, track_id in enumerate(selected_ids)}
+    included = commit.get('tracks', [])
+    excluded = commit.get('excluded_tracks', [])
+    included_ids = [r.get('track_id') for r in included]
+    excluded_ids = [r.get('track_id') for r in excluded]
     if (commit.get('schema') != SCHEMA or commit.get('run_id') != run_id
             or commit.get('group') != key or commit.get('status') != 'committed'
-            or [r['track_id'] for r in commit.get('tracks', [])] != [r['track_id'] for r in rows]
+            or commit.get('selected_track_ids') != selected_ids
+            or set(included_ids + excluded_ids) != set(selected_ids)
+            or len(included) + len(excluded) != len(selected_ids)
+            or [selected_positions[tid] for tid in included_ids] !=
+            sorted(selected_positions[tid] for tid in included_ids)
+            or [selected_positions[tid] for tid in excluded_ids] !=
+            sorted(selected_positions[tid] for tid in excluded_ids)
             or set(commit.get('shards', {})) != {str(l) for l in LAYERS}):
         raise ValueError('Remote group manifest identity mismatch')
-    for observed, expected in zip(commit['tracks'], rows):
+    expected_by_id = {r['track_id']: r for r in rows}
+    for observed in included:
+        expected = expected_by_id[observed['track_id']]
         if any(observed.get(k) != expected[k] for k in ('artist_id', 'official_split')):
             raise ValueError('Remote track identity mismatch')
+        if observed.get('status') != 'included':
+            raise ValueError('Remote included track status mismatch')
+    for observed in excluded:
+        expected = expected_by_id[observed['track_id']]
+        if (any(observed.get(k) != expected[k]
+                for k in ('artist_id', 'official_split', 'archive_member', 'source_archive'))
+                or observed.get('exclusion_status') != 'excluded_source_audio'
+                or observed.get('no_substitution') is not True
+                or observed.get('run_id') != run_id or observed.get('group') != key
+                or not isinstance(observed.get('event_id'), str)
+                or not isinstance(observed.get('occurred_at'), str)
+                or not isinstance(observed.get('audio_bytes'), int)
+                or not isinstance(observed.get('observed_sha256'), str)
+                or len(observed['observed_sha256']) != 64
+                or not isinstance(observed.get('decoder_attempts'), list)
+                or not observed['decoder_attempts']):
+            raise ValueError('Remote source-audio exclusion mismatch')
     prefix = f'{SCHEMA}/{run_id}/{key}'
     for layer, shard in commit['shards'].items():
         if (shard['blob'] != f'{prefix}/layer-{int(layer):02d}.npy'
                 or shard['dtype'] != 'float32'
-                or shard['shape'] != [len(rows)*TOKENS, WIDTH]):
+                or shard['shape'] != [len(included)*TOKENS, WIDTH]
+                or shard.get('tracks') != [
+                    {'track_id': r['track_id'], 'offset': i*TOKENS, 'count': TOKENS}
+                    for i, r in enumerate(included)
+                ]):
             raise ValueError('Remote shard schema mismatch')
         store.check(shard['blob'], shard['receipt'])
 
@@ -166,7 +207,8 @@ class Pipeline:
         self.stage, self.current_track = 'startup', None
 
     def checkpoint(self, **status):
-        write_json(self.root / 'state.json', dict(run_id=self.run_id, **status))
+        write_json(self.root / 'state.json',
+                   dict(run_id=self.run_id, accounting=self.accounting, **status))
 
     def record_failure(self, error, key=None, cursor=0):
         # Never serialize arbitrary SDK exception text or credential/request details.
@@ -175,6 +217,13 @@ class Pipeline:
                    'error_type': type(error).__name__, 'status': 'failed',
                    'reason': str(error) if isinstance(error, TrackValidationError) else None,
                    'resume': 'retry same group; never skip or substitute'}
+        if self.current_track is not None:
+            self.accounting['unexpected_failure_tracks'] = 1
+        self.accounting['pending_tracks'] = (
+            self.accounting['selected_tracks'] - self.accounting['included_tracks']
+            - self.accounting['excluded_source_audio_tracks']
+            - self.accounting['unexpected_failure_tracks']
+        )
         path = self.root / 'failures' / (uuid.uuid4().hex + '.json')
         write_json(path, failure)
         self.checkpoint(**{k: v for k, v in failure.items() if k != 'run_id'})
@@ -184,6 +233,11 @@ class Pipeline:
             pass  # Local failure remains available if Azure is unavailable.
 
     def run_all(self, rows):
+        self.accounting = {
+            'selected_tracks': len(rows), 'included_tracks': 0,
+            'excluded_source_audio_tracks': 0, 'pending_tracks': len(rows),
+            'unexpected_failure_tracks': 0,
+        }
         with run_lock(self.root):
             marker = self.root / 'run.json'
             if marker.exists():
@@ -204,22 +258,36 @@ class Pipeline:
                 self.current_track = None
                 self.checkpoint(status='running', group=key, group_cursor=cursor)
                 try:
-                    self.process_group(key, cohort)
+                    result = self.process_group(key, cohort, cursor)
                 except Exception as error:
                     self.record_failure(error, key, cursor)
                     raise
+                self.accounting['included_tracks'] += result['included_tracks']
+                self.accounting['excluded_source_audio_tracks'] += result['excluded_source_audio_tracks']
+                self.accounting['pending_tracks'] = (
+                    self.accounting['selected_tracks'] - self.accounting['included_tracks']
+                    - self.accounting['excluded_source_audio_tracks']
+                )
                 self.checkpoint(status='running', group=key, group_cursor=cursor+1,
                                 last_committed_group=key)
+            if (self.accounting['pending_tracks'] != 0
+                    or self.accounting['unexpected_failure_tracks'] != 0
+                    or self.accounting['selected_tracks'] !=
+                    self.accounting['included_tracks']
+                    + self.accounting['excluded_source_audio_tracks']):
+                raise ValueError('Completion accounting does not reconcile selected population')
             self.stage = 'publish_completion'
             try:
                 self.checkpoint(status='complete', group_cursor=sum(1 for _ in groups(rows)),
-                                tracks=len(rows))
+                                tracks=len(rows), tracks_included=self.accounting['included_tracks'],
+                                tracks_excluded_source_audio=
+                                self.accounting['excluded_source_audio_tracks'])
                 self.store.put_verified(f'{self.prefix}/complete.json', self.root / 'state.json')
             except Exception as error:
                 self.record_failure(error, cursor=sum(1 for _ in groups(rows)))
                 raise
 
-    def process_group(self, key, rows):
+    def process_group(self, key, rows, group_cursor=0):
         import numpy as np
         base = self.root / key
         base.mkdir(parents=True, exist_ok=True)
@@ -231,12 +299,14 @@ class Pipeline:
             validate_commit(remote, self.run_id, key, rows, self.store)
             write_json(base / 'committed.json', remote)
             cleanup_work(work)
-            return
+            return {'included_tracks': len(remote['tracks']),
+                    'excluded_source_audio_tracks': len(remote['excluded_tracks'])}
         if (base / 'committed.json').exists():
             raise ValueError('Previously committed remote manifest disappeared')
         work.mkdir(exist_ok=True)
         records = []
-        for row in rows:
+        exclusions = []
+        for track_cursor, row in enumerate(rows):
             tid = self.current_track = row['track_id']
             self.stage = 'extract_track'
             self.guard(self.root)
@@ -245,10 +315,20 @@ class Pipeline:
                 record = read_json(record_path)
                 if any(record.get(k) != row[k] for k in ('track_id', 'artist_id', 'official_split')):
                     raise ValueError('Staged track identity mismatch')
-                for layer in LAYERS:
-                    path = work / f'{tid}-layer-{layer:02d}.npy'
-                    if digest(path) != record['files'][str(layer)]['sha256']:
-                        raise ValueError('Staged activation checksum mismatch')
+                if record.get('exclusion_status') == 'excluded_source_audio':
+                    if (record.get('run_id') != self.run_id or record.get('group') != key
+                            or record.get('group_cursor') != group_cursor
+                            or record.get('no_substitution') is not True):
+                        raise ValueError('Staged source-audio exclusion identity mismatch')
+                    exclusions.append(record)
+                elif record.get('status') == 'included':
+                    for layer in LAYERS:
+                        path = work / f'{tid}-layer-{layer:02d}.npy'
+                        if digest(path) != record['files'][str(layer)]['sha256']:
+                            raise ValueError('Staged activation checksum mismatch')
+                    records.append(record)
+                else:
+                    raise ValueError('Staged track record has an invalid status')
             else:
                 # Uncommitted partial outputs are never used as complete tracks.
                 audio_path = work / 'current.mp3'
@@ -258,7 +338,28 @@ class Pipeline:
                     audio_hash = digest(audio_path)
                     if row.get('audio_sha256') and row['audio_sha256'] != audio_hash:
                         raise ValueError('Source audio checksum mismatch')
-                    arrays, provenance = self.extractor(audio_path)
+                    try:
+                        arrays, provenance = self.extractor(audio_path)
+                    except AudioQualityError as error:
+                        event_id = uuid.uuid4().hex
+                        record = dict(
+                            row, status='excluded_source_audio',
+                            exclusion_status='excluded_source_audio',
+                            reason=error.reason, decoder_attempts=error.decoder_attempts,
+                            no_substitution=True, run_id=self.run_id, group=key,
+                            group_cursor=group_cursor, track_group_cursor=track_cursor,
+                            event_id=event_id,
+                            occurred_at=datetime.now(timezone.utc).isoformat(),
+                            archive_crc32=source.get('archive_crc32', row.get('archive_crc32')),
+                            observed_sha256=audio_hash,
+                            audio_bytes=source.get('audio_bytes', audio_path.stat().st_size),
+                            source=source,
+                        )
+                        write_json(record_path, record)
+                        write_json(self.root / 'failures' / f'{event_id}.json', record)
+                        exclusions.append(record)
+                        print(f'Excluded source audio {key}: {tid}', flush=True)
+                        continue
                     validate_arrays(arrays)
                     files = {}
                     for layer in LAYERS:
@@ -268,12 +369,12 @@ class Pipeline:
                         files[str(layer)] = {'sha256': digest(path), 'shape': [TOKENS, WIDTH],
                                              'dtype': 'float32'}
                     del arrays
-                    record = dict(row, source=source, audio_sha256=audio_hash,
+                    record = dict(row, status='included', source=source, audio_sha256=audio_hash,
                                   extraction=provenance, files=files)
                     write_json(record_path, record)
+                    records.append(record)
                 finally:
                     audio_path.unlink(missing_ok=True)
-            records.append(record)
             print(f'Staged {key}: {tid}', flush=True)
         self.current_track = None
         self.stage = 'assemble_and_upload'
@@ -284,8 +385,8 @@ class Pipeline:
             with durable_file(target) as stream:
                 np.lib.format.write_array_header_1_0(stream,
                     {'descr': np.dtype('float32').str, 'fortran_order': False,
-                     'shape': (len(rows)*TOKENS, WIDTH)})
-                for row in rows:
+                     'shape': (len(records)*TOKENS, WIDTH)})
+                for row in records:
                     array = np.load(work / f'{row["track_id"]}-layer-{layer:02d}.npy',
                                     allow_pickle=False, mmap_mode='r')
                     if array.dtype != np.float32 or array.shape != (TOKENS, WIDTH):
@@ -295,13 +396,15 @@ class Pipeline:
             blob = f'{self.prefix}/{key}/layer-{layer:02d}.npy'
             receipt = self.store.put_verified(blob, target)
             shards[str(layer)] = {'blob': blob, 'receipt': receipt, 'layer': layer,
-                'dtype': 'float32', 'shape': [len(rows)*TOKENS, WIDTH],
+                'dtype': 'float32', 'shape': [len(records)*TOKENS, WIDTH],
                 'tracks': [{'track_id': r['track_id'], 'offset': i*TOKENS, 'count': TOKENS}
-                           for i, r in enumerate(rows)]}
+                           for i, r in enumerate(records)]}
             write_json(base / 'uploads.json', shards)
         self.stage = 'commit_group'
         commit = {'schema': SCHEMA, 'run_id': self.run_id, 'group': key,
-                  'status': 'committed', 'tracks': records, 'shards': shards}
+                  'status': 'committed',
+                  'selected_track_ids': [r['track_id'] for r in rows],
+                  'tracks': records, 'excluded_tracks': exclusions, 'shards': shards}
         pending = work / 'manifest.json'
         write_json(pending, commit)
         self.store.put_verified(remote_name, pending)
@@ -309,7 +412,10 @@ class Pipeline:
         write_json(base / 'committed.json', commit)
         self.stage = 'cleanup'
         cleanup_work(work)
-        print(f'Committed {key}: {len(rows)} tracks, all five layers verified', flush=True)
+        print(f'Committed {key}: {len(records)} included, {len(exclusions)} excluded',
+              flush=True)
+        return {'included_tracks': len(records),
+                'excluded_source_audio_tracks': len(exclusions)}
 
 
 def main(argv=None):

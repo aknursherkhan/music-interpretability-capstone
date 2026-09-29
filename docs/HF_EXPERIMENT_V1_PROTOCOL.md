@@ -65,17 +65,30 @@ Use the **full 30.0 s from t=0** of each distributed clip, with **mono, 32 kHz,
 float32** waveform input. Average channels to mono and resample before assessing
 length. Keep the first 960,000 samples if longer. If shorter by **at most 1,600
 samples (50 ms, inclusive)** after resampling, right-pad with zeros to 960,000
-samples. Larger shortfalls fail. Empty, nonfinite or silent inputs also fail
-under the validated benchmark checks. **Never substitute another track.**
+samples. Larger shortfalls remain invalid; they are recorded as source-audio
+quality exclusions rather than padded beyond the limit. SoundFile is the primary
+decoder. If SoundFile cannot decode a file, run deterministic ffmpeg decoding
+with error-exit-on-decode-error enabled, producing mono 32 kHz PCM, then apply
+the same trim, padding, finite-value and silence checks. Record which decoder was
+used and its attempts. If both decoders fail, or the decoded source is empty,
+nonfinite, silent or too short for the 50 ms allowance, durably exclude that
+official source track with its identity and diagnostic provenance. **Never
+substitute another track.**
 
 The common duration and start avoid an arbitrary interior crop and expose the
 model to the whole distributed excerpt. Mono/32 kHz matches the validated input
 path. The narrow padding allowance handles observed decoding/resampling
 shortfalls without replacing identities or accepting materially shorter clips:
 seven benchmark tracks required 749 samples (23.40625 ms) each. Record native
-sample rate/channels/frame count, pre-padding resampled length, trimming,
-padding samples and padding duration. Retain failures in provenance and resolve
-them explicitly; do not silently redefine the cohort.
+sample rate/channels/frame count when available, decoder output rate and length,
+pre-padding resampled length, trimming, padding samples and padding duration.
+The nominal run population remains the official 25,000 tracks. The final usable
+cohort may be slightly smaller only by explicitly documented irrecoverable
+source-audio exclusions; these are source-data-quality decisions, not model-based
+filtering. Group manifests separate included tracks from excluded tracks, retain
+official split provenance, and create no activation rows for exclusions. Completion
+must account for every selected track as included or excluded, with no pending or
+unexpected failures. Retain every exclusion and unexpected failure in provenance.
 
 ### 3. Model, conditioning and inference
 

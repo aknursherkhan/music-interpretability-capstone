@@ -8,7 +8,8 @@ import numpy as np
 import soundfile as sf
 
 from capstone.hf_benchmark import (
-    LAYERS, PROTOCOL, benchmark_waveform, activation_metadata, select_device, storage_estimates, validate_model,
+    AudioQualityError, LAYERS, PROTOCOL, benchmark_waveform, activation_metadata,
+    select_device, storage_estimates, validate_model,
 )
 
 
@@ -21,7 +22,10 @@ class BenchmarkTests(unittest.TestCase):
             y[:16000] = (.6, 1.)
             y[30 * 16000:] = -1
             sf.write(path, y, 16000, subtype='FLOAT')
-            got, _, provenance = benchmark_waveform(path)
+            with patch('capstone.hf_benchmark.subprocess.run') as ffmpeg:
+                got, _, provenance = benchmark_waveform(path)
+            ffmpeg.assert_not_called()
+            self.assertEqual(provenance['decoder'], 'soundfile')
             self.assertEqual(got.shape, (960000,))
             self.assertEqual(got.dtype, np.float32)
             self.assertEqual(provenance['original_decoded_samples'], 31 * 16000)
@@ -62,6 +66,50 @@ class BenchmarkTests(unittest.TestCase):
             self.assertEqual(meta['pad_samples'], 749)
             self.assertEqual(meta['pad_duration_ms'], 23.40625)
             np.testing.assert_array_equal(got[-749:], np.zeros(749))
+
+    def test_ffmpeg_fallback_uses_target_rate_and_records_provenance(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'audio.mp3'
+            path.write_bytes(b'not used by mocked decoder')
+            samples = np.full(960000 - 749, .25, dtype='<f4')
+            completed = SimpleNamespace(returncode=0, stdout=samples.tobytes(), stderr=b'')
+            with patch('soundfile.read', side_effect=sf.LibsndfileError('format not recognised')), \
+                 patch('capstone.hf_benchmark.shutil.which', return_value='/usr/bin/ffmpeg'), \
+                 patch('capstone.hf_benchmark.subprocess.run', return_value=completed) as ffmpeg:
+                got, _, provenance = benchmark_waveform(path)
+            ffmpeg.assert_called_once()
+            self.assertEqual(provenance['decoder'], 'ffmpeg_fallback')
+            self.assertEqual(provenance['decoder_attempts'][0]['decoder'], 'soundfile')
+            self.assertEqual(provenance['decoder_attempts'][1],
+                             {'decoder': 'ffmpeg', 'status': 'succeeded'})
+            self.assertIsNone(provenance['original_sample_rate'])
+            self.assertEqual(provenance['decoder_output_sample_rate'], 32000)
+            self.assertEqual(provenance['pad_samples'], 749)
+            np.testing.assert_array_equal(got[:-749], samples)
+            np.testing.assert_array_equal(got[-749:], np.zeros(749, np.float32))
+            longer = np.full(960011, .5, dtype='<f4')
+            completed.stdout = longer.tobytes()
+            with patch('soundfile.read', side_effect=sf.LibsndfileError(1)), \
+                 patch('capstone.hf_benchmark.shutil.which', return_value='/usr/bin/ffmpeg'), \
+                 patch('capstone.hf_benchmark.subprocess.run', return_value=completed):
+                trimmed, _, trim_provenance = benchmark_waveform(path)
+            self.assertEqual(trim_provenance['trim_samples'], 11)
+            self.assertEqual(trim_provenance['pad_samples'], 0)
+            np.testing.assert_array_equal(trimmed, longer[:960000])
+
+    def test_both_decoders_failing_raises_source_quality_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / 'invalid.mp3'
+            path.write_bytes(b'not an mp3')
+            failed = SimpleNamespace(returncode=1, stdout=b'', stderr=b'Invalid data')
+            with patch('soundfile.read', side_effect=sf.LibsndfileError('format not recognised')), \
+                 patch('capstone.hf_benchmark.shutil.which', return_value='/usr/bin/ffmpeg'), \
+                 patch('capstone.hf_benchmark.subprocess.run', return_value=failed):
+                with self.assertRaises(AudioQualityError) as caught:
+                    benchmark_waveform(path)
+            self.assertEqual([a['status'] for a in caught.exception.decoder_attempts],
+                             ['failed', 'failed'])
+            self.assertIn('Invalid data', caught.exception.decoder_attempts[1]['reason'])
 
     def test_protocol_and_full_decoder_guard(self):
         self.assertEqual(PROTOCOL['block_indices'], [1, 5, 11, 17, 21])

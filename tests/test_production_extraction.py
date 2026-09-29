@@ -261,21 +261,34 @@ class MemoryStore:
 
 
 def row(tid, split='training'):
-    return {'track_id': f'{tid:06d}', 'artist_id': tid, 'official_split': split}
+    track_id = f'{tid:06d}'
+    return {'track_id': track_id, 'artist_id': tid, 'official_split': split,
+            'archive_member': f'fma_medium/{track_id[:3]}/{track_id}.mp3',
+            'source_archive': 'https://example.invalid/fma_medium.zip'}
 
 
 class FakeAudio:
+    def __init__(self):
+        self.calls = 0
     def fetch(self, row, path):
+        self.calls += 1
         path.write_bytes(row['track_id'].encode())
-        return {'audio_bytes': 6}
+        return {'archive_member': row['archive_member'], 'source_archive': row['source_archive'],
+                'archive_crc32': '85fd361a', 'audio_bytes': 6}
 
 
 class FakeExtractor:
     def __init__(self):
         self.calls = 0
         self.fail = None
+        self.quality_fail = set()
     def __call__(self, path):
         self.calls += 1
+        if path.read_text() in self.quality_fail:
+            raise production.AudioQualityError(
+                'SoundFile and ffmpeg could not decode source audio',
+                [{'decoder': 'soundfile', 'status': 'failed', 'reason': 'invalid MP3'},
+                 {'decoder': 'ffmpeg', 'status': 'failed', 'reason': 'Invalid data'}])
         if self.calls == self.fail:
             raise ValueError('failed track')
         arrays = {f'layer{l}': np.full((production.TOKENS, production.WIDTH), l, np.float32)
@@ -288,6 +301,7 @@ class PipelineTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name) / 'state'
         self.store, self.extractor = MemoryStore(), FakeExtractor()
+        self.audio = FakeAudio()
         self.patches = [patch.object(production, 'TOKENS', 3), patch.object(production, 'WIDTH', 4)]
         for p in self.patches:
             p.start()
@@ -298,7 +312,7 @@ class PipelineTests(unittest.TestCase):
         self.tmp.cleanup()
     def pipeline(self, root=None, run=None):
         return production.Pipeline(root or self.root, run or {'mode': 'test'}, self.store,
-                                   FakeAudio(), self.extractor, guard=lambda p: None)
+                                   self.audio, self.extractor, guard=lambda p: None)
     def test_shapes_offsets_splits_and_fresh_local_recovery(self):
         rows = self.rows + [row(4, 'validation'), row(5, 'test')]
         pipeline = self.pipeline()
@@ -418,6 +432,79 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             production.cleanup_work(work)
         self.assertEqual((work / 'unrelated.txt').read_text(), 'keep')
+    def test_source_exclusion_commits_without_fake_rows_and_accounts_population(self):
+        rows = [row(i) for i in range(1, 17)]
+        self.extractor.quality_fail.add('000008')
+        pipeline = self.pipeline()
+        pipeline.run_all(rows)
+        manifest = self.store.get_json(
+            f'{pipeline.prefix}/training/group-00000/manifest.json')
+        self.assertEqual(manifest['selected_track_ids'], [r['track_id'] for r in rows])
+        self.assertEqual(len(manifest['tracks']), 15)
+        self.assertEqual(len(manifest['excluded_tracks']), 1)
+        excluded = manifest['excluded_tracks'][0]
+        self.assertEqual(excluded['track_id'], '000008')
+        self.assertEqual(excluded['official_split'], 'training')
+        self.assertEqual(excluded['archive_member'], 'fma_medium/000/000008.mp3')
+        self.assertEqual(excluded['archive_crc32'], '85fd361a')
+        self.assertEqual(excluded['observed_sha256'], hashlib.sha256(b'000008').hexdigest())
+        self.assertEqual(excluded['audio_bytes'], 6)
+        self.assertEqual(excluded['exclusion_status'], 'excluded_source_audio')
+        self.assertTrue(excluded['no_substitution'])
+        self.assertTrue(excluded['run_id'])
+        self.assertEqual(excluded['group_cursor'], 0)
+        self.assertEqual(excluded['track_group_cursor'], 7)
+        self.assertEqual(excluded['decoder_attempts'][-1]['reason'], 'Invalid data')
+        shard = manifest['shards']['2']
+        self.assertEqual(shard['shape'], [15 * 3, 4])
+        self.assertEqual(shard['tracks'][7]['track_id'], '000009')
+        self.assertEqual(shard['tracks'][7]['offset'], 7 * 3)
+        self.assertEqual([track['offset'] for track in shard['tracks']],
+                         [i * 3 for i in range(15)])
+        state = read_json(self.root / 'state.json')
+        self.assertEqual(state['accounting'], {
+            'selected_tracks': 16, 'included_tracks': 15,
+            'excluded_source_audio_tracks': 1, 'pending_tracks': 0,
+            'unexpected_failure_tracks': 0,
+        })
+        self.assertEqual(state['status'], 'complete')
+        self.assertTrue((self.root / 'failures' / f'{excluded["event_id"]}.json').is_file())
+
+    def test_resume_reuses_durable_exclusion_and_included_track(self):
+        self.extractor.quality_fail.add('000002')
+        self.store.fail_suffix = 'layer-06.npy'
+        with self.assertRaises(OSError):
+            self.pipeline().run_all(self.rows)
+        self.assertEqual(self.extractor.calls, 2)
+        self.assertEqual(self.audio.calls, 2)
+        exclusion_path = self.root / 'training/group-00000/work/000002.json'
+        event_id = read_json(exclusion_path)['event_id']
+        self.store.fail_suffix = None
+        self.pipeline().run_all(self.rows)
+        self.assertEqual(self.extractor.calls, 2)
+        self.assertEqual(self.audio.calls, 2)
+        manifest = self.store.get_json(
+            f'{self.pipeline().prefix}/training/group-00000/manifest.json')
+        self.assertEqual(manifest['excluded_tracks'][0]['event_id'], event_id)
+        self.assertEqual(len(manifest['tracks']), 1)
+
+    def test_track_001486_style_invalid_mp3_is_excluded_without_model_load(self):
+        self.rows = [dict(row(1486), archive_member='fma_medium/001/001486.mp3')]
+        pipeline = self.pipeline()
+        pipeline.extractor = production.MusicGenExtractor()
+        with patch('soundfile.read', side_effect=__import__('soundfile').LibsndfileError(
+                'Failed to find two consecutive MPEG audio frames')), \
+             patch('capstone.hf_benchmark._ffmpeg_decode',
+                   return_value=(None, 'ffmpeg exited 1: Invalid data found')) as ffmpeg, \
+             patch('capstone.smoke.load_model', side_effect=AssertionError('model must not load')):
+            pipeline.run_all(self.rows)
+        ffmpeg.assert_called_once()
+        manifest = self.store.get_json(
+            f'{pipeline.prefix}/training/group-00000/manifest.json')
+        self.assertEqual(manifest['excluded_tracks'][0]['track_id'], '001486')
+        self.assertEqual(manifest['excluded_tracks'][0]['archive_member'],
+                         'fma_medium/001/001486.mp3')
+        self.assertEqual(len(manifest['tracks']), 0)
 
 
 class ProtocolTests(unittest.TestCase):

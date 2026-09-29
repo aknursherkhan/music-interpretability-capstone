@@ -55,10 +55,14 @@ are accepted as pipeline arguments or configuration. The uploader explicitly use
 **Later, only when ready to start the full run**, the exact command is:
 
 ```sh
-"$HOME/.venvs/musicdiscovery-capstone-prod/bin/python" -m capstone.extract_activations \
+cd /Users/aknurserhan/Documents/Capstone/musicdiscovery
+
+$HOME/.venvs/musicdiscovery-capstone-prod/bin/python \
+  -m capstone.extract_activations \
   --metadata experiments/hf_sae_verified/tracks.csv \
-  --mode full --audio-source official-range \
-  --state-dir "$HOME/MusicCapstone/activation-production-v1"
+  --mode full \
+  --audio-source official-range \
+  --state-dir "$HOME/MusicCapstone/activation-production-v2"
 ```
 
 This processes the official 19,922 training, 2,505 validation and 2,573 test tracks,
@@ -97,8 +101,20 @@ platform and audio source identity. Thus smoke and production use different pref
 Never modify code/dependencies midway through a run: resume rejects changed identity.
 
 Each `.npy` is a plain, uncompressed, non-pickle float32 matrix, shape
-`(tracks_in_group * 1497, 1024)`. The group manifest records each track's row offset,
-count, artist, split, source archive/member, observed audio SHA-256 and ZIP CRC when
+`(included_tracks_in_group * 1497, 1024)`. The group manifest records nominal
+selected track IDs, included tracks and their row offset/count, and explicit
+`excluded_source_audio` records. Exclusions retain the exact track/split, source
+archive/member, ZIP CRC where available, observed audio SHA-256, byte count,
+decoder attempts, normalized ffmpeg diagnostic, run/group cursor and event ID.
+No activation rows are created for excluded tracks and no replacement is selected.
+The run identity and population retain all nominal official tracks; completion
+reports selected, included, excluded, pending and unexpected-failure counts and
+requires selected = included + excluded with no pending or unexpected failures.
+The final usable cohort can be slightly smaller only through these documented
+source-data-quality exclusions, not model-based filtering.
+
+Included track records retain artist, split, source archive/member, observed audio
+SHA-256 and ZIP CRC when
 available, preprocessing/padding/trimming, exact retained token indices and range,
 hook mapping checks, model revision, tensor dtype/shape and local tensor checksums.
 Shard receipts include SHA-256, bytes and ETag. `run.json` holds the complete official
@@ -135,7 +151,7 @@ states in that same forward pass. EnCodec remains on CPU; full decoder is MPS fl
 6. Persist the local committed manifest, then remove only owned staging. A crash
    before/after remote manifest publication is recoverable. The cursor is an aid;
    verified manifests are authoritative. Publish `complete.json` only after every
-   selected track/group commits.
+   nominal group commits and the selected/included/excluded accounting reconciles.
 
 Re-uploading after an interrupted upload recognizes matching size/checksum metadata/content type;
 uncommitted Azure blocks are handled by the service. If acknowledgement is lost after
@@ -164,12 +180,20 @@ Do not run multiple hosts against one run at once. The local OS lock covers one 
 remote create-only writes prevent overwrite but are not a distributed inference lock.
 Azure account-level retention/immutability policies are not changed by this code.
 
-Failures stop at the affected track/group and write durable local `state.json` plus
-an immutable failure event (best-effort mirrored to Azure). The event records stage,
-track, group cursor and exception type. Arbitrary SDK exception messages are omitted
-to avoid recording request or credential details. Resolve the input/disk/network/auth
-problem, then rerun. Ctrl-C or process termination leaves durable staging for resume.
-No failed track is skipped; final completion requires the entire selected population.
+Unexpected failures stop at the affected track/group and write durable local
+`state.json` plus an immutable failure event (best-effort mirrored to Azure). The
+event records stage, track, group cursor and exception type. Arbitrary SDK exception
+messages are omitted to avoid recording request or credential details. SoundFile
+decode failure instead triggers a deterministic ffmpeg fallback (`-xerror`, mono
+32 kHz float32 PCM); its output goes through the same full-window trim/pad/silence
+checks. If both decoders fail, or decoded audio is empty, nonfinite, silent, or
+requires more than 50 ms padding, the exact official track is durably recorded as
+`excluded_source_audio` in the staged record and group manifest. This does not
+substitute, skip silently, or create activation rows. A bounded failure diagnostic
+and decoder attempts are retained. All other failures remain visible and block
+completion. Ctrl-C or process termination leaves durable staging for resume.
+A durable exclusion is reused on resume; included staged tensors are checksum-checked
+and reused without re-running MusicGen.
 A checksum conflict requires investigation/restoration, not deletion of production
 objects. Keep local metadata/receipts until the extraction has been audited.
 

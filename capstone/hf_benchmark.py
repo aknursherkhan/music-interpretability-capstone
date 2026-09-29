@@ -7,6 +7,7 @@ import math
 import os
 from pathlib import Path
 import platform
+import shutil
 import subprocess
 import statistics
 import time
@@ -35,6 +36,47 @@ PROTOCOL = {
 }
 
 
+class AudioQualityError(ValueError):
+    """Source audio cannot produce a valid protocol waveform."""
+
+    def __init__(self, reason, decoder_attempts):
+        super().__init__(reason)
+        self.decoder_attempts = decoder_attempts
+        self.reason = reason
+
+
+def _failure_summary(message, path):
+    summary = " ".join(str(message).replace(str(path), "<audio>").split())
+    return summary[:1000] or "decoder failed without diagnostic"
+
+
+def _ffmpeg_decode(path):
+    executable = shutil.which("ffmpeg")
+    if executable is None:
+        return None, "ffmpeg executable not found"
+    try:
+        result = subprocess.run(
+            [executable, "-v", "error", "-xerror", "-nostdin", "-i", str(path),
+             "-map", "0:a:0", "-vn", "-sn", "-dn", "-ac", "1", "-ar",
+             str(SAMPLE_RATE), "-f", "f32le", "-acodec", "pcm_f32le", "pipe:1"],
+            check=False, capture_output=True, timeout=120,
+        )
+    except subprocess.TimeoutExpired:
+        return None, "ffmpeg decode timed out after 120 seconds"
+    except OSError as error:
+        return None, _failure_summary(error, path)
+    if result.returncode:
+        detail = _failure_summary(result.stderr.decode("utf-8", "replace"), path)
+        return None, f"ffmpeg exited {result.returncode}: {detail}"
+    import numpy as np
+    if not result.stdout or len(result.stdout) % np.dtype("<f4").itemsize:
+        return None, "ffmpeg produced empty or misaligned PCM output"
+    decoded = np.frombuffer(result.stdout, dtype="<f4").copy()
+    if not decoded.size or not np.isfinite(decoded).all():
+        return None, "ffmpeg produced empty or nonfinite PCM output"
+    return decoded, None
+
+
 def benchmark_waveform(path):
     """Decode fully, mix to mono, resample, then trim/pad at 32 kHz.
 
@@ -44,26 +86,65 @@ def benchmark_waveform(path):
     import numpy as np
     import soundfile as sf
     from scipy.signal import resample_poly
-    decoded, sr = sf.read(path, dtype="float32", always_2d=True)
-    original_samples = len(decoded)
-    if not original_samples or not np.isfinite(decoded).all():
-        raise ValueError(f"{path.name}: empty or nonfinite audio")
-    y = decoded.mean(axis=1)
-    divisor = math.gcd(sr, SAMPLE_RATE)
-    y = resample_poly(y, SAMPLE_RATE // divisor, sr // divisor).astype(np.float32)
+    attempts = []
+    try:
+        decoded, sr = sf.read(path, dtype="float32", always_2d=True)
+    except (sf.LibsndfileError, OSError, RuntimeError) as error:
+        reason = ("libsndfile decode error" if isinstance(error, sf.LibsndfileError)
+                  else _failure_summary(error, path))
+        attempts.append({
+            "decoder": "soundfile", "status": "failed",
+            "reason": reason,
+        })
+        y, ffmpeg_error = _ffmpeg_decode(path)
+        if ffmpeg_error is not None:
+            attempts.append({
+                "decoder": "ffmpeg", "status": "failed", "reason": ffmpeg_error,
+            })
+            raise AudioQualityError("SoundFile and ffmpeg could not decode source audio",
+                                    attempts) from error
+        attempts.append({"decoder": "ffmpeg", "status": "succeeded"})
+        decoder = "ffmpeg_fallback"
+        sr = SAMPLE_RATE
+        decoder_output_samples = len(y)
+        original_samples = None
+        original_sample_rate = None
+        original_channels = None
+    else:
+        attempts.append({"decoder": "soundfile", "status": "succeeded"})
+        decoder = "soundfile"
+        original_samples = len(decoded)
+        decoder_output_samples = len(decoded)
+        original_sample_rate = sr
+        original_channels = decoded.shape[1]
+        if not original_samples or not np.isfinite(decoded).all():
+            raise AudioQualityError("SoundFile decoded empty or nonfinite audio", attempts)
+        y = decoded.mean(axis=1)
+    if not len(y):
+        raise AudioQualityError("Decoded audio is empty", attempts)
+    if sr != SAMPLE_RATE:
+        divisor = math.gcd(sr, SAMPLE_RATE)
+        y = resample_poly(y, SAMPLE_RATE // divisor, sr // divisor).astype(np.float32)
+    else:
+        y = np.asarray(y, dtype=np.float32)
     resampled_samples = len(y)
     pad_samples = max(0, TARGET_SAMPLES - resampled_samples)
     if pad_samples > MAX_PAD_SAMPLES:
-        raise ValueError(f"{path.name}: requires {pad_samples} padding samples; limit is {MAX_PAD_SAMPLES}")
+        raise AudioQualityError(
+            f"requires {pad_samples} padding samples; limit is {MAX_PAD_SAMPLES}", attempts)
     y = np.pad(y[:TARGET_SAMPLES], (0, pad_samples))
     if y.shape != (TARGET_SAMPLES,) or not np.isfinite(y).all():
-        raise ValueError(f"{path.name}: invalid waveform")
+        raise AudioQualityError("decoded waveform is invalid or nonfinite", attempts)
     rms = float(np.sqrt(np.mean(y ** 2)))
     if rms <= 1e-7:
-        raise ValueError(f"{path.name}: silent excerpt")
+        raise AudioQualityError("decoded audio is silent", attempts)
     return y, rms, {
-        "original_decoded_samples": original_samples, "original_sample_rate": sr,
-        "original_channels": decoded.shape[1],
+        "decoder": decoder, "decoder_attempts": attempts,
+        "original_decoded_samples": original_samples,
+        "original_sample_rate": original_sample_rate,
+        "original_channels": original_channels,
+        "decoder_output_sample_rate": SAMPLE_RATE,
+        "decoder_output_samples": decoder_output_samples,
         "original_resampled_samples": resampled_samples,
         "trim_samples": max(0, resampled_samples - TARGET_SAMPLES),
         "pad_samples": pad_samples, "pad_duration_ms": pad_samples / SAMPLE_RATE * 1000,
