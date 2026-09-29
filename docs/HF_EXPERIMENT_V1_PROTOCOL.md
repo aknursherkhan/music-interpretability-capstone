@@ -1,9 +1,9 @@
 # Hugging Face Experiment V1 protocol
 
-Status: scientific choices frozen; production extraction and SAE training gated
-on the feasibility decisions below. Recorded 2026-09-29 for `hf-capstone-v1`.
-This document specifies the next experiment; it does not report a completed
-FMA-medium run or change the existing implementation.
+Status: extraction protocol finalized on 2026-09-29 for `hf-capstone-v1`.
+Production implementation and bounded validation are authorized. A full extraction
+run is a separate explicit action; none is launched by this task. SAE training
+choices listed below still require approval. This is not a completed dataset run.
 
 ## Scope and evidence
 
@@ -43,9 +43,10 @@ silently exclude earlier pilot tracks.
 
 Establish medium membership, exact split counts, artist overlap, archive paths,
 source hashes and missing/corrupt audio from official metadata and the actual
-files before production extraction. The current manifest audit covers
-FMA-small only. The benchmark's 25,000-track medium estimate is a planning basis,
-not verification that all those files are present and usable.
+files before production extraction. The existing manifest builder supports the official nested small+medium subset:
+25,000 tracks, with 19,922 training, 2,505 validation and 2,573 test tracks.
+Validate these counts and artist separation against the official metadata before
+extraction; membership does not establish audio availability or successful decoding.
 
 Fit SAEs only on the training split. Preserve validation for model selection and
 reserve test data for evaluation after choices are fixed. Use all retained
@@ -147,8 +148,8 @@ change the scientific choice to retain every eligible position.
 Use a **Top-K SAE with reconstruction mean squared error (MSE)** and evaluate
 both **k=32 and k=100**. These choices preserve the reference method's sparse
 reconstruction framework and its two sparsity settings, allowing comparison of
-reconstruction at different active-feature budgets. Dictionary expansion and
-training budgets remain open; the earlier experiment's optimizer and
+reconstruction at different active-feature budgets. Both **4× and 32× expansions** crossed with **k=32 and k=100** are core
+experiment conditions, at every selected layer. Training budgets remain open; the earlier experiment's optimizer and
 initialization settings are not automatically frozen by this document.
 
 **Do not normalize activations before SAE training or evaluation.** Feed residual
@@ -166,30 +167,85 @@ always harmful. Raw scales may differ across layers, so raw MSE alone does not
 rank their semantic quality, and optimization must be benchmarked at those scales.
 A learned SAE decoder bias and normalization of decoder dictionary weights are
 separate model choices, not preprocessing normalization of input activations.
-Likewise, storage quantization is separate: benchmark float16 storage estimates
-and error checks do not by themselves freeze the production cache format.
+Production activation storage is **float32**, with no quantization or activation
+normalization. Earlier float16 estimates and archived experiments remain historical
+evidence and do not define this cache.
 
-## TBD: dedicated SAE feasibility benchmark
+## Production extraction and storage
 
-Benchmark representative raw activations from this 30 s HF path before freezing
-any of the following. A layer-12 trial can assess feasibility, but does not prove
-convergence or justify layer-wide scientific conclusions.
+Use Apple Silicon MPS float32 decoder inference and CPU EnCodec. Extract all five
+layers together, preserving every valid delayed-codebook position. Revalidate hook
+mapping on the first extracted track after each process start. Record actual token
+indices, count, shape and preprocessing; unexpected full-context lengths stop the
+run for investigation instead of silently changing the retention policy.
 
-| Unresolved choice | Evidence needed before freezing |
-| --- | --- |
-| Primary dictionary expansion: **4× vs 32×** | Compare 4,096 vs 32,768 features at width 1,024; measure memory, throughput and numerical stability for both k settings. |
-| **SAE batch size** | Measure viable batches with training/optimizer memory and realistic activation delivery. |
-| **Exact training/update/token budget** | Use measured throughput and declared coverage/repetition; specify updates and processed training tokens explicitly. |
-| **Number of seeds** | Set a feasible repeated-run budget before outcome-based selection. |
-| **SAE device: MPS vs CPU** | Compare actual optimization workloads; decoder inference speed does not settle SAE training speed. |
-| **Activation buffering/sharding strategy** | Measure disk/memory/I/O needs and decide storage precision, shard layout and loading/shuffling while preserving splits and all positions. |
+Use deterministic groups of **16 tracks within each official split**, sorted by
+track ID. Shards are layer-specific, immutable float32 arrays with per-track offsets.
+Never combine training, validation and test in one shard. Store a versioned run
+identity, official population, source metadata hashes, runtime/source provenance,
+track audio hashes, preprocessing, mapping checks, token indices/ranges, shard
+checksums, upload receipts, failures and resume state. Smoke artifacts have a separate
+namespace from production. Checkpoint locally using durable atomic writes, and
+publish immutable group manifests to Azure after all five layer shards verify.
+A group is committed only after its remote manifest verifies. Resume pending uploads
+before extracting more tracks. Existing objects are recognized by exact size, SHA-256 metadata and content type;
+committed receipts additionally pin ETags. Any mismatch is a conflict; never overwrite.
 
-The HF benchmark estimates 76.646 GB per layer and 383.232 GB for all five layers
-at medium scale in raw float16, excluding overhead. It discarded activations
-and trained no SAE. Those estimates motivate the feasibility work; they do not
-establish that the full pipeline fits. Record benchmark settings/results and
-freeze remaining implementation details explicitly rather than inheriting pilot
-defaults or treating released defaults as a complete paper run specification.
+Azure destination: private container `fma-activations-v1` in storage account
+`aknurmusicgencapstone`, Belgium Central, Azure for Students. Authenticate with
+Azure Identity `AzureCliCredential` using the existing `az login` session. No keys,
+connection strings, SAS tokens or credential material in source, configuration,
+logs or Git. Persist local SHA-256 before create-only uploads, enable SDK
+transactional MD5 transport validation, and verify HEAD properties (exact size,
+SHA-256 metadata, content type, and ETag) before removing local staging. Inherit the
+account tier. No full-object post-upload verification download is performed.
+SHA-256 metadata is the expected client hash, not a server-computed SHA-256.
+Resume reads bounded JSON manifests and checks shard properties, never shard bodies.
+The future training downloader must verify full local SHA-256 and byte length
+against the extraction manifest, using its ETag, before any array is used.
+
+Use the isolated persistent local environment
+`$HOME/.venvs/musicdiscovery-capstone-prod`, created with the exact lockfile and
+model/production extras. Setup and import/MPS verification commands are in
+[the production guide](PRODUCTION_EXTRACTION.md). Do not use cloud-placeholder
+`.venv-capstone` or an OS-temporary environment for multi-day extraction.
+
+At the observed 1497×1024 shape, float32 storage is 6,131,712 bytes/track/layer:
+153.293 GB/layer, **766.464 GB total** (713.825 GiB), before overhead. A 16-track
+five-layer group is about **468 MiB**. Bounded audio fetching and one-at-a-time
+shard assembly uses about **936 MiB** at peak; including durable manifests,
+budget **1.5 GiB** incremental local state. Reserve at least
+2 GiB of free disk beyond the staging allowance. Existing model caches, metadata,
+OS swap and other applications are separate. Never accumulate the full archive or
+full activation population locally.
+
+Official FMA distributes ZIP archives, not a documented individual-track API.
+Use remote member access only after validating actual host byte-range responses,
+archive identity and ZIP member checksums; fail closed if support changes. Keep
+network requests, member sizes and local cache bounded. Also support existing
+local audio, copying only the current track to owned staging; do not delete inputs.
+The implementation guide records host probe evidence and the fallback limitations.
+No full-archive download or automatic mirror/substitute is authorized.
+
+## SAE methodology decisions still requiring approval
+
+The completed [SAE feasibility report](SAE_FEASIBILITY_2026-09-29.md) provides bounded
+engineering evidence; do not rerun broad feasibility studies. Keep both 4× and 32×,
+k=32/100. MPS batches 4096 (4×) and 1024 (32×) are measured candidates, not approved
+production training settings. Batch size, device, seeds, update/token budgets,
+optimizer details and streaming/shuffling policy still need a training specification.
+These training decisions do not block implementing the settled extraction cache.
+
+**MSE scaling is unresolved.** `capstone/sae_feasibility.py` averages squared error
+over tokens and coordinates. The released `musicgen_sae_training_runner.py` delegates
+to SAE Lens; its config has `mse_loss_normalization: null`. The inspected installed
+SAE Lens 5.3.2 sums coordinates and averages tokens, giving a factor of 1024 at this
+width. Neither activation normalization nor storage precision resolves this.
+The authors' public requirements also pin SAE Lens 5.3.2 (verified 2026-09-29);
+their runner delegates to it. See [implementation evidence and run instructions](PRODUCTION_EXTRACTION.md).
+Approve the loss reduction and associated optimizer settings before production SAE training. Also resolve the
+reported decoder-gradient projection timing difference. Do not silently adopt the
+feasibility objective or claim exact reproduction of published checkpoints.
 
 ## Known deviations from the reference paper
 
@@ -200,23 +256,19 @@ defaults or treating released defaults as a complete paper run specification.
   handling, zero-text path and MPS float32 decoder execution replace the
   AudioCraft reference path. Hook equality within HF does not establish
   cross-framework activation equivalence.
-- **Training configuration:** expansion, budget, seeds, device and buffering are
-  unresolved. Shared Top-K/MSE and k values do not imply identical optimization
+- **Training configuration:** both expansions are retained; budget, seeds, device,
+  loss reduction and training buffering remain unresolved. Shared Top-K/MSE and k values do not imply identical optimization
   or reproduction of the paper's checkpoints.
 - **Evidence scope:** SAE reconstruction and held-out evaluation do not reproduce
   the reference study's automated semantic labeling, CLAP evaluation, human
   validation or generation steering. Good reconstruction or genre association
   alone does not establish interpretable concepts or causal control.
 
-## Not yet authorized
+## Execution boundaries
 
-**Do not start full FMA-medium activation extraction/caching or production SAE
-training until the dedicated SAE feasibility benchmark has resolved and frozen
-all six TBDs above.** A successful ten-track decoder benchmark is not this gate.
-Medium manifest/provenance and failure checks must also be established before
-production use. Record the frozen decisions and obtain authorization to proceed;
-this protocol alone is not authorization for a full run.
-
-The current task authorizes this document only: no code changes, dataset
-extraction, training, FMA-large expansion or commit. Future bounded feasibility
-work is a prerequisite, not an activity performed or authorized by this edit.
+This task authorizes production extraction code, focused CPU-safe tests, dry-run
+planning and bounded verification. **Do not launch the 25,000-track extraction,
+download the full FMA-medium archive, train production SAEs, commit or push.**
+Use the explicit full-run command in the implementation guide only when the user
+chooses to start it. Failures remain visible and block declaring the dataset complete;
+there is no substitution, implicit cohort reduction or reshuffle.

@@ -5,6 +5,7 @@ requires-python = ">=3.10,<3.11"
 dependencies = ["numpy==1.26.4", "scipy==1.15.3", "soundfile==0.13.1"]
 
 [project.optional-dependencies]
+production = ["azure-identity==1.25.0", "azure-storage-blob==12.26.0"]
 model = ["torch==2.3.0", "transformers==4.38.1", "huggingface-hub==0.36.2", "tokenizers==0.15.2", "safetensors==0.4.5"]
 
 [tool.uv]
