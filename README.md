@@ -12,7 +12,7 @@ This project studies whether sparse autoencoders (SAEs) provide useful, interpre
 | Layer 6 / 4× / k=32 sentinel, seed 42 | Complete: 29,791,808 vectors, 930,994 optimizer steps |
 | Frozen-model validation scan | Complete: 2,504 tracks, 3,748,488 vectors |
 | EDA of full-validation summaries | Complete: dictionary use, genre associations, selected-example and boundary diagnostics |
-| Expanded definitive validation cache | In progress at the latest recorded update; completion and integrity have not been verified |
+| Expanded definitive validation cache | In progress |
 | Acoustic interpretation, controlled interventions, other SAE conditions | Not established by this run |
 | Held-out test evaluation | Untouched |
 
