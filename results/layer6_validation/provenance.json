@@ -1,0 +1,38 @@
+{
+  "source": "feature-full-val-l6-4x-k32-final (external input package)",
+  "source_hash_checks": {
+    "activation_time_000148.png": true,
+    "activation_time_000458.png": true,
+    "activation_traces.csv": true,
+    "coverage.csv": true,
+    "coverage.png": true,
+    "feature_summary.csv": true,
+    "firing_frequency.png": true,
+    "genre_selectivity.csv": true,
+    "genre_selectivity.png": true,
+    "run.json": true,
+    "top_examples.csv": true
+  },
+  "input_sha256": {
+    "activation_time_000148.png": "d461ac431c5171a803e5a6bfcfccf55e4adbcc7ffc9fde8527b2cd4c3262391a",
+    "activation_time_000458.png": "7761ba674e196157370e0bcd6f35d855eee3ae9e8ee7b96a6d66f9c4322cb3e7",
+    "activation_traces.csv": "3be5527cb401bd55671e27755423f49c11bda64f9f133dd868a6e3c0178f7ef2",
+    "coverage.csv": "970934ac2f565bf25c25bc68ef8dcfc2a1b994b04da5e783899ca9902938f73c",
+    "coverage.png": "16c11352de2102c43febeb6275e48dfd6547f2c1fbb79345c669eff797a142f2",
+    "feature_summary.csv": "20357e4ebc434147eebc74c0beaf4271b28071b4b211371746cc463ada7ea5db",
+    "firing_frequency.png": "a1143d9fc9ee50c44c9256a0399a8c7c4e8554637d24f36cfebfce2cd254f505",
+    "genre_selectivity.csv": "97a37a6ed8fa0d68644cd5f4e5d164c363e9d9e079e2a5c29fa13e89bac10404",
+    "genre_selectivity.png": "da5e01291701f3822b8f02efe9f3d2e5d182b236ad16bd53e7022037d9f34a2b",
+    "run.json": "00344a03f5549f1cc734717fcd651f9679e375bc843d1239ca1bd7650aea68e8",
+    "top_examples.csv": "f5ea84c9e66deaa67c3e25ecc2269c3924544a21cbce13c5983b2a9a23bd5c84"
+  },
+  "versions": {
+    "python": "3.12.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "matplotlib": "3.8.4",
+    "sklearn": "1.4.2"
+  },
+  "note": "Original input hashes, not hashes of redacted public metadata. Raw inputs and run-specific infrastructure receipts are not committed."
+}

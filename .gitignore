@@ -200,3 +200,26 @@ model-cache/
 /experiments/hf_sae_verified/tracks.csv
 /experiments/hf_sae_verified/genres.csv
 /experiments/hf_sae_verified/fma_metadata/
+
+# External capstone inputs and generated research products
+/inputs/
+/output/
+/tmp/
+/cache/
+/metadata/audit/
+*.h5
+*.hdf5
+*.arrow
+*.zarr/
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.tgz
+*.7z
+*.pdf
+*.pptx
+*.docx
+# Keep the curated aggregate results; write new runs under outputs/.
+/analysis/layer6_validation/figures/
+/analysis/layer6_validation/tables/

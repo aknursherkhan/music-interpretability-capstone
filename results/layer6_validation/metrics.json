@@ -1,0 +1,43 @@
+{
+  "tracks": 2504,
+  "vectors": 3748488,
+  "observed": 362,
+  "unobserved": 3734,
+  "frequency_magnitude_spearman": -0.7202945867838161,
+  "concentration": {
+    "activation_count": {
+      "n50": 89,
+      "n90": 245,
+      "effective_features": 225.4036051912481,
+      "gini_observed": 0.3978477091115992
+    },
+    "activation_mass": {
+      "n50": 77,
+      "n90": 264,
+      "effective_features": 63.95959445090001,
+      "gini_observed": 0.41810873818243627
+    }
+  },
+  "median_track_prevalence": 0.9964057507987221,
+  "median_top20_artists": 16.0,
+  "boundary_all20": 5,
+  "nominal_bh_supported_pairs": 423,
+  "pca_first2": 0.7846886375111841,
+  "tsne": [
+    {
+      "perplexity": 15,
+      "seed": 42,
+      "trustworthiness_k10": 0.9170003109229629
+    },
+    {
+      "perplexity": 30,
+      "seed": 42,
+      "trustworthiness_k10": 0.9162190173239897
+    },
+    {
+      "perplexity": 30,
+      "seed": 7,
+      "trustworthiness_k10": 0.9177417426036211
+    }
+  ]
+}

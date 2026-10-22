@@ -1,0 +1,7 @@
+{
+  "batch_size": 256,
+  "top_n": 20,
+  "selected_features": [0, 1, 2, 3],
+  "trace_tracks": 2,
+  "heatmap_features": 24
+}

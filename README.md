@@ -1,331 +1,48 @@
-> **Capstone Mac + Colab setup:** start with [the setup guide](docs/CAPSTONE_SETUP.md). The new runner is limited to ten tracks. Historical experiments and outputs are preserved.
+# Music interpretability capstone
 
-# Discovering and Steering Interpretable Concepts in Large Generative Music Models
+Aknur Sherkhan · CS / Social Sciences capstone · Machine Learning track
 
-![Python version](https://img.shields.io/badge/python-3.10-blue)
-![Package version](https://img.shields.io/badge/version-0.1.0-green)
-![GitHub license](https://img.shields.io/github/license/PapayaResearch/musicdiscovery)
+This project studies whether sparse autoencoders (SAEs) provide useful, interpretable descriptions of MusicGen's internal representations. The current work focuses on one **MusicGen-small Layer 6 SAE**, trained on FMA activations with **4× expansion (1,024 → 4,096 dimensions) and TopK-32**. Feature interpretation and causal steering are research goals; neither has been established by the current results.
 
-> [!NOTE]
-> Code for the **ICLR 2026** paper **[Discovering and Steering Interpretable Concepts in Large Generative Music Models](https://arxiv.org/abs/2505.18186)**. You can find examples in our interactive dashboard [here](https://musicdiscovery.media.mit.edu/dashboard).
+## Status — 22 October 2026
 
-We introduce a method to discover musical concepts by training sparse autoencoders (SAEs) on the residual stream activations of a transformer-based music generation model (MusicGen), and then to automatically label such concepts.
+| Work | Status |
+| --- | --- |
+| CUDA training and checkpoint recovery | Implemented; completed sentinel uses the RNG-isolated recovery workflow |
+| Layer 6 / 4× / k=32 sentinel, seed 42 | Complete: 29,791,808 vectors, 930,994 optimizer steps |
+| Frozen-model validation scan | Complete: 2,504 tracks, 3,748,488 vectors |
+| EDA of full-validation summaries | Complete: dictionary use, genre associations, selected-example and boundary diagnostics |
+| Expanded definitive validation cache | In progress at the latest recorded update; completion and integrity have not been verified |
+| Acoustic interpretation, controlled interventions, other SAE conditions | Not established by this run |
+| Held-out test evaluation | Untouched |
 
-## Installation
+The frozen training horizon was **29,791,797 requested vectors**. Completing the last batch of 32 produced an 11-vector overshoot. This is one seed and one condition, not a completed layer/configuration sweep.
 
-### Requirements
+## Current findings
 
-Create the environment as shown below (we recommend using `uv`):
+- **362 of 4,096 features (8.84%)** activate positively somewhere in the full validation set. The other 3,734 are **unobserved on this corpus**, not proven permanently inactive.
+- Among observed features, firing frequency and mean positive coefficient have Spearman **ρ = −0.720**. This is a descriptive dictionary-level relationship, not evidence of semantic specialization.
+- Median observed-feature track prevalence is **99.64%**. Binary track presence obscures variation in firing rate and magnitude.
+- Five features have all their saved top-20 examples within the first or last second of a clip. These selected extrema motivate boundary checks; they do not describe all activation positions.
 
-```bash
-conda create -n musicdiscovery python=3.10
-conda activate musicdiscovery
-conda install -c conda-forge ffmpeg
-pip install uv
-uv pip sync requirements.txt
-```
+![Validation dictionary activity](results/layer6_validation/figures/01_activity_distributions.png)
 
-If you plan to run Essentia labeling, download required TensorFlow models once:
+Only observed features enter the frequency and coefficient histograms. Coefficients are not reconstruction contributions. See the [validation findings and limitations](results/layer6_validation/README.md).
 
-```bash
-./scripts/dl_essentia.sh
-```
+## Code and reproduction
 
-## Data
+- [`capstone/feature_analysis/`](capstone/feature_analysis/README.md): frozen-weight export, sparse inference, validation aggregation and tests. The source used by the completed scan is preserved with portability changes documented below.
+- [`analysis/layer6_validation/`](analysis/layer6_validation/README.md): the completed EDA and candidate-ranking sensitivity calculations, runnable from the original summary package without model inference.
+- [`experiments/l6_sentinel/`](experiments/l6_sentinel/README.md): selected, byte-identical training and recovery source from the executed sentinel package, plus configuration notes and source hashes. This is a source record, not a standalone training distribution.
+- [`docs/RESEARCH_STATUS.md`](docs/RESEARCH_STATUS.md): work since the September repository update and the pending cache protocol.
+- [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md): provenance, environments, external inputs and verification limits.
 
-This codebase will currently support the following datasets:
-- **MusicSet**: 10-second audio clips (MusicSet corpus) configured in `conf/dataset/musicset.yaml`. This is the dataset we use in the paper's results, but it has since unfortunately been taken down.
-- **FMA**: Clips from the Free Music Archive (small/large) configured in `conf/dataset/fma-small.yaml` and `conf/dataset/fma-large.yaml`
+Audio, activation shards, checkpoints, private deployment metadata and generated caches are external to Git. A fresh clone supports the synthetic validation tests; reproducing the research results also requires the recorded external inputs.
 
-Override the default cache location for these with `general.cache_dir` in the configuration if needed.
+## Interpretation limits
 
-## Configuration
+Genre labels are coarse metadata. Enrichment or depletion does not identify a musical concept. Top-20 examples contain repeated positions and tracks, and artist dependence prevents treating the reported track-level intervals or multiple-testing results as confirmatory. PCA/t-SNE in the EDA describe **genre-association profiles**, not acoustic embeddings or decoder geometry. Validation is used for exploration and method development; test remains untouched.
 
-> [!IMPORTANT]
-> We use [Hydra](https://hydra.cc/) to configure everything. The configuration can be found in `conf/config.yaml`, with specific sub-configs in sub-directories of `conf/`.
+## Upstream work
 
-The default config has `model=musicgen-small` and `dataset=fma-small`.
-
-### Caching Activations
-
-This step is optional but recommended for faster subsequent training runs. It caches the activations of a MusicGen model's layer for the specified dataset.
-
-```bash
-python3 cache_activations_with_musicgen.py \
-  model=musicgen-small \
-  dataset=fma-small \
-  saeconfig=musicgen-main \
-  cacheconfig=musicgen-main \
-  saeconfig.hook_layer=21
-```
-
-### Training the Sparse Autoencoder (SAE)
-
-This step trains a sparse autoencoder, either by obtaining activations as needed, or from the cached activations from the previous step.
-
-```bash
-python3 train_sae_on_musicgen.py \
-  model=musicgen-small \
-  dataset=fma-small \
-  saeconfig=musicgen-main \
-  saeconfig.use_cached_activations=true \
-  saeconfig.cached_activations_path="$(pwd)/outputs/<path-to-cached-activations>" \
-  saeconfig.hook_layer=21
-```
-
-### Extracting SAE-Encoded Concept Features
-
-This will apply the trained SAE to the validation set of the given dataset, and write the encoded features to disk. The config's `evaluation.checkpoints_dir` should point to the directory where the SAE model checkpoints are saved.
-
-```bash
-python3 extract_concepts.py \
-  dataset=fma-small \
-  evaluation.checkpoints_dir="$(pwd)/outputs/<path-to-checkpoints-dir>"
-```
-
-This writes `validation-features.pt` (by default) under each discovered checkpoint subdirectory.
-
-### Labeling Concepts
-
-Labeling the concepts requires a few extra steps.
-
-1) collect max-activating example candidates:
-
-```bash
-python3 scripts/collect_samples.py \
-  --features-dir "$(pwd)/outputs/<path-to-checkpoints-dir>" \
-  --features-file validation-features.pt
-```
-
-Note the `--dataset` argument (you may need to set this).
-
-2) label the concepts using Essentia (you may need to first run `./scripts/dl_essentia.sh`):
-
-```bash
-python3 scripts/label_concepts-essentia.py \
-  --input_dir concepts_validation-features \
-  --set validation-features_pct-selective \
-  --output_file data/labels_essentia.jsonl \
-  --n_workers 16
-```
-
-3) label the concepts using Gemini.
-
-Set up credentials for `google.genai` (for example via `GEMINI_API_KEY` or equivalent Google AI auth config), then:
-
-```bash
-python3 scripts/label_concepts-gemini.py \
-  --features_path concepts_validation-features \
-  --output_file data/concepts_gemini.jsonl \
-  --model gemini-3-flash-preview \
-  --jobs 32
-```
-
-### Concept Embeddings, Additional Metrics
-
-Compute CLAP-based embeddings and coherence:
-
-```bash
-python3 scripts/concept_embeddings.py \
-  --input_dir concepts_validation-features \
-  --num_workers 16
-
-python3 scripts/concept_coherence.py \
-  --input_dir concepts_validation-features \
-  --num_workers 16
-
-# Download the CLAP checkpoint
-wget https://huggingface.co/lukewys/laion_clap/resolve/main/music_audioset_epoch_15_esc_90.14.pt -O data/music_audioset_epoch_15_esc_90.14.pt
-
-python3 scripts/compute_clapscore.py \
-  --input_dir concepts_validation-features \
-  --essentia_file data/labels_essentia.jsonl \
-  --gemini_file data/concepts_gemini.jsonl \
-  --outfile data/scores_clap.json
-```
-
-If you switch input directories between runs, remove the old cached file lists so scripts rescan from the right source:
-
-```bash
-rm -f feature_dirs.json feature_dirs_cache.json
-```
-
-### Compressing Audio for Dashboard
-
-If you want to quickly compress the audio files for deployment (e.g. in an interactive dashboard, like ours):
-
-```bash
-python3 scripts/compress_tree_of_audio.py \
-  --input_dir concepts_validation-features \
-  --output_dir dashboard_audio \
-  --num_workers 16
-```
-
-### Auxiliary Scripts
-
-Additional helper scripts in `scripts/` include checkpoint gathering and more:
-- `scripts/gather_checkpoints.py`
-
-## Steering
-
-### Generating Steered Audio
-
-First, run a bootstrap pass to steer all available features and identify the most steerable ones. Omit `--features` to steer all features. Note that `PLACEHOLDER` is a literal token in the checkpoint path — the script replaces it with each SAE name automatically:
-
-```bash
-python3 steering_concepts.py \
-  --checkpoint /path/to/PLACEHOLDER/facebook/musicgen-large/cfg.json \
-  --dataset concepts_validation-features \
-  --output results/bootstrap
-```
-
-### Evaluating Bootstrap Results
-
-Evaluate the bootstrap audio to identify the most steerable features:
-
-```bash
-python3 evaluate_steering.py \
-  --results results/bootstrap/musicgen-large \
-  --dataset concepts_validation-features \
-  --output results/bootstrap/musicgen-large/evaluation_results.json
-```
-
-### Analyzing Bootstrap Results
-
-Rank features by steering improvement and export `top_steerable_features.json`:
-
-```bash
-python3 scripts/analyze_steering_results.py \
-  --results results/bootstrap/musicgen-large/evaluation_results.json \
-  --strength 1.0 \
-  --baseline 3
-```
-
-This writes `top_steerable_features.json` and `steering_improvement_distributions.png` alongside the results file.
-
-### Targeted Steering
-
-Run a targeted pass on the top features using `--features`, optionally sweeping multiple strengths:
-
-```bash
-python3 steering_concepts.py \
-  --checkpoint /path/to/PLACEHOLDER/facebook/musicgen-large/cfg.json \
-  --dataset concepts_validation-features \
-  --output results/steered \
-  --features results/bootstrap/musicgen-large/top_steerable_features.json \
-  --strengths 0.5 1.0 2.0
-```
-
-### Evaluating Steered Audio
-
-Evaluate the generated audio against feature examples using CLAP embeddings:
-
-```bash
-python3 evaluate_steering.py \
-  --results results/steered/musicgen-large \
-  --dataset concepts_validation-features \
-  --output results/steered/musicgen-large/evaluation_results.json
-```
-
-### Analyzing Results
-
-Compute steering improvement metrics, rank features, and export a LaTeX table:
-
-```bash
-python3 scripts/analyze_steering_results.py \
-  --results results/steered/musicgen-large/evaluation_results.json \
-  --strength 1.0 \
-  --baseline 3
-```
-
-This writes `top_steerable_features.json` and `steering_improvement_distributions.png` alongside the results file.
-
-### Collecting Audio Samples
-
-Collect the top-activating feature example audios for the top steerable features:
-
-```bash
-python3 scripts/collect_concept_samples.py \
-  --json results/steered/musicgen-large/top_steerable_features.json \
-  --data-dir concepts_validation-features \
-  --output-dir collected_features
-```
-
-Collect the corresponding baseline and steered audio files into a flat directory:
-
-```bash
-python3 scripts/collect_steered_samples.py \
-  --features results/steered/musicgen-large/top_steerable_features.json \
-  --results results/steered/musicgen-large \
-  --output collected_steered \
-  --strength 1.0
-```
-
-## Analysis Notebooks
-
-Jupyter notebooks under `analysis/` run the visualizations and other analyses described in the paper. They include:
-- `analysis/plot_feature_layer_analysis.ipynb`: Analyzes feature counts and layer activations.
-- `analysis/plot_clap_scores_analysis.ipynb`: Analyzes CLAP scores across model variants and layers.
-- `analysis/utils.py`: Supporting functions for the analysis notebooks.
-
-## Checkpoints
-
-We currently host SAE checkpoints on AWS S3 (cfg = config, w = weights, sp = sparsity).
-
-### MusicGen-Small
-
-| exp |   k | L2                                                                                                                                                                                                                                                                                                                                                                                                          | L6                                                                                                                                                                                                                                                                                                                                                                                                          | L12                                                                                                                                                                                                                                                                                                                                                                                                            | L18                                                                                                                                                                                                                                                                                                                                                                                                            | L22                                                                                                                                                                                                                                                                                                                                                                                                            |
-| --: | --: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   4 |  32 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_1/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_1/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_1/facebook/musicgen-small/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_5/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_5/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_5/facebook/musicgen-small/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-small/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_17/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_17/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_17/facebook/musicgen-small/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_21/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_21/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_21/facebook/musicgen-small/sparsity.safetensors)       |
-|   4 | 100 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_1/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_1/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_1/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_5/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_5/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_5/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_11/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_11/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_11/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_17/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_17/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_17/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_21/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_21/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_21/facebook/musicgen-small/sparsity.safetensors)    |
-|  32 |  32 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_1/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_1/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_1/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_5/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_5/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_5/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_11/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_11/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_11/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_17/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_17/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_17/facebook/musicgen-small/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_21/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_21/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_21/facebook/musicgen-small/sparsity.safetensors)    |
-|  32 | 100 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_1/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_1/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_1/facebook/musicgen-small/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_5/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_5/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_5/facebook/musicgen-small/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_11/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_11/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_11/facebook/musicgen-small/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_17/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_17/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_17/facebook/musicgen-small/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_21/facebook/musicgen-small/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_21/facebook/musicgen-small/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_21/facebook/musicgen-small/sparsity.safetensors) |
-
-### MusicGen-Large
-
-| exp |   k | L2                                                                                                                                                                                                                                                                                                                                                                                                          | L12                                                                                                                                                                                                                                                                                                                                                                                                            | L24                                                                                                                                                                                                                                                                                                                                                                                                            | L36                                                                                                                                                                                                                                                                                                                                                                                                            | L46                                                                                                                                                                                                                                                                                                                                                                                                            |
-| --: | --: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-|   4 |  32 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_1/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_1/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_1/facebook/musicgen-large/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_11/facebook/musicgen-large/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_23/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_23/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_23/facebook/musicgen-large/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_35/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_35/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_35/facebook/musicgen-large/sparsity.safetensors)       | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_45/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_45/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_32_45/facebook/musicgen-large/sparsity.safetensors)       |
-|   4 | 100 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_1/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_1/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_1/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_11/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_11/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_11/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_23/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_23/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_23/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_35/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_35/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_35/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_45/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_45/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-4_k_100_45/facebook/musicgen-large/sparsity.safetensors)    |
-|  32 |  32 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_1/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_1/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_1/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_11/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_11/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_11/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_23/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_23/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_23/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_35/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_35/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_35/facebook/musicgen-large/sparsity.safetensors)    | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_45/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_45/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_32_45/facebook/musicgen-large/sparsity.safetensors)    |
-|  32 | 100 | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_1/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_1/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_1/facebook/musicgen-large/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_11/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_11/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_11/facebook/musicgen-large/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_23/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_23/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_23/facebook/musicgen-large/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_35/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_35/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_35/facebook/musicgen-large/sparsity.safetensors) | [cfg](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_45/facebook/musicgen-large/cfg.json) [w](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_45/facebook/musicgen-large/sae_weights.safetensors) [sp](https://music-discovery-sae-checkpoints.s3.amazonaws.com/sae-32_k_100_45/facebook/musicgen-large/sparsity.safetensors) |
-
-To download them all:
-
-```bash
-BASE="https://music-discovery-sae-checkpoints.s3.amazonaws.com"
-
-download_bundle() {
-  for exp in 4 32; do
-    for k in 32 100; do
-      for layer in "$@"; do
-        prefix="sae-${exp}_k_${k}_${layer}/facebook/${MODEL}"
-        outdir="sae-${exp}_k_${k}_layer_$((layer + 1))/${MODEL}"
-        mkdir -p "$outdir"
-        echo "Downloading ${prefix}"
-        curl -fL -o "${outdir}/cfg.json" "${BASE}/${prefix}/cfg.json"
-        curl -fL -o "${outdir}/sae_weights.safetensors" "${BASE}/${prefix}/sae_weights.safetensors"
-        curl -fL -o "${outdir}/sparsity.safetensors" "${BASE}/${prefix}/sparsity.safetensors"
-      done
-    done
-  done
-}
-
-MODEL="musicgen-small"; download_bundle 1 5 11 17 21
-MODEL="musicgen-large"; download_bundle 1 11 23 35 45
-```
-
-## Citing & Acknowledgements
-
-If this work was useful, please cite the following paper:
-```bibtex
-@article{singh2026discovering,
- title={Discovering and Steering Interpretable Concepts in Large Generative Music Models},
- author={Singh, Nikhil and Cherep, Manuel and Maes, Pattie},
- booktitle={The Fourteenth International Conference on Learning Representations},
- year={2026},
- url={https://arxiv.org/abs/2505.18186},
-}
-```
-
-We gratefully acknowledge AWS for providing computational resources through the AWS Research and Engineering Studio (RES) pilot program. We thank Brian McCarthy and Jared Novotny for their valuable support, and Peter Fisher (MIT ORCD) for making this collaboration happen. The authors acknowledge the MIT Office of Research Computing and Data for providing high performance computing resources that have contributed to the research results reported within this paper. MC is supported by a fellowship from “la Caixa” Foundation (ID 100010434) with code LCF/BQ/EU23/12010079. We also thank Michael Casey, Anna Huang, and the HAI-Res lab for supportive comments.
+This repository builds on [musicdiscovery](https://github.com/PapayaResearch/musicdiscovery), accompanying [Discovering and Steering Interpretable Concepts in Large Generative Music Models](https://arxiv.org/abs/2505.18186), and uses SAE Lens 5.3.2. Upstream paper results and published checkpoints are not capstone results. The inherited [upstream workflow](docs/UPSTREAM_WORKFLOW.md), code and license remain available. The September [Mac/Colab setup](docs/CAPSTONE_SETUP.md) and [`experiments/hf_sae_verified/`](experiments/hf_sae_verified/) are historical stages, not the current sentinel protocol.
