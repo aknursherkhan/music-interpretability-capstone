@@ -1,7 +1,5 @@
 # Music interpretability capstone
 
-Aknur Sherkhan · CS / Social Sciences capstone · Machine Learning track
-
 This project studies whether sparse autoencoders (SAEs) provide useful, interpretable descriptions of MusicGen's internal representations. The current work focuses on one **MusicGen-small Layer 6 SAE**, trained on FMA activations with **4× expansion (1,024 → 4,096 dimensions) and TopK-32**. Feature interpretation and causal steering are research goals; neither has been established by the current results.
 
 ## Status — 22 October 2026
@@ -13,17 +11,17 @@ This project studies whether sparse autoencoders (SAEs) provide useful, interpre
 | Frozen-model validation scan | Complete: 2,504 tracks, 3,748,488 vectors |
 | EDA of full-validation summaries | Complete: dictionary use, genre associations, selected-example and boundary diagnostics |
 | Expanded definitive validation cache | In progress |
-| Acoustic interpretation, controlled interventions, other SAE conditions | Not established by this run |
+| Acoustic interpretation, controlled interventions, other SAE conditions | Awaiting|
 | Held-out test evaluation | Untouched |
 
-The frozen training horizon was **29,791,797 requested vectors**. Completing the last batch of 32 produced an 11-vector overshoot. This is one seed and one condition, not a completed layer/configuration sweep.
+The frozen training horizon was **29,791,797 requested vectors**. Completing the last batch of 32 produced an 11-vector overshoot. This is one seed and one condition (not a completed layer/configuration sweep_.
 
 ## Current findings
 
 - **362 of 4,096 features (8.84%)** activate positively somewhere in the full validation set. The other 3,734 are **unobserved on this corpus**, not proven permanently inactive.
-- Among observed features, firing frequency and mean positive coefficient have Spearman **ρ = −0.720**. This is a descriptive dictionary-level relationship, not evidence of semantic specialization.
+- Among observed features, firing frequency and mean positive coefficient have Spearman **ρ = −0.720**. 
 - Median observed-feature track prevalence is **99.64%**. Binary track presence obscures variation in firing rate and magnitude.
-- Five features have all their saved top-20 examples within the first or last second of a clip. These selected extrema motivate boundary checks; they do not describe all activation positions.
+- Five features have all their saved top-20 examples within the first or last second of a clip. 
 
 ![Validation dictionary activity](results/layer6_validation/figures/01_activity_distributions.png)
 
@@ -38,10 +36,6 @@ Only observed features enter the frequency and coefficient histograms. Coefficie
 - [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md): provenance, environments, external inputs and verification limits.
 
 Audio, activation shards, checkpoints, private deployment metadata and generated caches are external to Git. A fresh clone supports the synthetic validation tests; reproducing the research results also requires the recorded external inputs.
-
-## Interpretation limits
-
-Genre labels are coarse metadata. Enrichment or depletion does not identify a musical concept. Top-20 examples contain repeated positions and tracks, and artist dependence prevents treating the reported track-level intervals or multiple-testing results as confirmatory. PCA/t-SNE in the EDA describe **genre-association profiles**, not acoustic embeddings or decoder geometry. Validation is used for exploration and method development; test remains untouched.
 
 ## Upstream work
 
