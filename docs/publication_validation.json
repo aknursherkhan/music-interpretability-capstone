@@ -1,0 +1,48 @@
+{
+  "audit_date": "2026-10-27",
+  "baseline_main": "5ee4f896fa88fd8af8c6176fc7e9c84e4e1bd5e9",
+  "extraction_branch_integrated": "1bb08746cb1220b98e620c23af4a6ebd9fcb19a8",
+  "unit_tests": {
+    "passed": 65,
+    "skipped": 1,
+    "command": "python -m unittest discover -s tests -v",
+    "environment": "existing musicdiscovery-capstone-prod Python; PyTorch 2.3.0"
+  },
+  "feature_analysis_tests": {
+    "passed": 12,
+    "skipped": 1,
+    "command": "python -m pytest -q capstone/feature_analysis/tests"
+  },
+  "skip_reason": "Optional external metadata fixtures were not supplied.",
+  "initial_environment_attempt": "Bundled document runtime lacked scientific test dependencies; tests were then completed in the existing project environment.",
+  "python_sources_parsed": 25,
+  "original_layer6_output_hashes_checked": 44,
+  "original_layer6_output_hash_mismatches": 0,
+  "analysis_source_transformations": "Eight scripts match original source after only repository-root substitutions and prose punctuation normalization.",
+  "layer22_archive": "results/layer22/archive_verification.json",
+  "secret_pattern_scan": "PASS: selected text files checked for signed storage URLs, account keys, GitHub token patterns and private keys.",
+  "prohibited_large_artifacts": "No audio, checkpoints, cache arrays or archives staged.",
+  "external_links": [
+    {
+      "url": "https://github.com/aknursherkhan/music-interpretability-capstone",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://github.com/PapayaResearch/musicdiscovery",
+      "status": 200
+    },
+    {
+      "url": "https://arxiv.org/abs/2505.18186",
+      "status": 200
+    }
+  ],
+  "repository_access_note": "Anonymous HTTPS returns 404; authenticated git access succeeds. Repository visibility was not changed.",
+  "scope": "Publication integrity, arithmetic cross-checks and CPU tests. Historical GPU/scientific-run receipts remain separate.",
+  "publication_verifier": {
+    "status": "PASS",
+    "files_checked": 152,
+    "relative_links": "PASS",
+    "core_cross_table_identities": "PASS"
+  },
+  "git_diff_check": "PASS; original CSV CRLF bytes preserved using scoped .gitattributes"
+}

@@ -1,0 +1,34 @@
+metric,value,units,definition
+coordinate_mse_global,0.0028236679757829416,squared activation units / coordinate,sum(residual_squared_norm) / (positions * 1024)
+coordinate_mse_mean_position,0.0028236679757829416,squared activation units / coordinate,mean(residual_squared_norm / 1024)
+coordinate_mse_median_position,0.002781790914013982,squared activation units / coordinate,median(residual_squared_norm / 1024)
+coordinate_mse_p01,0.0016350033518392592,squared activation units / coordinate,1st percentile across positions
+coordinate_mse_p05,0.0019669542089104652,squared activation units / coordinate,5th percentile across positions
+coordinate_mse_p25,0.0024405281874351203,squared activation units / coordinate,25th percentile across positions
+coordinate_mse_median,0.002781790914013982,squared activation units / coordinate,median across positions
+coordinate_mse_p75,0.0031645740382373333,squared activation units / coordinate,75th percentile across positions
+coordinate_mse_p95,0.0038145862403325733,squared activation units / coordinate,95th percentile across positions
+coordinate_mse_p99,0.004359178282320499,squared activation units / coordinate,99th percentile across positions
+coordinate_mse_max,0.009708378463983536,squared activation units / coordinate,maximum across positions
+normalized_error_mean,0.03671733292894555,ratio,mean(residual_squared_norm / input_squared_norm); excludes tiny input norms
+normalized_error_median,0.03759256283000233,ratio,median per-position normalized squared error
+normalized_error_p95,0.05659730082374128,ratio,95th percentile per-position normalized squared error
+cosine_similarity_mean,0.9814798330619993,cosine,mean(dot / (input norm * reconstruction norm)); excludes zero denominators
+cosine_similarity_median,0.9810600768852458,cosine,median valid per-position cosine similarity
+cosine_similarity_p05,0.9713406845707551,cosine,5th percentile valid per-position cosine similarity
+cosine_similarity_p95,0.9922014588597932,cosine,95th percentile valid per-position cosine similarity
+reconstruction_input_norm_ratio_mean,0.9811950060489184,ratio,mean(||reconstruction|| / ||input||); excludes tiny input norms
+reconstruction_input_norm_ratio_median,0.9823621820562075,ratio,median valid per-position reconstruction/input norm ratio
+reconstruction_input_norm_ratio_below_one_fraction,0.9917980262975366,fraction,fraction of valid positions where reconstruction norm is below input norm
+uncentered_input_energy,334895614.52920914,squared activation units,sum of cached input squared norms
+uncentered_reconstruction_energy,323873708.96588516,squared activation units,sum of cached reconstruction squared norms
+uncentered_residual_energy,10838513.175763607,squared activation units,sum of cached residual squared norms
+uncentered_energy_preserved_fraction,0.9676361447999245,fraction,1 - residual energy / uncentered input energy; not R-squared
+centered_input_total_sum_squares,41378555.78211117,squared activation units,within-track variance sum plus between-track mean sum of squares
+centered_r_squared,0.7380644884554108,R-squared,1 - residual SSE / globally centered input total sum of squares
+identity_max_absolute_error,7.081031799316406e-05,squared activation units,max(abs(input norm² + reconstruction norm² - 2 dot - residual norm²))
+identity_max_relative_error,4.152496466878708e-05,ratio,"max(abs(identity discrepancy) / max(stored residual norm², 1e-12))"
+identity_median_relative_error,1.7898084725953475e-06,ratio,median per-position identity relative error
+n_positions,3748488,positions,"2,504 tracks * 1,497 positions"
+n_tiny_input_norm_positions_excluded_from_nre,0,positions,input_squared_norm <= 1e-12
+n_zero_cosine_denominators_excluded,0,positions,input or reconstruction norm is zero

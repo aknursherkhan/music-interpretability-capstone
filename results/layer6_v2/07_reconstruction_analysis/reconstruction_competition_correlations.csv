@@ -1,0 +1,10 @@
+competition_or_activation_metric,spearman_rho_with_coordinate_mse,pearson_r_with_coordinate_mse,n_positions,interpretation
+positive_preactivation_count,0.24219671729397368,0.2687241547488695,3748488,descriptive association only; positions are dependent
+excess_positive_above_32,0.24219671729397368,0.2687241547488695,3748488,descriptive association only; positions are dependent
+topk_cutoff,0.44141936797032966,0.47387302394001746,3748488,descriptive association only; positions are dependent
+preactivation_mean_across_features,-0.21208351328346975,-0.20072379293637366,3748488,descriptive association only; positions are dependent
+preactivation_std_across_features,0.2045152436991447,0.1547181985645084,3748488,descriptive association only; positions are dependent
+preactivation_max_across_features,0.05338845100736381,0.0766030528550185,3748488,descriptive association only; positions are dependent
+selected_activation_sum,0.17402622524129874,0.1658812280349019,3748488,descriptive association only; positions are dependent
+selected_activation_mean,0.17402622524129874,0.1658812280349019,3748488,descriptive association only; positions are dependent
+selected_activation_max,0.05338845100736381,0.0766030528550185,3748488,descriptive association only; positions are dependent

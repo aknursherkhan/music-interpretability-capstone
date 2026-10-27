@@ -35,26 +35,46 @@ def encode(model, y):
 
 
 @torch.inference_mode()
-def hidden(model, pattern, keep, device):
+def hidden(model, pattern, keep, device, layers=(6, 12), mapping_checks=None):
     decoder = model.decoder.model.decoder
+    # Intermediate block outputs equal hidden_states[layer]; the final entry
+    # has an additional decoder layer norm, so it is not this residual site.
+    if not layers or len(set(layers)) != len(layers) or any(
+        not isinstance(l, int) or not 1 <= l <= len(decoder.layers) for l in layers
+    ):
+        raise ValueError("Layers must be distinct valid decoder layer numbers")
+    if mapping_checks is not None and len(decoder.layers) in layers:
+        raise ValueError("Final block output differs from final normalized HF hidden state")
     capture = {}
     handles = [
         decoder.layers[l - 1].register_forward_hook(
             lambda m, a, o, l=l: capture.__setitem__(l, o[0].detach())
         )
-        for l in [6, 12]
+        for l in layers
     ]
     try:
-        decoder(
+        result = decoder(
             input_ids=pattern.to(device),
-            encoder_hidden_states=torch.zeros(1, 1, 1024, device=device),
+            encoder_hidden_states=torch.zeros(1, 1, model.config.decoder.hidden_size, device=device),
             encoder_attention_mask=torch.zeros(1, 1, dtype=torch.long, device=device),
+            output_hidden_states=mapping_checks is not None,
             use_cache=False,
             return_dict=True,
         )
+        if mapping_checks is not None:
+            for l in layers:
+                observed, expected = capture[l], result.hidden_states[l]
+                if observed.shape != expected.shape or not torch.isfinite(observed).all():
+                    raise ValueError(f"Invalid hidden state for layer {l}")
+                torch.testing.assert_close(observed, expected, rtol=0, atol=0)
+                mapping_checks[str(l)] = {
+                    "block_index": l - 1, "hidden_state_index": l,
+                    "shape": list(observed.shape), "dtype": str(observed.dtype),
+                    "max_absolute_error": float((observed - expected).abs().max()),
+                }
         return {
             f"layer{l}": capture[l][0, keep.to(device)].float().cpu().numpy().copy()
-            for l in [6, 12]
+            for l in layers
         }
     finally:
         for h in handles:

@@ -1,8 +1,12 @@
 # Layer 6 / 4× / TopK-32 sentinel
 
-This directory records the training logic used by the completed sentinel. The files under `source/` are byte-identical excerpts from the executed `capstone-sentinel-l6-4x-k32` package; `source_sha256.json` identifies them. They cover the budget policy, training observer, released recipe adapter, recovery state and Python RNG isolation.
+This directory records the training logic used by the completed sentinel. The six files listed in `source_sha256.json` are byte-identical excerpts from the executed `capstone-sentinel-l6-4x-k32` package; `source_sha256.json` identifies them. They cover the budget policy, training observer, released recipe adapter, recovery state and Python RNG isolation.
 
-This is **not a standalone training package**. The scripts import the original audited runtime and verify its inventory. To replay training, use the original complete package and pinned environment with the audited extraction metadata and authorized activation-store access. This public source record deliberately excludes the deployment bundle, cloud metadata, checkpoints, notebooks and duplicated upstream dependency trees. It does not bypass integrity checks to make an incomplete checkout appear runnable.
+Training replay requires the original complete deployment package, its pinned runtime, audited extraction metadata and authorized activation-store access. The scripts import sibling deployment modules and verify their inventories. The repository retains selected source for inspection; full deployment bundles, checkpoint state and dependency trees remain external.
+
+## Compute transition
+
+Local production training encountered storage and memory pressure on the Mac. Compute moved to Kaggle CUDA while Azure retained the activation corpus and durable checkpoint generations. The exact day of the local failure is unresolved in the retrospective [research log](https://app.notion.com/p/406623f498498136bdc6c34f70078237). The transition preserved the intended corpus and frozen scientific recipe. Recovery retains model, optimizer, sampler/buffer and random-number state. The final RNG guard isolates storage operations from training randomness.
 
 ## Executed condition
 
@@ -23,3 +27,8 @@ The recipe preserves the released optimization, sparsity-loss term, buffer mixin
 The original package uses sibling directories `sentinel`, `cuda_recovery_rngfix` and `cuda_migration_v2`. Its sentinel entry point takes `prepare` or `train`, a local root, a unique run prefix, available GPU hours/session duration and explicit storage-read/write opt-ins. Resume uses the existing frozen plan and verified checkpoint. The public copy is for review and provenance; use the original deployment instructions and inventory when executing it.
 
 The source hashes permit comparison with that package without publishing it. The completed counters and probe milestones are recorded in [`results/layer6_validation/sentinel_probe.csv`](../../results/layer6_validation/sentinel_probe.csv). Exact replay additionally depends on the original input order, metadata, environment and checkpoint/RNG state; the source excerpts alone cannot establish it.
+
+
+## Definitive cache
+
+The completed cache supersedes the October 22 in-progress status. [build_definitive_validation_cache.py](source/build_definitive_validation_cache.py) is the builder preserved with the cache. It records sparse events, preactivation aggregates, cutoff values and reconstruction sufficient statistics. [Step 1](../../results/layer6_v2/01_cache_validation/README.md) verifies this cache; [Steps 2–8A](../../README.md) document its subsequent use. The [artifact register](../../docs/ARTIFACTS.md) identifies the full external package and manifest.

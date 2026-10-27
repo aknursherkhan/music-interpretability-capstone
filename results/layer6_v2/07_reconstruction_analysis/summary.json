@@ -1,0 +1,162 @@
+{
+  "artist_count": 530,
+  "centered_input_total_sum_squares": 41378555.78211117,
+  "centered_r_squared": 0.7380644884554108,
+  "competition_correlations": [
+    {
+      "competition_or_activation_metric": "positive_preactivation_count",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.2687241547488695,
+      "spearman_rho_with_coordinate_mse": 0.24219671729397368
+    },
+    {
+      "competition_or_activation_metric": "excess_positive_above_32",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.2687241547488695,
+      "spearman_rho_with_coordinate_mse": 0.24219671729397368
+    },
+    {
+      "competition_or_activation_metric": "topk_cutoff",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.47387302394001746,
+      "spearman_rho_with_coordinate_mse": 0.44141936797032966
+    },
+    {
+      "competition_or_activation_metric": "preactivation_mean_across_features",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": -0.20072379293637366,
+      "spearman_rho_with_coordinate_mse": -0.21208351328346975
+    },
+    {
+      "competition_or_activation_metric": "preactivation_std_across_features",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.1547181985645084,
+      "spearman_rho_with_coordinate_mse": 0.2045152436991447
+    },
+    {
+      "competition_or_activation_metric": "preactivation_max_across_features",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.0766030528550185,
+      "spearman_rho_with_coordinate_mse": 0.05338845100736381
+    },
+    {
+      "competition_or_activation_metric": "selected_activation_sum",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.1658812280349019,
+      "spearman_rho_with_coordinate_mse": 0.17402622524129874
+    },
+    {
+      "competition_or_activation_metric": "selected_activation_mean",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.1658812280349019,
+      "spearman_rho_with_coordinate_mse": 0.17402622524129874
+    },
+    {
+      "competition_or_activation_metric": "selected_activation_max",
+      "interpretation": "descriptive association only; positions are dependent",
+      "n_positions": 3748488,
+      "pearson_r_with_coordinate_mse": 0.0766030528550185,
+      "spearman_rho_with_coordinate_mse": 0.05338845100736381
+    }
+  ],
+  "coordinate_mse": 0.0028236679757829416,
+  "error_concentration_shares": {
+    "1": 0.01663074311548436,
+    "10": 0.13863199618160196,
+    "5": 0.07360548392894985
+  },
+  "excluded_tiny_input_norm_positions": 0,
+  "excluded_zero_cosine_positions": 0,
+  "genre_summary_supported": 10,
+  "genre_support_threshold_tracks": 50,
+  "identity_max_absolute_error": 7.081031799316406e-05,
+  "identity_max_relative_error": 4.152496466878708e-05,
+  "identity_median_relative_error": 1.7898084725953475e-06,
+  "norm_ratio_below_one_fraction": 0.9917980262975366,
+  "observed_selected_features": 362,
+  "position_stats": {
+    "coordinate_mse": {
+      "max": 0.009708378463983536,
+      "mean": 0.0028236679757829416,
+      "median": 0.002781790914013982,
+      "p01": 0.0016350033518392592,
+      "p05": 0.0019669542089104652,
+      "p25": 0.0024405281874351203,
+      "p75": 0.0031645740382373333,
+      "p95": 0.0038145862403325733,
+      "p99": 0.004359178282320499
+    },
+    "cosine_similarity": {
+      "max": 0.9972691030428025,
+      "mean": 0.9814798330619993,
+      "median": 0.9810600768852458,
+      "p01": 0.9667213994532579,
+      "p05": 0.9713406845707551,
+      "p25": 0.9771625554143453,
+      "p75": 0.985957970402742,
+      "p95": 0.9922014588597932,
+      "p99": 0.9937126026457409
+    },
+    "normalized_error": {
+      "max": 0.1440533878952904,
+      "mean": 0.03671733292894555,
+      "median": 0.03759256283000233,
+      "p01": 0.01254112277095553,
+      "p05": 0.01554306520223371,
+      "p25": 0.02791386553222939,
+      "p75": 0.045241552590260414,
+      "p95": 0.05659730082374128,
+      "p99": 0.06555282054893215
+    },
+    "reconstruction_input_norm_ratio": {
+      "max": 1.0283055768662313,
+      "mean": 0.9811950060489184,
+      "median": 0.9823621820562075,
+      "p01": 0.9550679233316448,
+      "p05": 0.9632362623214377,
+      "p25": 0.9748665173528005,
+      "p75": 0.9887116530308584,
+      "p95": 0.9947553483389974,
+      "p99": 0.9992858101074399
+    }
+  },
+  "positions": 3748488,
+  "positions_per_track": 1497,
+  "previous_coordinate_mse": 0.0028236679757829416,
+  "previous_identity_relative_error": 4.152496466878708e-05,
+  "raw_activation_sample_used_for_metrics": false,
+  "representation_dimensions": 1024,
+  "scope": "validation-only Layer-6 reconstruction analysis",
+  "selected_events": 119951616,
+  "temporal_mean_coordinate_mse": {
+    "first_second": 0.0029252750101186184,
+    "last_second": 0.0027053687458319705,
+    "middle_seconds_1_to_29": 0.002824481854985636,
+    "minimum_mean_mse": 0.002660582656786143,
+    "minimum_time_seconds": 29.88,
+    "peak_mean_mse": 0.0032527180696903064,
+    "peak_time_seconds": 0.06
+  },
+  "test_data_accessed": false,
+  "track_mean_coordinate_mse_stats": {
+    "max": 0.003977161756254429,
+    "mean": 0.0028236679757829416,
+    "median": 0.0028324538881154193,
+    "p01": 0.0021335435051506144,
+    "p05": 0.002361646628753222,
+    "p25": 0.002664368495349937,
+    "p75": 0.002988635909312163,
+    "p95": 0.0032654184774892577,
+    "p99": 0.003489602853093169
+  },
+  "tracks": 2504,
+  "uncentered_energy_preserved_fraction": 0.9676361447999245
+}

@@ -1,0 +1,31 @@
+{
+  "training": {
+    "tracks": 19901,
+    "vectors": 29791797,
+    "shards": 1246,
+    "prefix": "hf-fma-medium-f32-v1/701b7fd280b321aefa307f7d5043b00e0f78688512c51602e0923214ffdea79b/training",
+    "layer": 22,
+    "dtype": "float32",
+    "width": 1024,
+    "metadata_order_sha256": "e059a1b8d42f38de8bd5d7ee862cfb629bbc135504cfe1bd874a8aafef09d969"
+  },
+  "validation": {
+    "tracks": 2504,
+    "vectors": 3748488,
+    "shards": 157,
+    "prefix": "hf-fma-medium-f32-v1/701b7fd280b321aefa307f7d5043b00e0f78688512c51602e0923214ffdea79b/validation",
+    "layer": 22,
+    "dtype": "float32",
+    "width": 1024,
+    "metadata_order_sha256": "d31b7cedc41142e83b5e1f93d7d608dec890ed6c4c3edde1c6ff034bfbd513f5"
+  },
+  "loader": {
+    "seed": 42,
+    "order_sha256": "dad67f103d9330796607800c864e72d749caf5bc716eeec9ff2f78f13b1c59dc",
+    "track_visits_per_cycle": 19901,
+    "max_shard_bytes": 134217728,
+    "policy": "original seeded shard/track order plus upstream buffer shuffle/recycling",
+    "unique_pass_claim": false,
+    "normalization": "none"
+  }
+}

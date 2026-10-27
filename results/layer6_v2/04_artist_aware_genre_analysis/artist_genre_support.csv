@@ -1,0 +1,17 @@
+genre,n_tracks,n_artists_in,n_artists_out,n_outside_artists_before_exclusion,n_overlap_artists_excluded_from_outside,n_outside_tracks_excluded,tracks_per_in_artist_min,tracks_per_in_artist_median,tracks_per_in_artist_max,supported,small_artist_count_flag
+Blues,8,1,529,529,0,0,8,8.0,8,False,True
+Classical,62,6,524,524,0,0,1,1.5,54,True,True
+Country,18,2,528,529,1,2,4,9.0,14,False,True
+Easy Listening,2,1,529,529,0,0,2,2.0,2,False,True
+Electronic,631,138,392,406,14,78,1,1.0,70,True,False
+Experimental,225,81,449,451,2,43,1,1.0,29,True,False
+Folk,152,30,500,502,2,5,1,3.0,22,True,False
+Hip-Hop,220,31,499,505,6,46,1,4.0,69,True,False
+Instrumental,131,17,513,521,8,78,1,3.0,47,True,False
+International,102,25,505,509,4,22,1,2.0,24,True,False
+Jazz,39,9,521,521,0,0,1,3.0,18,False,True
+Old-Time / Historic,51,33,497,497,0,0,1,1.0,12,True,False
+Pop,122,26,504,506,2,2,1,2.0,53,True,False
+Rock,711,149,381,386,5,35,1,3.0,46,True,False
+Soul-RnB,18,1,529,529,0,0,18,18.0,18,False,True
+Spoken,12,4,526,528,2,30,1,1.5,8,False,True

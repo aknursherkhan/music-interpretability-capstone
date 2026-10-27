@@ -1,0 +1,35 @@
+{
+  "analysis_timestamp_utc": "2026-10-23T14:14:56+00:00",
+  "input_cache_path": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache",
+  "step1_verification_reference": "outputs/layer6_v2/01_cache_validation/verification.json",
+  "step1_manifest_sha256": "b8f9bbab16a4238251b1c3365fe916504c6cf3d0554850a27d34ab9e2f3b12a1",
+  "input_sha256": {
+    "position_metadata.csv": "13d3cdb7dc709f58116c546ccb56c97734dca8e9f73dfd8d83d79db679279b62",
+    "step1_verification.json": "400ca7095f5e6721d35ca9b36cfb4e10180d1e537d243933550ccd5e3509fdc4",
+    "step1_feature_regression_baseline.csv": "61aae8fe43456ee4c18e8ceea31afa4bb7e98c4b4fc3171642d625eb1d00ca1c"
+  },
+  "python_version": "3.14.7",
+  "numpy_version": "2.5.4",
+  "matplotlib_version": "3.11.2",
+  "script_sha256": "4da7af47678c9547071b54b12487a079a30a6198aca09615a6741f1f9881efd2",
+  "outputs": [
+    "README.md",
+    "figure_A1_named_boundary_profiles.pdf",
+    "figure_A1_named_boundary_profiles.png",
+    "figure_A1_named_boundary_profiles.svg",
+    "figure_A2_named_early_profiles.pdf",
+    "figure_A2_named_early_profiles.png",
+    "figure_A2_named_early_profiles.svg",
+    "figure_B_selected_vs_pretopk_boundary_features.pdf",
+    "figure_B_selected_vs_pretopk_boundary_features.png",
+    "figure_B_selected_vs_pretopk_boundary_features.svg",
+    "figure_C_all_observed_temporal_localization.pdf",
+    "figure_C_all_observed_temporal_localization.png",
+    "figure_C_all_observed_temporal_localization.svg",
+    "named_feature_temporal_profiles.csv",
+    "named_feature_temporal_summary.csv",
+    "temporal_feature_metrics.csv",
+    "provenance.json"
+  ],
+  "test_data_accessed": false
+}

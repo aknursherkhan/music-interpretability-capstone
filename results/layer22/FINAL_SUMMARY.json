@@ -1,0 +1,243 @@
+{
+  "status": "PASS",
+  "layer": 22,
+  "expansion": 4,
+  "k": 32,
+  "environment": {
+    "torch": "2.3.0+cu121",
+    "numpy": "1.26.4",
+    "python": "3.10.21",
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "driver": [
+      "580.178.04",
+      "580.178.04"
+    ],
+    "gpus": [
+      {
+        "name": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ]
+      }
+    ],
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "float32_matmul_precision": "highest",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "train_tracks": 19901,
+  "validation_tracks": 2504,
+  "requested_vectors": 29791797,
+  "actual_vectors": 29791808,
+  "updates": 930994,
+  "final_diagnostic": {
+    "requested_vectors": 29791797,
+    "actual_vectors": 29791808,
+    "optimizer_steps": 930994,
+    "training_total_loss": 3.4435927867889404,
+    "training_reconstruction_loss": 3.4306015968322754,
+    "training_loss_components_json": "{\"l1_loss\": 0.012991180643439293, \"mse_loss\": 3.4306015968322754}",
+    "training_l0": 32.0,
+    "validation_mse_per_coordinate": 0.0036203493364155293,
+    "validation_l0": 32.0,
+    "validation_inactive_fraction": 0.89453125,
+    "lr_used": 0.0,
+    "l1_coefficient_used": 0.001,
+    "training_wall_seconds": 34498.63600431176,
+    "evaluation_seconds": 0.19143990500197106,
+    "completed_save_seconds": 616.3630980230009,
+    "refills": 622,
+    "session_downloaded_bytes": 14900079616,
+    "gpu_allocated_bytes": 561608192,
+    "gpu_peak_allocated_bytes": 1740580864
+  },
+  "validation": {
+    "tracks": 2504,
+    "positions": 1497,
+    "vectors": 3748488,
+    "selected_events": 119951616,
+    "sparse_slots": 119951616,
+    "observed_features": 432,
+    "inactive_features": 3664,
+    "coordinate_mse": 0.0034816329355558365
+  },
+  "weight_sha256": "65202b7f670c4801c44e095b25d41f0a0dd342ab6d40058e465a350198f51dda",
+  "durable_root": "sae-production-v2/sentinel/l22-4x-k32/8595f80382f94bbbaaf09b0a3a598038",
+  "checkpoint": {
+    "run_prefix": "sentinel/l22-4x-k32/8595f80382f94bbbaaf09b0a3a598038",
+    "generation": "bc105f896adb4ca9a33a6c9f5da851e6",
+    "checkpoint_sha256": "0ff27fd539a369badbc3dd4adcef5fbacd64a1a91a5128dba1711782fdee4791",
+    "manifest_sha256": "ac77e82ee3681e57e0ed0f42f4f20be1cd2e85b5e7f7f6105c93e9b8577d2ec9",
+    "pointer_sha256": "61bee2d070d67ca088ad8797e76e6157d9d7387bb9b002191f038b070bfd3a49",
+    "plan_sha256": "1c740b2bfbfe8b32e7bb59d7e360b140d104de1d1e5875d89f3684e368ed51f0",
+    "training": {
+      "capability": [
+        [
+          7,
+          5
+        ]
+      ],
+      "corpus": {
+        "kind": "FMA-medium-authoritative",
+        "layer": 22,
+        "retained_tracks": 19901,
+        "sentinel_plan_sha256": "1c740b2bfbfe8b32e7bb59d7e360b140d104de1d1e5875d89f3684e368ed51f0",
+        "split": "training",
+        "vectors_per_layer": 29791797
+      },
+      "cublas_workspace": ":4096:8",
+      "cuda": "12.1",
+      "cudnn": 8902,
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": false,
+      "cudnn_tf32": false,
+      "default_dtype": "torch.float32",
+      "deterministic": true,
+      "driver": [
+        "580.178.04",
+        "580.178.04"
+      ],
+      "environment_freeze_sha256": "9dc4c121668b7f3639d4fcc6274a950df79fa07205a9370753fa3483a61b3249",
+      "gpu": [
+        "Tesla T4"
+      ],
+      "interop_threads": 4,
+      "order_policy": "v2-seeded-shard-and-track-order-with-upstream-buffer-mixing",
+      "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+      "python": "3.10.21",
+      "sae_lens": "5.3.2",
+      "schema": 1,
+      "scientific_config": {
+        "act_store_device": "cuda",
+        "activation_fn": "topk",
+        "activation_fn_kwargs": {
+          "k": 32
+        },
+        "adam_beta1": 0,
+        "adam_beta2": 0.999,
+        "apply_b_dec_to_input": true,
+        "architecture": "standard",
+        "autocast": false,
+        "autocast_lm": false,
+        "b_dec_init_method": "geometric_median",
+        "cached_activations_path": null,
+        "compile_llm": false,
+        "compile_sae": false,
+        "context_size": 1497,
+        "d_in": 1024,
+        "d_sae": 4096,
+        "dataset_path": "fixed-HF-FMA-medium-official-training",
+        "dataset_trust_remote_code": true,
+        "dead_feature_estimation_method": "no_fire",
+        "dead_feature_threshold": 1e-08,
+        "dead_feature_window": 1000,
+        "decoder_heuristic_init": false,
+        "decoder_orthogonal_init": false,
+        "device": "cuda",
+        "dtype": "float32",
+        "duration": 30,
+        "eval_batch_size_prompts": null,
+        "eval_every_n_wandb_logs": 1000000000,
+        "expansion_factor": 4,
+        "feature_reinit_scale": 0.2,
+        "feature_sampling_method": "anthropic",
+        "feature_sampling_window": 2000,
+        "finetuning_method": null,
+        "finetuning_tokens": 0,
+        "from_pretrained_path": null,
+        "hook_eval": "NOT_IN_USE",
+        "hook_head_index": null,
+        "hook_layer": 21,
+        "hook_name": "hook_layers.21",
+        "init_encoder_as_decoder_transpose": false,
+        "is_dataset_tokenized": true,
+        "jumprelu_bandwidth": 0.001,
+        "jumprelu_init_threshold": 0.001,
+        "l1_coefficient": 0.001,
+        "l1_warm_up_steps": 46549,
+        "llm_compilation_mode": null,
+        "log_activations_store_to_wandb": false,
+        "log_optimizer_state_to_wandb": false,
+        "log_to_wandb": false,
+        "lp_norm": 1,
+        "lr": 0.0003,
+        "lr_decay_steps": 186198,
+        "lr_end": 2.9999999999999997e-05,
+        "lr_scheduler_name": "constant",
+        "lr_warm_up_steps": 0,
+        "model_class_name": "HookedTransformer",
+        "model_from_pretrained_kwargs": {
+          "center_writing_weights": false
+        },
+        "model_kwargs": {},
+        "model_name": "facebook/musicgen-small",
+        "module_name": "",
+        "mse_loss_normalization": null,
+        "n_batches_in_buffer": 2,
+        "n_checkpoints": 1,
+        "n_eval_batches": 10,
+        "n_restart_cycles": 1,
+        "noise_scale": 0.0,
+        "normalize_activations": "none",
+        "normalize_sae_decoder": true,
+        "prepend_bos": true,
+        "resample_batches": 32,
+        "resume": false,
+        "sae_compilation_mode": null,
+        "sae_lens_training_version": "5.3.2",
+        "sae_lens_version": "5.3.2",
+        "scale_sparsity_penalty_by_decoder_norm": false,
+        "seed": 42,
+        "seqpos_slice": [
+          null
+        ],
+        "store_batch_size_prompts": 32,
+        "store_size": null,
+        "streaming": false,
+        "tokens_per_buffer": 95808,
+        "train_batch_size_tokens": 32,
+        "training_tokens": 29791797,
+        "use_cached_activations": false,
+        "use_ghost_grads": false,
+        "verbose": true,
+        "wandb_entity": null,
+        "wandb_log_frequency": 10,
+        "wandb_project": "mg-sae"
+      },
+      "tf32": false,
+      "threads": 1,
+      "torch": "2.3.0+cu121",
+      "upstream_commit": "a378cbb264f409c5b79413e78e7f2f10f19a45dc",
+      "v2_manifest": "137a772f41ccb829aae47c0abc8627b166a8c8fe2c79fa78238029601670450a",
+      "v3_source": {
+        "boot.py": "b945295dbafd56b952dbfb75dda1533bbf6b1cdec5cc24552148b083a246cf65",
+        "durable.py": "545c5c5002436ee176b78ed19ca6a6b08f944ba95fbbe9a1490622262ecd7fbc",
+        "fma_smoke.py": "3cdffb452b5214798c7eb4576236e0fd519ef5ea71afad630b225a3b386e2b82",
+        "provenance.py": "c8df1d5b887e4af8005fd9fd4813fa0ddf8a45b631068d339e48221a707053e2",
+        "recovery.py": "29f73d26bc8b54883df7be298db15f4251fb79f48c562f92dc4a3369e9c1edc9",
+        "rng_guard.py": "78610d9b8257c7600655b542ff5aa8ea98332ddfaa0b178780074edfc4eea521",
+        "validate.py": "e48ae633657c2aecc05ee2df7f6e80bd7fef32f107d6a480cac3ba2d294982e7"
+      }
+    }
+  },
+  "cache_manifest_sha256": "a6c0d8509b878eae157e1368731c317a6f56f3ba228317ef5fe03d1467a2b925",
+  "gate": "PASS",
+  "cache_validation": "PASS",
+  "recipe_differences": {
+    "hook_layer": {
+      "layer6": 5,
+      "layer22": 21
+    },
+    "hook_name": {
+      "layer6": "hook_layers.5",
+      "layer22": "hook_layers.21"
+    }
+  },
+  "test_accessed": false
+}

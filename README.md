@@ -1,42 +1,44 @@
 # Music interpretability capstone
 
-This project studies whether sparse autoencoders (SAEs) provide useful, interpretable descriptions of MusicGen's internal representations. The current work focuses on one **MusicGen-small Layer 6 SAE**, trained on FMA activations with **4× expansion (1,024 → 4,096 dimensions) and TopK-32**. Feature interpretation and causal steering are research goals; neither has been established by the current results.
+This study investigates sparse autoencoder representations of MusicGen-small using FMA-medium audio. The completed production conditions are Layer 6 and Layer 22, each with 1,024 input coordinates, 4,096 dictionary features, TopK k=32 and seed 42. Validation analyses characterize dictionary use, temporal localization, genre associations, artist sensitivity, coactivation and reconstruction. Blinded audio comparisons support subsequent human interpretation. Causal steering and cross-cultural experiments remain planned.
 
-## Status — 22 October 2026
+## Study status: 27 October 2026
 
-| Work | Status |
+Production extraction retained 24,976 of 25,000 tracks after 24 documented source-audio exclusions. Five layers were extracted: 2, 6, 12, 18 and 22. Each track contributes 1,497 positions from a 30-second excerpt. Both completed SAEs use 19,901 training tracks, a requested horizon of 29,791,797 vectors and actual exposure of 29,791,808 vectors across 930,994 optimizer updates. Buffer mixing and recycling make exposure distinct from unique corpus coverage.
+
+| Stage | Completed evidence |
 | --- | --- |
-| CUDA training and checkpoint recovery | Implemented; completed sentinel uses the RNG-isolated recovery workflow |
-| Layer 6 / 4× / k=32 sentinel, seed 42 | Complete: 29,791,808 vectors, 930,994 optimizer steps |
-| Frozen-model validation scan | Complete: 2,504 tracks, 3,748,488 vectors |
-| EDA of full-validation summaries | Complete: dictionary use, genre associations, selected-example and boundary diagnostics |
-| Expanded definitive validation cache | In progress |
-| Acoustic interpretation, controlled interventions, other SAE conditions | Awaiting|
-| Held-out test evaluation | Untouched |
+| Production extraction and audit | [Accounting, protocol and code](results/production_extraction/README.md) |
+| Mac-to-Kaggle transition and Layer 6 training | [Training and recovery record](experiments/l6_sentinel/README.md) |
+| Earlier Layer 6 summary EDA | [Historical validation results](results/layer6_validation/README.md) |
+| Layer 6 Step 1 | [Definitive cache and verification](results/layer6_v2/01_cache_validation/README.md) |
+| Layer 6 Step 2 | [Temporal boundary analysis](results/layer6_v2/02_temporal_analysis/README.md) |
+| Layer 6 Step 3 | [Genre and firing rates](results/layer6_v2/03_track_genre_analysis/README.md) |
+| Layer 6 Step 4 | [Artist-aware genre sensitivity](results/layer6_v2/04_artist_aware_genre_analysis/README.md) |
+| Layer 6 Step 5 | [Feature coactivation](results/layer6_v2/05_feature_coactivation/README.md) |
+| Layer 6 Step 6 | [Pre-TopK dictionary use](results/layer6_v2/06_pretopk_competition/README.md) |
+| Layer 6 Step 7 | [Reconstruction](results/layer6_v2/07_reconstruction_analysis/README.md) |
+| Layer 6 Step 8A | [Blinded listening package prepared; annotation pending](results/layer6_v2/08a_blind_listening/README.md) |
+| Layer 22 | [Training, recovery, export, cache and finalization](experiments/l22_sentinel/README.md) |
 
-The frozen training horizon was **29,791,797 requested vectors**. Completing the last batch of 32 produced an 11-vector overshoot. This is one seed and one condition (not a completed layer/configuration sweep_.
+## Principal validation results
 
-## Current findings
+Both caches cover 2,504 tracks and 3,748,488 positions. Layer 6 selects 362 of 4,096 features at least once; 2,322 remain nonpositive throughout validation and 1,412 become positive without selection. Its full-validation coordinate MSE is 0.00282366798. The completed Layer 22 cache selects 432 features and has coordinate MSE 0.00348163294. Layer-specific representation scales require care in interpreting raw cross-layer MSE differences.
 
-- **362 of 4,096 features (8.84%)** activate positively somewhere in the full validation set. The other 3,734 are **unobserved on this corpus**, not proven permanently inactive.
-- Among observed features, firing frequency and mean positive coefficient have Spearman **ρ = −0.720**. 
-- Median observed-feature track prevalence is **99.64%**. Binary track presence obscures variation in firing rate and magnitude.
-- Five features have all their saved top-20 examples within the first or last second of a clip. 
+Layer 6 features 2794 and 684 concentrate near excerpt beginnings, while 467 concentrates near endings. Feature 3411's Rock firing-rate difference remains approximately +0.430 after equal artist weighting. Classical associations are constrained by six-artist support and substantial track imbalance. These observations identify interpretation candidates. Human labels and controlled generation effects remain open research questions.
 
-![Validation dictionary activity](results/layer6_validation/figures/01_activity_distributions.png)
+![Layer 6 dictionary use](results/layer6_v2/06_pretopk_competition/figure_A_dictionary_status.png)
 
-Only observed features enter the frequency and coefficient histograms. Coefficients are not reconstruction contributions. See the [validation findings and limitations](results/layer6_validation/README.md).
+## Reproducibility and evidence
 
-## Code and reproduction
+- [Analysis execution guide](analysis/layer6_v2/README.md): scripts, environments and input layout.
+- [Artifact register](docs/ARTIFACTS.md): exact external package paths, checksums and publication coverage.
+- [Repository audit and chronology](docs/RESEARCH_STATUS.md): prior documentation cutoff, branch reconciliation and dated evidence.
+- [Reproducibility record](docs/REPRODUCIBILITY.md): source identity, verification and limitations.
+- [Frozen-model analysis pipeline](capstone/feature_analysis/README.md): export, sparse inference and synthetic tests.
 
-- [`capstone/feature_analysis/`](capstone/feature_analysis/README.md): frozen-weight export, sparse inference, validation aggregation and tests. The source used by the completed scan is preserved with portability changes documented below.
-- [`analysis/layer6_validation/`](analysis/layer6_validation/README.md): the completed EDA and candidate-ranking sensitivity calculations, runnable from the original summary package without model inference.
-- [`experiments/l6_sentinel/`](experiments/l6_sentinel/README.md): selected, byte-identical training and recovery source from the executed sentinel package, plus configuration notes and source hashes. This is a source record, not a standalone training distribution.
-- [`docs/RESEARCH_STATUS.md`](docs/RESEARCH_STATUS.md): work since the September repository update and the pending cache protocol.
-- [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md): provenance, environments, external inputs and verification limits.
+Audio, activation arrays, checkpoints, credentials and the listening key remain external to Git. Held-out test activations were extracted as part of corpus preparation; downstream SAE training, validation analysis and listening selection use the training and validation splits. Held-out test evaluation remains pending.
 
-Audio, activation shards, checkpoints, private deployment metadata and generated caches are external to Git. A fresh clone supports the synthetic validation tests; reproducing the research results also requires the recorded external inputs.
+## Research basis
 
-## Upstream work
-
-This repository builds on [musicdiscovery](https://github.com/PapayaResearch/musicdiscovery), accompanying [Discovering and Steering Interpretable Concepts in Large Generative Music Models](https://arxiv.org/abs/2505.18186), and uses SAE Lens 5.3.2. Upstream paper results and published checkpoints are not capstone results. The inherited [upstream workflow](docs/UPSTREAM_WORKFLOW.md), code and license remain available. The September [Mac/Colab setup](docs/CAPSTONE_SETUP.md) and [`experiments/hf_sae_verified/`](experiments/hf_sae_verified/) are historical stages, not the current sentinel protocol.
+The project builds on [musicdiscovery](https://github.com/PapayaResearch/musicdiscovery), accompanying [Discovering and Steering Interpretable Concepts in Large Generative Music Models](https://arxiv.org/abs/2505.18186), and SAE Lens 5.3.2. The inherited [upstream workflow](docs/UPSTREAM_WORKFLOW.md), code and license remain available. [Mac/Colab setup](docs/CAPSTONE_SETUP.md), [pilot experiments](experiments/hf_sae_pilot/README.md) and [verified preliminary experiments](experiments/hf_sae_verified/README.md) preserve earlier project stages.

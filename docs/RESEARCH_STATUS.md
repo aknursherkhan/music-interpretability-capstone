@@ -1,31 +1,45 @@
-# Research status — 22 October 2026
+# Repository audit and research chronology
 
-The previous repository update, `6b1fbe3` (27 September), archived preliminary Hugging Face SAE experiments and documented a ten-track setup. The subsequent work moved to a frozen FMA activation corpus, CUDA training with recoverable state, and validation analysis of one completed model.
+Audit date: 27 October 2026. The remote default branch was `main` at `5ee4f896fa88fd8af8c6176fc7e9c84e4e1bd5e9`. Other remote heads were `hf-capstone-v1` at `1bb08746cb1220b98e620c23af4a6ebd9fcb19a8` and `audiocraft-v1` at `a3c20b6990aa2033ac399ba9e5cda4600db13725`.
 
-## Completed work
+## Exact previous coverage
 
-1. **Training feasibility and CUDA workflow.** CPU/MPS feasibility work informed the move to a pinned Kaggle CUDA environment. The training adapter retains the released SAE Lens recipe and upstream buffer semantics. Recovery work addressed Python RNG changes during storage operations; the source record includes the finally-based RNG guard and checkpoint state handling.
-2. **One completed sentinel.** MusicGen-small Layer 6 (zero-based block 5), 1,024 input dimensions, 4,096 SAE features, TopK followed by ReLU, float32, seed 42, minibatch 32. The fixed horizon was 29,791,797 vectors; completion counters are 29,791,808 vectors and 930,994 updates. The training corpus contains 19,901 retained tracks × 1,497 vectors. Buffer mixing/recycling means requested exposure is not an exact unique epoch.
-3. **Frozen export and equivalence work.** The export distinguishes raw recovery weights from an upstream-style decoder-normalized derivative. Encoder weights and biases are unchanged by that transformation, so encoding is unchanged; reconstruction must be compared using the same decoder semantics. The completed summary scan uses raw-recovery semantics.
-4. **Full-validation scan.** All 2,504 retained validation tracks were processed, yielding 3,748,488 vectors. The saved package contains five summary/example/trace CSVs, plots, runtime provenance and checksums. All 11 listed output hashes matched during the local review; all 13 recorded analysis Python-source hashes matched the then-current local implementation. The package does not contain the weights or original activation shards, so this verifies exported results, not those absent inputs.
-5. **Full-validation EDA.** Fifteen research figures and statistical/sensitivity tables were generated locally. This repository retains three useful figures, compact aggregate results, provenance and the analysis source; the rest can be regenerated. The EDA exposed near-saturated track presence, unequal dictionary usage, boundary-concentrated extrema and artist concentration in selected examples.
+The last substantive results update was `c242467` on October 22: completed Layer 6 sentinel training, frozen full-validation summary scan, summary-based EDA, selected figures and training/recovery source. Commits `73fdc3a` and `5ee4f89` subsequently edited the top-level README. At that point the definitive cache was explicitly in progress. None of the eight `layer6_v2` analysis scripts, corresponding step reports, or Layer 22 completion artifacts existed on `main`.
 
-The final diagnostic reconstruction MSE, **0.00284519535 per coordinate**, is measured on a fixed **4,096-row validation probe**. It is not a full-validation reconstruction score. Training reconstruction loss has a different reduction (sum over coordinates, then average over vectors) and should not be compared directly with it. The milestone values are in [`sentinel_probe.csv`](../results/layer6_validation/sentinel_probe.csv).
+Production extraction had separate coverage: `hf-capstone-v1` contained the implementation, exclusion policy and tests through September 30 commit `1bb0874`. Its seven commits after the shared preliminary baseline were absent from `main`. This update integrates that branch while preserving the October results. `audiocraft-v1` remains a historical alternative implementation.
 
-## Definitive validation cache — in progress
+## Chronological evidence
 
-The latest recorded update reports the Kaggle pass running. No completed cache, final manifest or verified completion receipt was available for this repository update. The already completed CSV scan and EDA are separate from this expanded pass.
+| Date | Work | Evidence and qualification |
+| --- | --- | --- |
+| September 28–30 | FMA manifest, MPS feasibility, extraction implementation and source exclusions | Integrated branch commits and production protocol |
+| October 3 | Production extraction completed | Research-log date; local final state and 1,564 group commit records confirm accounting |
+| October transition | Mac storage/memory limitation; Kaggle compute with Azure storage and recovery | Retrospective log; exact local-failure date unresolved |
+| By October 22 | Layer 6 training, frozen summary scan and earlier EDA complete | Previously committed source, counters and result provenance |
+| October 23, 13:23 UTC | Step 1 definitive-cache verification | `results/layer6_v2/01_cache_validation/verification.json:created_utc` |
+| October 23, 14:14 UTC | Step 2 temporal analysis | Step 2 `provenance.json:analysis_timestamp_utc` |
+| October 23, 16:00 UTC | Step 3 genre/firing-rate analysis | Step 3 `provenance.json:analysis_timestamp_utc` |
+| October 24, 20:20 UTC | Step 4 artist-aware verification | Step 4 `provenance.json:validation_timestamp_utc` |
+| October 25, 01:34 UTC | Step 5 coactivation verification | Step 5 `validation.json:validation_timestamp_utc` |
+| October 25, 13:20 UTC | Step 6 pre-TopK verification | Step 6 `validation.json:validation_timestamp_utc` |
+| October 25, 14:30 UTC | Step 7 reconstruction | Step 7 `provenance.json:timestamp_utc` |
+| October 25, 16:17 UTC | Step 8A listening package | Step 8A `provenance.json:timestamp_utc`; annotation pending |
+| October 26 | Peer presentation and advisor check-in; Layer 22 recovery and training completion | Research-log entries and final Layer 22 counters |
+| October 27 | Layer 22 export/cache verification and finalization | Final results ZIP, checksum sidecar, cache audit and final summary |
 
-The planned cache records, for the same frozen model and validation split:
+Run timestamps refine broad retrospective date ranges in Notion. The available “Run extraction audit” chat view exposes the recent Step 7 review and Step 8A preparation request; it returns no older-page cursor. Several “Checkpoint Recovery Safety” assistant responses appear only as content-reference placeholders. Local scripts, output receipts and the current research log therefore supply the primary numerical evidence.
 
-- Sparse feature IDs and values at every position, plus track/position count, sum and maximum summaries.
-- Pre-TopK positive counts, sums and maxima, the TopK cutoff and number of positive preactivations.
-- Input, reconstruction and residual squared norms, and input–reconstruction dot products.
-- Track/position summaries of raw MusicGen representations and residuals, plus a deterministic raw-activation sample.
-- Track/token mapping, frozen-model identity, configuration, source and output checksums.
+## Corrections and research boundaries
 
-These outputs would support coactivation, magnitude-based genre analysis, boundary checks and reconstruction diagnostics without another full scan. Their availability and integrity must be verified before reporting results from them. Large arrays and weights stay outside Git.
+- The definitive Layer 6 cache and Steps 1–7 are complete. Step 8A package generation is complete; listener results remain pending.
+- Full-corpus temporal profiles revise the strongest-example boundary impressions for features 3998, 2051 and 2334.
+- Step 6 gives 2,322 never-positive and 1,412 positive-but-unselected features, superseding the older approximate 3,575/159 partition.
+- Layer 6 full-validation coordinate MSE is 0.0028236679757829416; the previously documented 0.00284519535 is the fixed-probe diagnostic. Layer 22 likewise separates full-validation 0.0034816329355558365 from probe 0.0036203493364155293.
+- Both completed SAEs use one seed and the same 4×/k=32 condition. The broader configuration grid remains planned.
+- Held-out test activations were prepared during production extraction. Subsequent model evaluation and interpretation reported here remain validation-only.
 
-## Next research decisions
+The October 26 [advisor notes](https://app.notion.com/p/406623f49849816aaa50fc44614348ec) recommend expert musical labeling and both frozen-SAE transfer to Kazakh/Central Asian music and a separately trained SAE comparison. Dataset selection, matching, embedding-based comparison and steering protocols remain to be specified. These meeting notes are retrospective recollections.
 
-First verify the definitive cache and reconcile it against the existing 2,504-track summaries. Then distinguish encoder inactivity from TopK competition, quantify boundary effects over all positions, and compare artist-aware track-level rates/magnitudes. Listening candidates need diverse examples and weak/absent controls before assigning acoustic hypotheses. Causal steering and held-out confirmation follow those checks. The test split remains untouched; no semantic concepts or successful control have been demonstrated by this EDA.
+## Sources
+
+[Current research log](https://app.notion.com/p/1a2b759387b64187b4bb4c6fc301104c), [production completion](https://app.notion.com/p/406623f4984981509685d8b0046e0d76), [compute transition](https://app.notion.com/p/406623f498498136bdc6c34f70078237), [Layer 22 recovery](https://app.notion.com/p/406623f4984981ddba86d3a847915003), [Layer 22 finalization](https://app.notion.com/p/406623f498498156a092d17a5c0252a2), and local artifact paths enumerated in [ARTIFACTS.md](ARTIFACTS.md). Notion access depends on workspace permissions. Private links are cited as provenance and carry no authentication tokens.

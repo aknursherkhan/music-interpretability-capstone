@@ -1,0 +1,54 @@
+{
+  "status": "PASSED",
+  "tracks": 2504,
+  "array_shapes": [
+    2504,
+    4096
+  ],
+  "selected_events": 119951616,
+  "independently_verified_firing_rate_pairs": 65536,
+  "activation_metrics_checked_for_all_24_named_pairs": true,
+  "all_artist_counts_match_metadata": true,
+  "bootstrap_seed": 42,
+  "bootstrap_replicates": 5000,
+  "interval_bounds_passed": true,
+  "leave_one_out_independent_deletion_check": true,
+  "deterministic_files": [
+    "README.md",
+    "artist_cluster_bootstrap_firing_rate.csv",
+    "artist_genre_support.csv",
+    "artist_genre_track_counts.csv",
+    "artist_level_genre_statistics_all.csv",
+    "artist_level_genre_statistics_supported.csv",
+    "figure_A_track_vs_artist_effects.pdf",
+    "figure_A_track_vs_artist_effects.png",
+    "figure_A_track_vs_artist_effects.svg",
+    "figure_B_artist_distributions.pdf",
+    "figure_B_artist_distributions.png",
+    "figure_B_artist_distributions.svg",
+    "figure_C_classical_leave_one_artist_out.pdf",
+    "figure_C_classical_leave_one_artist_out.png",
+    "figure_C_classical_leave_one_artist_out.svg",
+    "key_step3_effects_artist_robustness.csv",
+    "leave_one_artist_out_details.csv",
+    "leave_one_artist_out_sensitivity.csv",
+    "step3_effects_artist_robustness.csv",
+    "top_artist_firing_rate_effects.csv"
+  ],
+  "determinism_note": "Tables, README and all figure formats byte-identical across two complete runs; provenance timestamps intentionally differ.",
+  "prior_files_unchanged": 41,
+  "input_cache_files_unchanged": true,
+  "visual_inspection": {
+    "figures": [
+      "A",
+      "B",
+      "C"
+    ],
+    "correct_axes_labels_group_counts": true,
+    "no_transposition": true,
+    "no_clipping": true
+  },
+  "test_data_accessed": false,
+  "scope": "Step 4 only",
+  "script_sha256": "dcce178c2a2c8aec9426e3e838b54d117c592fcb0d2f33d0d061dac6feb5f1c6"
+}

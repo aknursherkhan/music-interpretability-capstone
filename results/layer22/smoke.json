@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "steps": 2,
+  "rows": 64,
+  "losses": [
+    161.28260803222656,
+    145.3590087890625
+  ],
+  "receipt": [
+    {
+      "blob": "hf-fma-medium-f32-v1/701b7fd280b321aefa307f7d5043b00e0f78688512c51602e0923214ffdea79b/training/group-00000/layer-22.npy",
+      "bytes": 98107520,
+      "content_type": "application/octet-stream",
+      "etag": "\"0x8DF1E793ED831C9\"",
+      "sha256": "197f8584d4beba4e92ce05b92d5e087dfdb7beb5f6cc18fd767e66a45f943296",
+      "verification": "transactional-md5-and-properties",
+      "rows": 23952,
+      "checks": "sha256/bytes/etag/shape/dtype/finite"
+    }
+  ],
+  "production_model_touched": false,
+  "initialization": "disposable model; full geometric median only in production runner"
+}

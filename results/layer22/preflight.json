@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "run_prefix": "sentinel/l22-4x-k32/8595f80382f94bbbaaf09b0a3a598038",
+  "package_sha": "aea12df675ecff1ea9d1de2976fa5ce10384ceab09a7f0c558c7d8a2a1510b69",
+  "environment": {
+    "torch": "2.3.0+cu121",
+    "numpy": "1.26.4",
+    "python": "3.10.21",
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "driver": [
+      "580.178.04",
+      "580.178.04"
+    ],
+    "gpus": [
+      {
+        "name": "Tesla T4",
+        "capability": [
+          7,
+          5
+        ]
+      }
+    ],
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "float32_matmul_precision": "highest",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "config_sha": "f796c9446a6da883e21e75db9b83347665e653a97e512a000533bceaa97f9c88",
+  "cohort_sha": "6a879e8cd0c661155babf52a973c9a969fe1b74d5e895696c457c1c13004df72"
+}

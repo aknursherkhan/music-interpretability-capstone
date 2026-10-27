@@ -1,0 +1,71 @@
+{
+  "run_id": "701b7fd280b321aefa307f7d5043b00e0f78688512c51602e0923214ffdea79b",
+  "protocol": {
+    "activation_site": "block output residual, before final decoder layer norm",
+    "batch_size": 1,
+    "block_indices": [
+      1,
+      5,
+      11,
+      17,
+      21
+    ],
+    "channels": 1,
+    "conditioning": "zero text states and zero attention mask",
+    "decoder_blocks": 24,
+    "device": "mps",
+    "encodec_device": "cpu",
+    "expansions": [
+      4,
+      32
+    ],
+    "expected_retained_tokens": 1497,
+    "group_tracks": 16,
+    "layers": [
+      2,
+      6,
+      12,
+      18,
+      22
+    ],
+    "max_pad_samples": 1600,
+    "model": "facebook/musicgen-small",
+    "model_dtype": "torch.float32",
+    "normalization": "none",
+    "padding": "right zero-pad after mono conversion and resampling; fail beyond 50 ms",
+    "retention": "positions with real tokens in all four delayed codebooks",
+    "revision": "4c8334b02c6ec4e8664a91979669a501ec497792",
+    "sample_rate": 32000,
+    "seconds": 30.0,
+    "source_audio_decoder": "SoundFile; ffmpeg fallback on decode failure with -xerror",
+    "start_s": 0.0,
+    "storage_dtype": "float32",
+    "target_samples": 960000,
+    "temporal_subsampling": 1,
+    "top_k": [
+      32,
+      100
+    ]
+  },
+  "run_json_sha256": "701b7fd280b321aefa307f7d5043b00e0f78688512c51602e0923214ffdea79b",
+  "splits": {
+    "training": {
+      "groups": 1246,
+      "retained_tracks": 19901,
+      "vectors_per_layer": 29791797,
+      "shards_all_five_layers": 6230
+    },
+    "validation": {
+      "groups": 157,
+      "retained_tracks": 2504,
+      "vectors_per_layer": 3748488,
+      "shards_all_five_layers": 785
+    },
+    "test": {
+      "groups": 161,
+      "retained_tracks": 2571,
+      "vectors_per_layer": 3848787,
+      "shards_all_five_layers": 805
+    }
+  }
+}

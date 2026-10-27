@@ -1,0 +1,17 @@
+genre,number_of_tracks,number_of_unique_artists,validation_corpus_proportion,meets_main_support_threshold,main_support_threshold_tracks
+Blues,8,1,0.003194888178913738,False,50
+Classical,62,6,0.02476038338658147,True,50
+Country,18,2,0.00718849840255591,False,50
+Easy Listening,2,1,0.0007987220447284345,False,50
+Electronic,631,138,0.2519968051118211,True,50
+Experimental,225,81,0.08985623003194888,True,50
+Folk,152,30,0.06070287539936102,True,50
+Hip-Hop,220,31,0.0878594249201278,True,50
+Instrumental,131,17,0.05231629392971246,True,50
+International,102,25,0.04073482428115016,True,50
+Jazz,39,9,0.015575079872204472,False,50
+Old-Time / Historic,51,33,0.02036741214057508,True,50
+Pop,122,26,0.048722044728434506,True,50
+Rock,711,149,0.28394568690095845,True,50
+Soul-RnB,18,1,0.00718849840255591,False,50
+Spoken,12,4,0.004792332268370607,False,50

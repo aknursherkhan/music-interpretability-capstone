@@ -1,0 +1,1270 @@
+{
+  "audio_output": {
+    "channels": 2,
+    "duration_seconds": 5.0,
+    "format": "WAV PCM signed 16-bit little-endian",
+    "loudness_normalization": false,
+    "sample_rate": 44100
+  },
+  "audio_source_root": "/Users/aknurserhan/Documents/Capstone/musicdiscovery/outputs/fma_sae_verified_20260923/audio",
+  "cache_input_sha256": {
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/POSTRUN_VERIFY.json": "4790bb16fadd7d88b1a6f39439bef3121b2ea41b4250750a860d9d5c1dfe5d4a",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/SHA256.json": "b8f9bbab16a4238251b1c3365fe916504c6cf3d0554850a27d34ab9e2f3b12a1",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/position_metadata.csv": "13d3cdb7dc709f58116c546ccb56c97734dca8e9f73dfd8d83d79db679279b62",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/provenance/build_definitive_validation_cache.py": "993cb8f254e3e98d9fe7aa0deccf9818e5062c2f6a889921725ac6c658f2d72e",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/run.json": "4ac326f78bf9927b835751c6483435404387485f3b29180a60cea3f577abf9da",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/sparse_feature_ids.npy": "3378745ade524d6b96454ac6252fc0468d1a33b44e9cf7d77a96ce8a0ca77678",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/sparse_feature_values.npy": "2ebb6681d28c6619b9eefa24644603ff82cc3130cd486b72af5093f18ba622ee",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_count.npy": "9e2cd5fea2318134a3b69fca42f0b67a588bafd087425bf0cd06184034a6b688",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_preact_positive_count.npy": "8bd61aa3f7169e8c2c7fd35615858f8edd9d04560206b5263bb614661a6802ca",
+    "data/validation-cache/l6-4x-k32-definitive-validation-cache/track_metadata.csv": "a60dc4e583926e6f2eea824c67e9676efa89af605f1cd63eaebefb63b7a82870"
+  },
+  "candidate_features": [
+    3411,
+    2794,
+    684,
+    467,
+    1751,
+    2646,
+    3370,
+    1858
+  ],
+  "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+  "ffprobe": "/opt/homebrew/bin/ffprobe",
+  "model_rerun": false,
+  "notes": [
+    "Only audio IDs derived from validation metadata rows were probed or decoded.",
+    "No audio downloads, model inference, SAE inference, semantic labels, or listening judgments were performed.",
+    "The unblinding key is separate from the blinded manifest but stored in the requested output package."
+  ],
+  "numpy_version": "1.26.4",
+  "output_inventory": [
+    "README.md",
+    "audio_clip_technical_qa.csv",
+    "candidate_feature_summary.csv",
+    "clips/feature_1751/pair_01_A.wav",
+    "clips/feature_1751/pair_01_B.wav",
+    "clips/feature_1751/pair_02_A.wav",
+    "clips/feature_1751/pair_02_B.wav",
+    "clips/feature_1751/pair_03_A.wav",
+    "clips/feature_1751/pair_03_B.wav",
+    "clips/feature_1751/pair_04_A.wav",
+    "clips/feature_1751/pair_04_B.wav",
+    "clips/feature_1751/pair_05_A.wav",
+    "clips/feature_1751/pair_05_B.wav",
+    "clips/feature_1751/pair_06_A.wav",
+    "clips/feature_1751/pair_06_B.wav",
+    "clips/feature_1858/pair_01_A.wav",
+    "clips/feature_1858/pair_01_B.wav",
+    "clips/feature_1858/pair_02_A.wav",
+    "clips/feature_1858/pair_02_B.wav",
+    "clips/feature_1858/pair_03_A.wav",
+    "clips/feature_1858/pair_03_B.wav",
+    "clips/feature_1858/pair_04_A.wav",
+    "clips/feature_1858/pair_04_B.wav",
+    "clips/feature_1858/pair_05_A.wav",
+    "clips/feature_1858/pair_05_B.wav",
+    "clips/feature_1858/pair_06_A.wav",
+    "clips/feature_1858/pair_06_B.wav",
+    "clips/feature_2646/pair_01_A.wav",
+    "clips/feature_2646/pair_01_B.wav",
+    "clips/feature_2646/pair_02_A.wav",
+    "clips/feature_2646/pair_02_B.wav",
+    "clips/feature_2646/pair_03_A.wav",
+    "clips/feature_2646/pair_03_B.wav",
+    "clips/feature_2646/pair_04_A.wav",
+    "clips/feature_2646/pair_04_B.wav",
+    "clips/feature_2646/pair_05_A.wav",
+    "clips/feature_2646/pair_05_B.wav",
+    "clips/feature_2646/pair_06_A.wav",
+    "clips/feature_2646/pair_06_B.wav",
+    "clips/feature_2794/pair_01_A.wav",
+    "clips/feature_2794/pair_01_B.wav",
+    "clips/feature_2794/pair_02_A.wav",
+    "clips/feature_2794/pair_02_B.wav",
+    "clips/feature_2794/pair_03_A.wav",
+    "clips/feature_2794/pair_03_B.wav",
+    "clips/feature_2794/pair_04_A.wav",
+    "clips/feature_2794/pair_04_B.wav",
+    "clips/feature_2794/pair_05_A.wav",
+    "clips/feature_2794/pair_05_B.wav",
+    "clips/feature_2794/pair_06_A.wav",
+    "clips/feature_2794/pair_06_B.wav",
+    "clips/feature_3370/pair_01_A.wav",
+    "clips/feature_3370/pair_01_B.wav",
+    "clips/feature_3370/pair_02_A.wav",
+    "clips/feature_3370/pair_02_B.wav",
+    "clips/feature_3370/pair_03_A.wav",
+    "clips/feature_3370/pair_03_B.wav",
+    "clips/feature_3370/pair_04_A.wav",
+    "clips/feature_3370/pair_04_B.wav",
+    "clips/feature_3370/pair_05_A.wav",
+    "clips/feature_3370/pair_05_B.wav",
+    "clips/feature_3370/pair_06_A.wav",
+    "clips/feature_3370/pair_06_B.wav",
+    "clips/feature_3411/pair_01_A.wav",
+    "clips/feature_3411/pair_01_B.wav",
+    "clips/feature_3411/pair_02_A.wav",
+    "clips/feature_3411/pair_02_B.wav",
+    "clips/feature_3411/pair_03_A.wav",
+    "clips/feature_3411/pair_03_B.wav",
+    "clips/feature_3411/pair_04_A.wav",
+    "clips/feature_3411/pair_04_B.wav",
+    "clips/feature_3411/pair_05_A.wav",
+    "clips/feature_3411/pair_05_B.wav",
+    "clips/feature_3411/pair_06_A.wav",
+    "clips/feature_3411/pair_06_B.wav",
+    "clips/feature_467/pair_01_A.wav",
+    "clips/feature_467/pair_01_B.wav",
+    "clips/feature_467/pair_02_A.wav",
+    "clips/feature_467/pair_02_B.wav",
+    "clips/feature_467/pair_03_A.wav",
+    "clips/feature_467/pair_03_B.wav",
+    "clips/feature_467/pair_04_A.wav",
+    "clips/feature_467/pair_04_B.wav",
+    "clips/feature_467/pair_05_A.wav",
+    "clips/feature_467/pair_05_B.wav",
+    "clips/feature_467/pair_06_A.wav",
+    "clips/feature_467/pair_06_B.wav",
+    "clips/feature_684/pair_01_A.wav",
+    "clips/feature_684/pair_01_B.wav",
+    "clips/feature_684/pair_02_A.wav",
+    "clips/feature_684/pair_02_B.wav",
+    "clips/feature_684/pair_03_A.wav",
+    "clips/feature_684/pair_03_B.wav",
+    "clips/feature_684/pair_04_A.wav",
+    "clips/feature_684/pair_04_B.wav",
+    "clips/feature_684/pair_05_A.wav",
+    "clips/feature_684/pair_05_B.wav",
+    "clips/feature_684/pair_06_A.wav",
+    "clips/feature_684/pair_06_B.wav",
+    "listening_instructions.md",
+    "listening_manifest_blinded.csv",
+    "listening_manifest_key.csv",
+    "listening_sheet.csv",
+    "pair_matching_diagnostics.csv",
+    "provenance.json",
+    "validation.json"
+  ],
+  "output_sha256": {
+    "README.md": "27d461be8f0924f2f728fd7799ba3266707f811598d1978e7006cf80a5e9b5ec",
+    "audio_clip_technical_qa.csv": "cb5de0838bfbf49eef9237113eaa5c7948a1b2860f8683e536215c1800b3cb29",
+    "candidate_feature_summary.csv": "300601768482ecc513f76b8afc1f29035f3e2bcbbbfd850988fa08a78175ebff",
+    "clips/feature_1751/pair_01_A.wav": "4ddbc945429e8d045fb039e971ffefadc5b6ffe593796634928ded4dcf6e4140",
+    "clips/feature_1751/pair_01_B.wav": "1d1081bdd9c3e211201154c6d528e283ee24a0fa27f973532ee91f8f76a49858",
+    "clips/feature_1751/pair_02_A.wav": "51743d2799e73d68894f4d4d4d8302bd5c8e46577cd9897019589eb05d5c429b",
+    "clips/feature_1751/pair_02_B.wav": "fe9b12798f0a8d009f64ff4f4870634b27f9ad9746548092df9a88123e2181cb",
+    "clips/feature_1751/pair_03_A.wav": "72aea793f77921ca9173635aa77a94182bedbcaa00b952f1406fa6c128af7e54",
+    "clips/feature_1751/pair_03_B.wav": "de7fe09b1be444c043d98089bd53eb4b8bf589d49ff77a4421ae24af52fc7a26",
+    "clips/feature_1751/pair_04_A.wav": "4f58873f9df5889860e175143a0dc358ff95b907880f2c0bfb545e7279f36c83",
+    "clips/feature_1751/pair_04_B.wav": "1dba458f32420e20e5f9b5f764b3481025c4f9d3106bbf2bfd42af6218f7b9e8",
+    "clips/feature_1751/pair_05_A.wav": "c8bde289aaa3067c721207545cfb727d4568ffd3ec08936fc66d565a3d76e08f",
+    "clips/feature_1751/pair_05_B.wav": "92101f7ace2e90ad05777f0fa3fb37319a468467e7ceff8478eea0d0f598b8ff",
+    "clips/feature_1751/pair_06_A.wav": "7adb0f7e2fb82ec2a70c223dda332cf01578d97156bac106dcb7d615921485eb",
+    "clips/feature_1751/pair_06_B.wav": "91b188d9b865883374e74748d1185929b7cbd81ef67e88352c8e6bd4dfd51058",
+    "clips/feature_1858/pair_01_A.wav": "a63ba234b5d808d7622c73fdba2eb1b1f3bdad5f71fe5f887f10e07b1631de11",
+    "clips/feature_1858/pair_01_B.wav": "448e34f0f93f00dd65799371d74f775113e2bbef043e7a3c013c48b9220e0c4b",
+    "clips/feature_1858/pair_02_A.wav": "f56df9347b5c53ff3934668e0a0bd8a88c1c16eecc7355af3a70431c4a3d8e3d",
+    "clips/feature_1858/pair_02_B.wav": "e2f5001ae07ab2eca59ff94fa3771f73bd506497910f50e3ac85f9f6aacef19b",
+    "clips/feature_1858/pair_03_A.wav": "5f96e4b0773dc3245683b51c89b94c05631d64bd388cc14031df25bc3290f24d",
+    "clips/feature_1858/pair_03_B.wav": "e16255a8e96e2dda5aea701066cdc09689c85e960ccb0557184c0975a566bfd0",
+    "clips/feature_1858/pair_04_A.wav": "5959531afb5b50d9ce3ac6284844a68c066f0e1dc3d57278c4702205a14ac7cd",
+    "clips/feature_1858/pair_04_B.wav": "572aaa853903d9cc79a27142bc7c0ccca9f5a2c68a3f455fb11370bd94f2c581",
+    "clips/feature_1858/pair_05_A.wav": "a31d49f41abe24840a58a73d4df93a9d5c4316c5168c28388100ef76c353ccbf",
+    "clips/feature_1858/pair_05_B.wav": "f03fad5ee424a75b397a17be6a6b01188fa66fc52c5999ca6b9a15f792210320",
+    "clips/feature_1858/pair_06_A.wav": "042cf280988fadb227c27c270fe913e83712e160d235cd14af5f358fc903e6ce",
+    "clips/feature_1858/pair_06_B.wav": "d7332bc97d2d481e3672a5bfc7e416bac753b403c1ee8446c91e39bd07d54157",
+    "clips/feature_2646/pair_01_A.wav": "56b511b2d49ef7e338ad216416476ae945c3dc0075c30864816f5e6db3369d89",
+    "clips/feature_2646/pair_01_B.wav": "b94df80e83a5de75f00600b3ddf5931f0007857fed559e90b91e1b85ac214595",
+    "clips/feature_2646/pair_02_A.wav": "e26f6f122c9222b41701c0274cd8fb2cb46053040118b01c1f93dbb3c2ed32a5",
+    "clips/feature_2646/pair_02_B.wav": "2352e4b5b0321d0135bb8e1043d1ef043cbfc7454eaf5ad139cb73c1c7cd13d1",
+    "clips/feature_2646/pair_03_A.wav": "2f60a6f13a4bebb75be5fa62a38b02b2822eb636eeae89774dc6eb8e76110c05",
+    "clips/feature_2646/pair_03_B.wav": "d17ceaba7b616824f1f322dad96b3e63ab9a5ec21b7a3f02e920269984601365",
+    "clips/feature_2646/pair_04_A.wav": "68c38523fa188377c43124787ba6678be72057737005064f9e87c0eb2acb9e29",
+    "clips/feature_2646/pair_04_B.wav": "d5d4ea9765c8741950792de05936b1ab1506e1647bff5f2a7c77b8eed3f371be",
+    "clips/feature_2646/pair_05_A.wav": "f2f7cfaab0d43bdcdd492d3d5fd82b2583dafad90fb7370f20fd58be92206fde",
+    "clips/feature_2646/pair_05_B.wav": "4b4d91bdc251b83d479ebd1bb54aa543fd428a089f55328f2d3db6c2cb487bc8",
+    "clips/feature_2646/pair_06_A.wav": "6a810630a074e2dd7ce3f790afdaf50b0fd37652d8a9b074d0398999ca44159b",
+    "clips/feature_2646/pair_06_B.wav": "c2e6b0cb1bab54d7b53bb8fa9deaca5dbd2881a84544474d56f659f7724dd31a",
+    "clips/feature_2794/pair_01_A.wav": "ca264799a051fc069227af3d13a9cfa52d4335c34919f3a5e4d6c06c24c72040",
+    "clips/feature_2794/pair_01_B.wav": "a30353646b44764c7abdff45ddfebf45a2b1f972c8b19ffef03524465de32a77",
+    "clips/feature_2794/pair_02_A.wav": "2d894dc18708869edfdb9c4cef7da1175261b14e282f4d93a98299f31a76b71b",
+    "clips/feature_2794/pair_02_B.wav": "36f733893710e6221f137faaabf5e8d654ce2b1b34db5868d3369ebd35c7c458",
+    "clips/feature_2794/pair_03_A.wav": "4b82df1da7745e934af5daf14bf73cb1250f1e2d637398a4d0758366d17a7cea",
+    "clips/feature_2794/pair_03_B.wav": "c12248e951823e911812239cc8fd6f87074464d0dbd6ef0de235f1d88832c0c4",
+    "clips/feature_2794/pair_04_A.wav": "34d533ce6a98caeb6b60977737a86cf0527b34f8cd437885e09f8dccc8bfc678",
+    "clips/feature_2794/pair_04_B.wav": "5ff40dfc282764524509bf12f013ec748ce1d3d85071a88ab811ed99c3e71a14",
+    "clips/feature_2794/pair_05_A.wav": "2deb482520c9eb0acd922740ef610dbc39bcc777b0de8bdc5fb7c9f8b53c2006",
+    "clips/feature_2794/pair_05_B.wav": "ae6d3ed912bc108f13990021aca45f057a614a6428a3142f0e980bd4718254b2",
+    "clips/feature_2794/pair_06_A.wav": "796893da927539bc2c3a9ab9c6c7457405b9d9fd29a8abf7c719b2f445762d9c",
+    "clips/feature_2794/pair_06_B.wav": "21e1ece6335863bb8def82110912361bd76d447cc2676466721eeab445a8da3f",
+    "clips/feature_3370/pair_01_A.wav": "3b3d9f0ac1f0b9506818e7d785810d34e1a9c0316c87b060fc59712e0d3fd719",
+    "clips/feature_3370/pair_01_B.wav": "a368894d0d0c5dbc890e9466b658311e89ed40ce279aa197cc970329d2edea44",
+    "clips/feature_3370/pair_02_A.wav": "c168c38e84116c9c1a6ce0be782b266633f39cfafee573a7972f30e43dee4bae",
+    "clips/feature_3370/pair_02_B.wav": "c59c06e9360e5de9686bc6d67893f0ba10165f0c556a3107f7824c1a66b8c300",
+    "clips/feature_3370/pair_03_A.wav": "2983d72f01c35d4d0a67e8ce3cf09fa1f34fcc220b13fd7e1d9c71ffd073f7e5",
+    "clips/feature_3370/pair_03_B.wav": "588813a39c4ac85d793c9b09c5e7ae35f7a735df7aeace2e006c086611cb2dd4",
+    "clips/feature_3370/pair_04_A.wav": "3e719c1d97834cfbd5283cd111d7a5bed4ff64ee35c6e2885b82d6e97936aec8",
+    "clips/feature_3370/pair_04_B.wav": "1c89c8879889272c36eb579093887730852a25c041a701dc368511d8ecff6800",
+    "clips/feature_3370/pair_05_A.wav": "d59316ce92e6681ed1fd6f6f3b56d037bc761118fc7830f8ae90c540471cb1f2",
+    "clips/feature_3370/pair_05_B.wav": "afe59234c9d1a712a3515d84c67e57f8df7b5373f89198b5bcbea4d7d01c21d0",
+    "clips/feature_3370/pair_06_A.wav": "0deb0158587459a89f14ed7941865834171f2a2520894e06f2d8894bea5892aa",
+    "clips/feature_3370/pair_06_B.wav": "056c282f63d3e5c4091097920ab232cdee08b9c0aebe6122e77c140b4a0fc2e1",
+    "clips/feature_3411/pair_01_A.wav": "79ba9f9879671a5c552daa745fdfbe5e1dce371c8ff0c12f29ea3273c2a18157",
+    "clips/feature_3411/pair_01_B.wav": "9f48afaa4a1d03feb61354d738de48dbf88652c77cb2f9be0c448a25e49e022d",
+    "clips/feature_3411/pair_02_A.wav": "14b24c150d7f18c51295b6fe26ac62b5de6fab2d5f7a7b83fc1a3071e596a1cd",
+    "clips/feature_3411/pair_02_B.wav": "fcb260a3f33fd4e86d1201cef2aad85c92e80c12b23e558deb35c1740ad5ab36",
+    "clips/feature_3411/pair_03_A.wav": "4099677258389e7ecdf4dd093d579b72fcebe1cb1d270ef3cd6965c50b2bacbf",
+    "clips/feature_3411/pair_03_B.wav": "88c5d4433ed67749c7f8e6f9315062575bc6358f9c5f520df4f470bfacd65e80",
+    "clips/feature_3411/pair_04_A.wav": "2e314e2e27eb121d682d5a44d94c7bc966f2d52615369a07a87ad1a18040c6c1",
+    "clips/feature_3411/pair_04_B.wav": "c0f1d5aa6d7dc32454f49a5c4a646fbb19abd92d787aa9e133c314f57e50fd75",
+    "clips/feature_3411/pair_05_A.wav": "13af0ab27ce2fead5dd163d8fd18db91cd805a608a6b1a1a86b589b4408fc02b",
+    "clips/feature_3411/pair_05_B.wav": "7de26f1c6c1f1d9355ff86ab684c44a6fdb176a8e33f6e26f49758e487aeefec",
+    "clips/feature_3411/pair_06_A.wav": "703b9b1d232c5652002cdde10a302dbbef19d5e8ca729c305fcc760d2a4875a3",
+    "clips/feature_3411/pair_06_B.wav": "b118c8dcba916ee9dba0f8a3f38572a1688de1f70e63fe0c4ff430752c51a59b",
+    "clips/feature_467/pair_01_A.wav": "a1d686663ca5f37726b2c167edcc29912f63e75f4276051ecbdc5141d427bee4",
+    "clips/feature_467/pair_01_B.wav": "73fba346921473c03b1318df926d11f433198b4fd21185f13ad6edb1feab8c30",
+    "clips/feature_467/pair_02_A.wav": "901831c0af2ff69f11f2145ce6185d031a3a7f1789fcd113f00bd5c2e8275816",
+    "clips/feature_467/pair_02_B.wav": "7405eab4e0f6118de65d5f2498f05c4fe9b676e9620433c2eb5114443b0392e0",
+    "clips/feature_467/pair_03_A.wav": "ccca4c0324adc327bd0b6dbbcf97c35a457e956113e8b44e331e839ac6a1e7d3",
+    "clips/feature_467/pair_03_B.wav": "1c97cd604ab7c402d0e90d0226cbb10b3ffd3a3c1e139dca5557c0a3a3faea7e",
+    "clips/feature_467/pair_04_A.wav": "6afe7e5f9abccac7fbd2dae0b0ded0d6e2bc67b290027fd998e233ddd5b18c6b",
+    "clips/feature_467/pair_04_B.wav": "df0daa2358fd0e0a0725a7be73c1485a7539a628361842ffa10a8bc702370f8a",
+    "clips/feature_467/pair_05_A.wav": "84fa27d9b39fba4c3be1aa33b5ceaef5ac6fb82b5b3fc0a4c78c0868e5ef09a3",
+    "clips/feature_467/pair_05_B.wav": "c0f95609ba2d01dde31f160040b03fba76276a1489dc185a8102fe0ec4f1a735",
+    "clips/feature_467/pair_06_A.wav": "ac5c5ab5d85270abb3b0d15c820fedecef6126afa6c93bc594c6565e67a6e360",
+    "clips/feature_467/pair_06_B.wav": "c7aa0b36410a13fb8472f5197ccd86e9f7ed1e787437e6afd75659e12021df3b",
+    "clips/feature_684/pair_01_A.wav": "431cccf504b3f74a9ac57619bb8f2020aebfbb6f7b4e837e39d55088fa199e26",
+    "clips/feature_684/pair_01_B.wav": "963ef5b4d36016cc02f74c2380884b520bcb36ac153cefd906031a25f31e2c7c",
+    "clips/feature_684/pair_02_A.wav": "908b5fbe41c91c751df013f53bd16842cc6bae9d20d609d5c802cf5cc138dda4",
+    "clips/feature_684/pair_02_B.wav": "8793f3cc89f63755581abd1aeded9bdc44ee2946f37a01d85e74a9c37c17f3d8",
+    "clips/feature_684/pair_03_A.wav": "1c4638ec6c537a69fd9ff65a2a8fd1e77c8f1a45944a7ea6062ca86a2dfd7dc5",
+    "clips/feature_684/pair_03_B.wav": "18a7a0e0b324d42ce64e40fac86d9cea9ad5aaf0d27596d47cbee2f00dc4ed13",
+    "clips/feature_684/pair_04_A.wav": "52364c095294e0a7092e50ec2508c979be34d77826b5a2ce64762ce33faf3f8b",
+    "clips/feature_684/pair_04_B.wav": "fea74d5329a63f8bb1099731be709439a3507d8e20626a9d9d3389e5ac127520",
+    "clips/feature_684/pair_05_A.wav": "42e3024165355959631248dd4bd0fb166a40a71173eccb19ed280ed122f07215",
+    "clips/feature_684/pair_05_B.wav": "5a31032e542ff627814c9b2d7ecaa13fb8d9c0f2102726a3871565f881a720a7",
+    "clips/feature_684/pair_06_A.wav": "db6bccd944077f26a2a5b494a708bd9221c5a163d646535dc5980099c4017302",
+    "clips/feature_684/pair_06_B.wav": "8525ff706943b93c7028871ca5aa0d3d04dd044eec1eed9e3db02a9e813b2fff",
+    "listening_instructions.md": "aa4b886e2e92b6928e2bdd984d7727cc08a9e5a51aa1fd46df08ab9066d94bb7",
+    "listening_manifest_blinded.csv": "d8aeb55f35bb4ef5d4a69b52d9f63a12f7247a918e144592470cd16ad6c76d59",
+    "listening_manifest_key.csv": "b7663ab7aeaf7eeefde509d818eac0fe6189f1ea38ae24bdb9b2a9be27c78131",
+    "listening_sheet.csv": "b060851078796695b46fb169bb7a67dacf66b55c8d0c448fd220908b2ed8297b",
+    "pair_matching_diagnostics.csv": "ccef6d3c5024ff647e4984c0c023e0ab8012f70c762622a65f472f5158a59c66",
+    "validation.json": "1d00280a03995d14759816c15a1f6169e71171daec74e95dc9cf7ba4cbc1bf5e"
+  },
+  "prior_output_and_script_sha256": {
+    "analysis/layer6_v2/01_cache_validation.py": "a726cc64cda95950b9d59dff39fd122d52265b04899dcef6471ff7074a440c21",
+    "analysis/layer6_v2/02_temporal_analysis.py": "4da7af47678c9547071b54b12487a079a30a6198aca09615a6741f1f9881efd2",
+    "analysis/layer6_v2/03_track_genre_analysis.py": "12ee517c41f915cb6fdad6dd87b83fc90eb0eb1610c928baf7b921c395bdab7c",
+    "analysis/layer6_v2/04_artist_aware_genre_analysis.py": "dcce178c2a2c8aec9426e3e838b54d117c592fcb0d2f33d0d061dac6feb5f1c6",
+    "analysis/layer6_v2/05_feature_coactivation.py": "4c5c77132c86e6b889dda007412684df6f610764b3e5baa869002414d906e72f",
+    "analysis/layer6_v2/06_pretopk_competition.py": "fe4b4473f887069b4d025a6c4c8f42651a0ab8c8f452f190bac4be844bbdf6dd",
+    "analysis/layer6_v2/07_reconstruction_analysis.py": "dc75c510d95f374e5be4a7a9ce0813a176ac14ca0afdd9bcad118a8af5fb7557",
+    "outputs/layer6_v2/01_cache_validation/README.md": "46c3a6b602acb4e4ef9e044facc25a0b3aae0aeac0aa521be016aa8f03447135",
+    "outputs/layer6_v2/01_cache_validation/feature_regression_baseline.csv": "61aae8fe43456ee4c18e8ceea31afa4bb7e98c4b4fc3171642d625eb1d00ca1c",
+    "outputs/layer6_v2/01_cache_validation/verification.json": "400ca7095f5e6721d35ca9b36cfb4e10180d1e537d243933550ccd5e3509fdc4",
+    "outputs/layer6_v2/02_temporal_analysis/README.md": "63f069f99ce87b49d44f69e2b661af8f9e7df4bb4bc2eddfa3e636fbc2ea89a0",
+    "outputs/layer6_v2/02_temporal_analysis/figure_A1_named_boundary_profiles.pdf": "005c5f232d70c449591ebad8b903b5f20cc587f57b9a56af219e9908495c4b81",
+    "outputs/layer6_v2/02_temporal_analysis/figure_A1_named_boundary_profiles.png": "92a4970705eb9c92697809b72464f3d827dbe6218fd0370982eabcc57f169f89",
+    "outputs/layer6_v2/02_temporal_analysis/figure_A1_named_boundary_profiles.svg": "e073f1f8d41efbeef7128ca07db6f98b2642d387501e396b4d6f8615c2f99aa7",
+    "outputs/layer6_v2/02_temporal_analysis/figure_A2_named_early_profiles.pdf": "f32b72b36c3105535cfb36b589cf2ea331920c7c277b95fc05a23a0bfc9487f7",
+    "outputs/layer6_v2/02_temporal_analysis/figure_A2_named_early_profiles.png": "9fb29c09dabcbe39d5bf83fd9ffdac0fbaf1fa936c37be06de2999417175b47e",
+    "outputs/layer6_v2/02_temporal_analysis/figure_A2_named_early_profiles.svg": "6d0108d27c4e377908392ddec660d8a22209711ccbc0cf6b69af4a6999d73178",
+    "outputs/layer6_v2/02_temporal_analysis/figure_B_selected_vs_pretopk_boundary_features.pdf": "b29253169aa146990227d8e1231b9d1bb80638b3082fd4f97adece299384133f",
+    "outputs/layer6_v2/02_temporal_analysis/figure_B_selected_vs_pretopk_boundary_features.png": "50e8ac7ebd10397033de093963e5a902e13827dd9e6dd818520a909360c447da",
+    "outputs/layer6_v2/02_temporal_analysis/figure_B_selected_vs_pretopk_boundary_features.svg": "494c41a4a5611a6d4b091a95392023c5d9eb24e7ac5d28c106807bb8caaf0bfa",
+    "outputs/layer6_v2/02_temporal_analysis/figure_C_all_observed_temporal_localization.pdf": "0fe0c5eee589f70b486eb4017dab03a02b5e0022886f87a223158ebca4ae882e",
+    "outputs/layer6_v2/02_temporal_analysis/figure_C_all_observed_temporal_localization.png": "80bb848f990ba6e8010de19573f61bac6af6da7057276982030a0353416dd719",
+    "outputs/layer6_v2/02_temporal_analysis/figure_C_all_observed_temporal_localization.svg": "c0256c465e249eb47a163fa1f9e340db296cf2503a48628fb78e80b60c101296",
+    "outputs/layer6_v2/02_temporal_analysis/named_feature_temporal_profiles.csv": "c7afd6ee487b65ea93615485b3fa56c5c2d5510a507ee1cd568ea0669c1278d5",
+    "outputs/layer6_v2/02_temporal_analysis/named_feature_temporal_summary.csv": "4ddb81db4469a6001a1e862aeef9fca0019a84c45cc0ba426f653f35771861fd",
+    "outputs/layer6_v2/02_temporal_analysis/provenance.json": "a61cfc91439259be3e0b3f37b2e1577fdf77c29d0df17083383bf80eac4c3044",
+    "outputs/layer6_v2/02_temporal_analysis/temporal_feature_metrics.csv": "ae15348b1a230032af6f680d1732493c57a7de6360c2f59eea5092bfa80323cc",
+    "outputs/layer6_v2/03_track_genre_analysis/.DS_Store": "e708b45883c1de1af13a8563ee80818a77f38ad1747a8d5b5819c446dfa04b79",
+    "outputs/layer6_v2/03_track_genre_analysis/README.md": "a7fd7fb8b420fb30930125b9d1f4cc1514c7da2191ce4de1a782909a0749ba17",
+    "outputs/layer6_v2/03_track_genre_analysis/feature_3411_strong.wav": "5a978d7e86fd2dd931b92f428807fcebcc0683f138d07b852dc923470eeed1b7",
+    "outputs/layer6_v2/03_track_genre_analysis/feature_3411_weak.wav": "13c4fbff1fe5f077139c4c93def6384e3c32fff7c2c0e6e84fe56b506f282b59",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_A_strongest_firing_rate_effects.pdf": "4074514b30a1b0621ec45640515b874d383954f51a04186fd9ac049c1a3c82e9",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_A_strongest_firing_rate_effects.png": "368832b9f2860ffefa32af8d33bcd62c519a011e5d9051b48339e251575278b2",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_A_strongest_firing_rate_effects.svg": "d223b49aae46ebaa00bf683f9074df60cc1e530a9a221b3da7cd9b6fef02f487",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_B_saturated_presence_rate_examples.pdf": "9b670c20c8fe36dc092fdf4e91f0e9363ed3d7ed5f70ffb332535abed070a439",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_B_saturated_presence_rate_examples.png": "03d5b3f852cb6ea1fde67433ebaae36058c1bd68a0c3f18528eb46c6737c558e",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_B_saturated_presence_rate_examples.svg": "691ee69924d1b6709fc769678a12592715f8405d8ecb18c855d2bd81a550b20a",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_C_conditional_activation_magnitude_examples.pdf": "244aa57d6d5f99d698d91c7ea10960dfcfa5bec608d070e3a97effccb9a10a15",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_C_conditional_activation_magnitude_examples.png": "373f19555a3527d1ce585337ac855e0eb2d38a4d4e6d1c45df4b6861482b8f91",
+    "outputs/layer6_v2/03_track_genre_analysis/figure_C_conditional_activation_magnitude_examples.svg": "730b348462717f80eac9bb673a682c5f733de4e4a538d78995ecfd86c2ca088c",
+    "outputs/layer6_v2/03_track_genre_analysis/genre_support.csv": "ae04fda3b799846a1fcfa190afdc3a8f58e687eb3b5c36d3930db08372f8d560",
+    "outputs/layer6_v2/03_track_genre_analysis/genre_track_metric_statistics_all.csv": "d07ba50251326b37370ee2adeda0428900dff58c4a1ce7804333a765c5a89c5e",
+    "outputs/layer6_v2/03_track_genre_analysis/genre_track_metric_statistics_supported.csv": "ede5eea5a8e9c6373922992851f56f053090b754f8aa5c32dbc5fa41b79427a3",
+    "outputs/layer6_v2/03_track_genre_analysis/old_candidate_feature_metric_comparison.csv": "e1ab02580ba28a3b7aa3e6e780b712d57de5cedd4426494dd4e387cebfd73a72",
+    "outputs/layer6_v2/03_track_genre_analysis/provenance.json": "0a319725c31716ddf8ba0e3c3df18fc7a7747094979507e68ac30b75378f06b9",
+    "outputs/layer6_v2/03_track_genre_analysis/saturated_presence_but_rate_difference.csv": "7b02f6e98da7b56a742af41c79fae4187a675d20ac9d03e396e7c8ef33281975",
+    "outputs/layer6_v2/03_track_genre_analysis/top_activation_magnitude_genre_effects.csv": "3e8548f35d95881e1e978007432317fca884b1b4672b5aee85d8b8ef2d66a796",
+    "outputs/layer6_v2/03_track_genre_analysis/top_firing_rate_genre_effects.csv": "0077a9607360bd48d16e7650f966f842f24ce2d3d79cc046b542cd24d09fd74b",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/README.md": "66aeb40523cc7299bd4d4ab4433de4561d5c8a6e501cce77ac0b9f81abbd4e90",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/artist_cluster_bootstrap_firing_rate.csv": "63fabe0ed7b6110342bc889eaf0d4cfdc48d85788aa22f94b2095091d799207c",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/artist_genre_support.csv": "e32d33cb500f2f83c7c604f8c96c862dd3aa09cd441578a78ba680c779fc91e8",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/artist_genre_track_counts.csv": "59cef62f40532c09c40c772b416345f8b61916997e7c9bcd42a388fd3621e49b",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/artist_level_genre_statistics_all.csv": "c2ca5246a945c93171f46e36fd8dda771d76d45c442fc2aedb3bc9162318cdc6",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/artist_level_genre_statistics_supported.csv": "11e285e1c444a51062cd261c76fe889613112c55f285f7baca94c2a90b6c9f22",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_A_track_vs_artist_effects.pdf": "72ea242f38d8a147b5c6a305577eb2d40e6b15f1ee1aa7554d1b0670e96a152b",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_A_track_vs_artist_effects.png": "87bd643fc6c1c9d693283f80327cebd7c07eeb7829e5608a21acfba8a56589d4",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_A_track_vs_artist_effects.svg": "22352980d32a16df3eee5c789d9d2515c23c60b9875213ea6c508b9f2b436397",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_B_artist_distributions.pdf": "4b988b6916f439883cdd7fad42bb9f9a842a6b4e4a19b3197eb8f1261684c5ce",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_B_artist_distributions.png": "38859c90b750f185e240f4d80dc3f4757894128671196f6b2e0381557d289e0f",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_B_artist_distributions.svg": "ef0ea843affad6c1e7b44d2247752c5e13b3cc5bd53a180acb05b98742e4f7e9",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_C_classical_leave_one_artist_out.pdf": "1e111ed9dc20ab305a12e792e4a0940db530c79ec6b5023d1f03560163676528",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_C_classical_leave_one_artist_out.png": "99666a953484b680a570b9f6f62d3177d74a2af359a085c0da945da672cc9a4c",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/figure_C_classical_leave_one_artist_out.svg": "45a5a29feb1699797118fab5a78b4e7fc9a1057d64bb4a8e70a551c5d108054b",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/key_step3_effects_artist_robustness.csv": "46dc20e6ec758f3055e8943e741fc1f00b5a6bae0c986b162b3fbf93f36ae73a",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/leave_one_artist_out_details.csv": "85e924f65e69ab42bfb4cd2eebbd350ce6dd893fc2cfbaa1faa7900e1fe277a5",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/leave_one_artist_out_sensitivity.csv": "373420bdf870ccb5ba14bafc5f837f33a939be0a6878cbce811df98df902ee27",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/provenance.json": "5017a63b2bee608eaf8bf195efc91029aa33d54c074a12ef97193a95ebc66302",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/step3_effects_artist_robustness.csv": "11cea2ae31702d89b7ff8cf50ef6d1e83a80613c86cf67eee47cfb6843939486",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/top_artist_firing_rate_effects.csv": "6475d3b61b6b99d6bd4d0761cf425e5f4f95663f2e98d1f70f86043580f412de",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/validation.json": "2e19b4aa589ece7813e1f2c325a6a6d93827cce69719158ba33c0b0853a8dd1c",
+    "outputs/layer6_v2/05_feature_coactivation/README.md": "8941b6a5eb9f176ed0697d5d6579bf8946d52b08282f64b936e1f6413d5d80f3",
+    "outputs/layer6_v2/05_feature_coactivation/feature_component_edges.csv": "6982757fa3dec849cc54c75746d92e1efea0e9f84f9ec0f20b24a6e24d5f516e",
+    "outputs/layer6_v2/05_feature_coactivation/feature_components.csv": "ab07de6dd4e7138538286c77f6d2315bedf4741e8a5a79431e83beef4b341de9",
+    "outputs/layer6_v2/05_feature_coactivation/figure_A_token_association_matrix.pdf": "cf56bd53d27c94905eee49044254ee8fb5078fe751c8a7be4e0449b5d9c36f4e",
+    "outputs/layer6_v2/05_feature_coactivation/figure_A_token_association_matrix.png": "278c99ad52bc6562dbd31fb41631d0961819fdf8fdb607efc33ee956f44f4e93",
+    "outputs/layer6_v2/05_feature_coactivation/figure_A_token_association_matrix.svg": "ae02513f53fe51fd34677645c8289703b0b34728c103cf81c9600cccce9d0b93",
+    "outputs/layer6_v2/05_feature_coactivation/figure_B_token_vs_track.pdf": "05a297a9f993bb5b0bd651b65badfcd41aed31b31074603aa60029f0ad09281f",
+    "outputs/layer6_v2/05_feature_coactivation/figure_B_token_vs_track.png": "e078ccc6875fa53a19c5551da3356ebcbe97b7c10b0e8e9cae69f236753389fd",
+    "outputs/layer6_v2/05_feature_coactivation/figure_B_token_vs_track.svg": "b279ed5673c3dc40f2a2a5dae9dd2b685e5a2f32aa26f930c379a2464e0354ac",
+    "outputs/layer6_v2/05_feature_coactivation/figure_C_component_sizes.pdf": "bfc713d43e66955fd9ff0d7b36ad6a60dddc3345f9078311082066198109836f",
+    "outputs/layer6_v2/05_feature_coactivation/figure_C_component_sizes.png": "ff37406c3e02a1d69a90e038d7b582e88fc3e739784b41a101de99ea5dca765f",
+    "outputs/layer6_v2/05_feature_coactivation/figure_C_component_sizes.svg": "899b950511f6e4325bcafff4e15dea417e974da1acbed1cd0ce951df71f7e20f",
+    "outputs/layer6_v2/05_feature_coactivation/named_feature_coactivation_summary.csv": "25ee999c67be3742475be8704f1342897df63ad6e22e767ad0001967a5cd180a",
+    "outputs/layer6_v2/05_feature_coactivation/observed_feature_index.csv": "371af22c3339fc408461da1565944a6ad1a464c3408b5b70a42cf059eb5c9ba5",
+    "outputs/layer6_v2/05_feature_coactivation/provenance.json": "d80f5e8194738786e899d82fb4dcb6b3b1683fd93b895e71eef92568e82b06c0",
+    "outputs/layer6_v2/05_feature_coactivation/token_coactivation_counts.npy": "7bf4a2cd1428743e4c42e9e909de1ca92fc88e15cc1d6a6b46841eccd3e38487",
+    "outputs/layer6_v2/05_feature_coactivation/token_pair_coactivation_all.csv": "cdf087594cfea9d2533f71d0ddccde35546640557b30aea3cb2a30b7a2d06a89",
+    "outputs/layer6_v2/05_feature_coactivation/token_pair_coactivation_supported.csv": "3af6964cb4d02a7eff40995b3d376c518e73e0a52ee05d9f320669c82b2f338b",
+    "outputs/layer6_v2/05_feature_coactivation/token_vs_track_pair_association.csv": "604f39a1ce6e43cbd59a0625cf960450c900a9fd8adae3871e0dadef219c3e49",
+    "outputs/layer6_v2/05_feature_coactivation/track_pair_spearman_all.csv": "e06f791e3c6708e80ddffa6e6bb1968795a4d99e1a9e8019cb63aa3143e47651",
+    "outputs/layer6_v2/05_feature_coactivation/track_spearman.npy": "6d7c5b33429f3ef185dbb0c4bdf4f839f24f76de2e49900bd02262ccdd956d4c",
+    "outputs/layer6_v2/05_feature_coactivation/validation.json": "1f0324d5bb3ed22dccf56d1aa24bab128007d73d16a923dd33c24c11e245744e",
+    "outputs/layer6_v2/06_pretopk_competition/README.md": "78ac802a60be8c2d1be7f395032d17e0db838c6e1682a63aaa67542417996cdc",
+    "outputs/layer6_v2/06_pretopk_competition/competition_correlations.csv": "336cd418aa2b503bc61201e8c365dc9d3f66c04176ed8e2bfd2ad9e9d0f12e61",
+    "outputs/layer6_v2/06_pretopk_competition/feature_pretopk_status.csv": "0d445e04bcc5ec5101e21a4769d4cacbf0b280c36c52ce0f31bdf8aa2435468d",
+    "outputs/layer6_v2/06_pretopk_competition/feature_selection_survival.csv": "0d445e04bcc5ec5101e21a4769d4cacbf0b280c36c52ce0f31bdf8aa2435468d",
+    "outputs/layer6_v2/06_pretopk_competition/figure_A_dictionary_status.pdf": "5cdc864cfb7fc794f4412d571230d71bb594192b975f35781a8cbde9b5338632",
+    "outputs/layer6_v2/06_pretopk_competition/figure_A_dictionary_status.png": "c07fad1ae613bf570330cc06d5c350c738fe0012bae347da881d0fd08d200dcb",
+    "outputs/layer6_v2/06_pretopk_competition/figure_A_dictionary_status.svg": "ad04b78184057a9bd11693fd7a2f9e5a08299defafde4cf41501d702f6faa35a",
+    "outputs/layer6_v2/06_pretopk_competition/figure_B_frequency_vs_survival.pdf": "4468bfbeba751f12bfbbc884788b3aec7a914cf2148f5c37c8fecc79394b733c",
+    "outputs/layer6_v2/06_pretopk_competition/figure_B_frequency_vs_survival.png": "4349337b0a7699ffdbe9b3bc42b49e02298553f739a7ed93757feebbda227046",
+    "outputs/layer6_v2/06_pretopk_competition/figure_B_frequency_vs_survival.svg": "5585bbfc3fceb75e99d7a0368c040448143318960c5cd83d878be7236f830342",
+    "outputs/layer6_v2/06_pretopk_competition/figure_C_position_pressure.pdf": "454b5a5c1b337fcd488f0cdb5c98f5f3e1202589042fa419d71115fc0a52f80d",
+    "outputs/layer6_v2/06_pretopk_competition/figure_C_position_pressure.png": "4a70f5f4eb85241173367e3808d334989cfeadaf797ce1c599c7fe690f149798",
+    "outputs/layer6_v2/06_pretopk_competition/figure_C_position_pressure.svg": "949cf43cb22121a2b12b606478f27ee4c81e96e2cd5e4fa4164336de65bfcd51",
+    "outputs/layer6_v2/06_pretopk_competition/figure_D_unselected_positive.pdf": "6c3cb98249fb8e2376482882779d3e185e8fe7f7a0564af3ded2714dbd78d088",
+    "outputs/layer6_v2/06_pretopk_competition/figure_D_unselected_positive.png": "c72002d463d487348ae21746b31fd2c5e485bad666e0a590afe031cd9a7ec4ed",
+    "outputs/layer6_v2/06_pretopk_competition/figure_D_unselected_positive.svg": "92071ec217863b0e64938a241d0e13260678d5ea9347d8453cfcb337aced92d9",
+    "outputs/layer6_v2/06_pretopk_competition/named_feature_pretopk_summary.csv": "920cde046dc59315cbb7ebf97c974a9540ec3bacd40392f012eb877d435c6be7",
+    "outputs/layer6_v2/06_pretopk_competition/per_token_preactivation_summary.csv": "68d04c83aa07172968c2996dec0d9c67a42fff8788eb02e92704b6ff9b63c125",
+    "outputs/layer6_v2/06_pretopk_competition/position_competition_summary.csv": "12d9f90c9a8045d4dc0ae0982e9136db7cffbabad7c370d5ed6515d1a10f0776",
+    "outputs/layer6_v2/06_pretopk_competition/position_positive_count_distribution.csv": "6b7750bc85008cd2acae9ab6855c9dc82a8ae513b7e3dda445375fefd6c1b779",
+    "outputs/layer6_v2/06_pretopk_competition/provenance.json": "f4e3e06a39ece6ade23bb669230960b8db69d5034670a3a85577ae38d874f9f8",
+    "outputs/layer6_v2/06_pretopk_competition/summary.json": "bb9ed66e372f7f1e1b921e19fe56deae96b922284a69e5682503dae6c0af31bf",
+    "outputs/layer6_v2/06_pretopk_competition/temporal_position_competition_summary.csv": "00b63c89bbeedac2249d489b0d5e2ae6f030fe27d253767429dced1af0c3a08d",
+    "outputs/layer6_v2/06_pretopk_competition/track_competition_summary.csv": "06aaf3d159afea2998c069c0cc149875e5f9e55f2f6147c317bb41f67d47faea",
+    "outputs/layer6_v2/06_pretopk_competition/unobserved_feature_status.csv": "e0be2192ed964a4af233ac766467d25f7d0e68bf8b543a69eaa465b359f4ca1f",
+    "outputs/layer6_v2/06_pretopk_competition/unselected_positive_cutoff_bounds.csv": "0cb6a0e2423d8cb0dd4ce9d42460d0431dedde980c948186380fbf9be91fdd81",
+    "outputs/layer6_v2/06_pretopk_competition/unselected_positive_features.csv": "f5ae4366352a8eebd184df22bf357b2fa9e3d5ac6704948db9faa489c3e1b0c5",
+    "outputs/layer6_v2/06_pretopk_competition/validation.json": "4cd0ad60b0079432c3b5a9ba2d1765f27c23758f03d0fe80a6f43804fe8cdc39",
+    "outputs/layer6_v2/07_reconstruction_analysis/README.md": "48b4554fe0e6a20085b2bfce079d2a2fce5c2d1959ae55e13a00c32146353104",
+    "outputs/layer6_v2/07_reconstruction_analysis/artist_reconstruction_summary.csv": "db9af81f280b61150abdb4d928b586f4c8ab08bcee1c150ed427938306fea4f9",
+    "outputs/layer6_v2/07_reconstruction_analysis/competition_error_bins.csv": "592eccd85dd0504b1cb9820411235d7c6419bd44c65481e10bdc3d092191c26f",
+    "outputs/layer6_v2/07_reconstruction_analysis/feature_reconstruction_context.csv": "124256ec99f606b65281cba3e9ff117d6a0fe139a94d14ddcbadb68c8d66979a",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_A_reconstruction_distribution.pdf": "3110488251eca498057c1db9b1654808490e0330f54663b1af835d3c0d48579a",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_A_reconstruction_distribution.png": "633033b72cd2a6c5cdd58ef1858bf7ba876117d440324aaef54d525dcb8cabb3",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_A_reconstruction_distribution.svg": "8a6c33fb10ab5fc6253eaa61c5705df52693877e2d9a22bfacc8333c5bd7772d",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_B_temporal_reconstruction_profile.pdf": "ade344a204f54abc3c308295a7dfee266c36cbd93a09d7f613dc06aafac03755",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_B_temporal_reconstruction_profile.png": "ab9778ff4148ea8e35e48497b195b2dd0eb67bd5d6181c65efffaa8bc8cbd2b7",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_B_temporal_reconstruction_profile.svg": "7930f147641d61939c9251120c394028f5c21e9bded6f3239d45628f53a2605f",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_C_reconstruction_vs_topk_pressure.pdf": "ba90286ffa83a7cf7136e39748420fb5f26781afc7a2c7a5f42ea05643c77506",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_C_reconstruction_vs_topk_pressure.png": "ad028c68cc27bb38d2a7a93c4af979f1a814ae2c09325ee428b7cb62c010e617",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_C_reconstruction_vs_topk_pressure.svg": "55e63fb8146a01955fbd48e5adc9478ad1a307da339a29a1b53ae4b387a89684",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_D_track_reconstruction_by_genre.pdf": "a3e230b0016a089fe243a5a3ad903f27921de26039d7b0317bbc235f5901d661",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_D_track_reconstruction_by_genre.png": "9b0c52b54e5d5df30322d53b488566a68f283d65ea716c2f20a3ef0401f20939",
+    "outputs/layer6_v2/07_reconstruction_analysis/figure_D_track_reconstruction_by_genre.svg": "020e8a80939edc2cadf3521c289d0621f237d6853e6c18c01d8a703b2854f059",
+    "outputs/layer6_v2/07_reconstruction_analysis/genre_reconstruction_summary.csv": "70ad35e488340b0b1e88127bc17366d35d4d0d94107b2261ab7171715480aaf3",
+    "outputs/layer6_v2/07_reconstruction_analysis/global_reconstruction_summary.csv": "2cc9ea1c57469d68bcbbbe8708dd9394d4be472215a9f3244e655957a5982348",
+    "outputs/layer6_v2/07_reconstruction_analysis/high_error_positions.csv": "1486673b537d5d11eba09899f63cfacc1cd18b87edf90457bd6bf1a9c83ffa95",
+    "outputs/layer6_v2/07_reconstruction_analysis/low_error_positions.csv": "05b2f4adfe4cb13f176651583f7c333e2cabb0f3832e651af4f75e99de7d3a8d",
+    "outputs/layer6_v2/07_reconstruction_analysis/named_feature_reconstruction_summary.csv": "f8b1c10965421e7c5211deef0dba2174efe77e5fad09ba6b5f4c032cea8f97e8",
+    "outputs/layer6_v2/07_reconstruction_analysis/provenance.json": "e3f51bbce549fb1370f236e1d7fc62f07cdfaf822e9dd4f1c542a76f17d70bd6",
+    "outputs/layer6_v2/07_reconstruction_analysis/reconstruction_competition_correlations.csv": "bbb8a0623705a11d1f2bc478604965337a0990510bca5c274756f313908a9715",
+    "outputs/layer6_v2/07_reconstruction_analysis/reconstruction_error_concentration.csv": "3ed64b50c018849cfe806e81e08210e5ccd16fbaadd53502d217f0c7c08ae1c6",
+    "outputs/layer6_v2/07_reconstruction_analysis/summary.json": "4cce0fc6534c5f9e1cdcbaabc5efd5af5717f5316be34696a2b6d66070f5cfd1",
+    "outputs/layer6_v2/07_reconstruction_analysis/temporal_reconstruction_profile.csv": "ff2ccd1df3957367f23190fa987e605af1703dbdbd16d0eadaf122ff6bb4a7c1",
+    "outputs/layer6_v2/07_reconstruction_analysis/track_reconstruction_summary.csv": "894c444c364841cff721789f75fddd714e9ef924d662e58ce4585a0a8f8756b9",
+    "outputs/layer6_v2/07_reconstruction_analysis/validation.json": "450bb1dfcdaba8280daa65538883d9fa68c2e8925bf9d50acf56d9e871947886"
+  },
+  "python_version": "3.12.2",
+  "random_seed": 42,
+  "sae_rerun": false,
+  "script_path": "analysis/layer6_v2/08a_build_blind_listening_package.py",
+  "script_sha256": "fb5d059bec88ed973387bff7a025c1f60a859a900a24a0c1e0e166d11d950a69",
+  "source_audio_metadata": {
+    "000459.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00000",
+      "sha256": "c7c9d2b45524189c03e530d596e231df37977d35cf7550b8667e66ee1a92ec7d",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/000459.mp3",
+      "track_id": "000459"
+    },
+    "000602.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00000",
+      "sha256": "f7d4dd5eabbf5527f2b79bfe36da785ac2e4adacd9b7fb7ef0af10774b4e603e",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/000602.mp3",
+      "track_id": "000602"
+    },
+    "001087.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00001",
+      "sha256": "07c98ed0e09253b2697c5a65b8194b06c495ff911cfd64b54296dedf70505e88",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/001087.mp3",
+      "track_id": "001087"
+    },
+    "001893.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00001",
+      "sha256": "8254c99307e1340f4dea9467452021e14765f39b176647798848682d02035304",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/001893.mp3",
+      "track_id": "001893"
+    },
+    "002012.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00002",
+      "sha256": "cb195f871e7be8656be473e5d29ecce82daaf814e01a20c18c23b394a9c040bc",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/002012.mp3",
+      "track_id": "002012"
+    },
+    "003265.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00002",
+      "sha256": "d0725eba33dbd6250ad21dd746e883c6a1334a7dd19f95cabf921a94ea0a7446",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/003265.mp3",
+      "track_id": "003265"
+    },
+    "004022.mp3": {
+      "ffprobe": {
+        "channels": 1,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00003",
+      "sha256": "3ec08120dadc8befec796618954d3c2ffa3173ebd763fe5d2a30f76fea257050",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/004022.mp3",
+      "track_id": "004022"
+    },
+    "005191.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00005",
+      "sha256": "aad21f8753f4870444050f1ef2aacf67c2b0fd33693fa35505fc0fb5482168b2",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/005191.mp3",
+      "track_id": "005191"
+    },
+    "006358.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00006",
+      "sha256": "aab13470f9ff819dfc01630654455ceccd6ad5cbd5b3223db969bb66cb0aaaa8",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006358.mp3",
+      "track_id": "006358"
+    },
+    "006372.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00006",
+      "sha256": "f4275ce4520fea7eccd21c8daee6056edb879e2984c082d48d4dc50768c45007",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006372.mp3",
+      "track_id": "006372"
+    },
+    "006467.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00007",
+      "sha256": "bfd42ac64d34a70ea8148445e26ec522e55031c610ae9f60361933886c898849",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006467.mp3",
+      "track_id": "006467"
+    },
+    "006782.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00007",
+      "sha256": "8e73acd120b409b728be31332627f012afd7af9dc994a8f61d6df95f7b64392a",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006782.mp3",
+      "track_id": "006782"
+    },
+    "012188.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00013",
+      "sha256": "efae67d7a21961ce098f59085f760775be8aad2184a9f07c0933a32ab61965ad",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/012188.mp3",
+      "track_id": "012188"
+    },
+    "013474.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00015",
+      "sha256": "606fcdfd1f23e81eeca4a056aac88d5eb5e0e748c167fa216b26f3ab4b6f1849",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/013474.mp3",
+      "track_id": "013474"
+    },
+    "013556.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00015",
+      "sha256": "16f90cc836ca16a5da5f999326b7bf5dac3532645017cc5273e5ef2da373b16c",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/013556.mp3",
+      "track_id": "013556"
+    },
+    "015770.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00018",
+      "sha256": "ea04527da0a76d32a6d33d97da31bec0e5ec3f7d1d5a8bd74cb4b6d78476459b",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/015770.mp3",
+      "track_id": "015770"
+    },
+    "017345.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00021",
+      "sha256": "f58262e12f459eaa331832cc06c3d0d316cf64d2807285f6567e1aae326fd817",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/017345.mp3",
+      "track_id": "017345"
+    },
+    "020818.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00024",
+      "sha256": "99f44aab7bb3fdd3cabbd06d99991618b4b4f72b480bf56afd72f844bc132207",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/020818.mp3",
+      "track_id": "020818"
+    },
+    "022150.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00025",
+      "sha256": "39bb730624976df692e6ce3329b8b3678fc4372cf21c21ed35e3ec355a522881",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/022150.mp3",
+      "track_id": "022150"
+    },
+    "023329.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00025",
+      "sha256": "e883e634f90040f444f2c9b360eede3c905073590accdf13bf30ab67fcd244d2",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/023329.mp3",
+      "track_id": "023329"
+    },
+    "023355.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00025",
+      "sha256": "56754e9aa2134519938dd185adf730b2beac69063d3d311aed6bfd6532488a67",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/023355.mp3",
+      "track_id": "023355"
+    },
+    "025028.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00026",
+      "sha256": "224748acf17b1c5b2d82a7fe4176cbc2bead828bbaa8bf97fe8fbc2971445712",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/025028.mp3",
+      "track_id": "025028"
+    },
+    "028274.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00030",
+      "sha256": "67f426af6d582b0f290ea5dd9ce53fe0a5091351a3fa4d939db7888e80f9fba0",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/028274.mp3",
+      "track_id": "028274"
+    },
+    "028376.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00030",
+      "sha256": "8731567cbb516b9935a90b198ec386be60f2ebaaa6be750c56058ffc8bcd44f3",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/028376.mp3",
+      "track_id": "028376"
+    },
+    "035008.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00038",
+      "sha256": "78e02f790d63256884569c9582eb8ffa3d79a32d66cbff5572c40ab52a229198",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/035008.mp3",
+      "track_id": "035008"
+    },
+    "038891.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00041",
+      "sha256": "2b23d35262cc8dee20022c6406663a5209d2b9eaf3fba66b58f7b1d83df62b84",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/038891.mp3",
+      "track_id": "038891"
+    },
+    "041971.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.0,
+        "sample_rate": 48000,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00044",
+      "sha256": "5303d48e6f60cc40730c2f9bd71e0f25d624f81b6a5deca36dc99df2cab7a510",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/041971.mp3",
+      "track_id": "041971"
+    },
+    "043691.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00047",
+      "sha256": "5b78aa20b1f6f154c5653e2e76c5eac6a2767f13bed56a0bd5bcfed5d4c77c20",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/043691.mp3",
+      "track_id": "043691"
+    },
+    "050447.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00052",
+      "sha256": "03e834211f53842c97a8a01df34dba84d865ebe0a17b3f097a6fbc9f924ac2ba",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/050447.mp3",
+      "track_id": "050447"
+    },
+    "051261.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00053",
+      "sha256": "83f88ceeae5c379a66a63e1cb4af7b990c53f84c1c47d841b23eb31cc02ad68d",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/051261.mp3",
+      "track_id": "051261"
+    },
+    "051919.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00055",
+      "sha256": "115562860941c14c896e20a5102033034002b0e58bf6ab689bda0e5984d652fa",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/051919.mp3",
+      "track_id": "051919"
+    },
+    "052452.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00055",
+      "sha256": "2bb6bbf4dcecf3dfae37ca04bd769262e3c7d79899f488f674f652a364a83056",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/052452.mp3",
+      "track_id": "052452"
+    },
+    "054554.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00059",
+      "sha256": "33a32f4203dd75205d36ccc14b1080fa945a2306b36d2e90ecb156fb4bc0c448",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/054554.mp3",
+      "track_id": "054554"
+    },
+    "056874.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00061",
+      "sha256": "bb3a83ece6969f974574a7f31f288c2c939883e42692e462fcc728b6ddb7e8d4",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/056874.mp3",
+      "track_id": "056874"
+    },
+    "057891.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00061",
+      "sha256": "fe75f8a80a703f583c7b0ca967394ea390c97ece01d1215f9031edb946a156a1",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/057891.mp3",
+      "track_id": "057891"
+    },
+    "060331.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00063",
+      "sha256": "85babe58496bdd19d2b9bd4830726e697f24145fd39cd633c514ab76803e552d",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/060331.mp3",
+      "track_id": "060331"
+    },
+    "064515.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00066",
+      "sha256": "7e9468d4b565c107ca166095a6342cd474cd9fe4c537639e80378198483dcb0a",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/064515.mp3",
+      "track_id": "064515"
+    },
+    "064593.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00067",
+      "sha256": "98e3f0d376e47c3dc46cfcb694220e67c10566e7a114571cf3358dc74691e5e3",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/064593.mp3",
+      "track_id": "064593"
+    },
+    "065038.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00067",
+      "sha256": "b2c1f25d98f4da7584d918ab8d627e6cf4bbf8e039e6edbc4dcc6ce1e696310f",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/065038.mp3",
+      "track_id": "065038"
+    },
+    "065683.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00068",
+      "sha256": "59292da54d53884340998258440ed134b3a65f64451e6e5cd3cd02bdc3162587",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/065683.mp3",
+      "track_id": "065683"
+    },
+    "070303.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00074",
+      "sha256": "f6ef61e9985c81710f1aa04290b8ace0a468bd0497187df1a6333fd1f3aeac4a",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/070303.mp3",
+      "track_id": "070303"
+    },
+    "072513.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00076",
+      "sha256": "0c8523ede5e6cf04ec22db8dc62f49510fed0aa33dfb24a6af33930773d88cd2",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/072513.mp3",
+      "track_id": "072513"
+    },
+    "073763.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00077",
+      "sha256": "24a196d84bf4455349c73dfc7c9c08fd1001f0dadb591cec4c117562c0af0aee",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/073763.mp3",
+      "track_id": "073763"
+    },
+    "075211.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00079",
+      "sha256": "b624ed62d32e287f9114e17497e5bbfbc5945e482d18da271c0005b03752550e",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/075211.mp3",
+      "track_id": "075211"
+    },
+    "081895.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00086",
+      "sha256": "cde47bdb009d2fb33ff13d284a4d316b655c093e29d75504851a81646c9bdb3f",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/081895.mp3",
+      "track_id": "081895"
+    },
+    "083438.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00087",
+      "sha256": "0ddef45a21f33a46b4a72466de0dd1880f68253c103d2c25d7959f1e60a3be5b",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/083438.mp3",
+      "track_id": "083438"
+    },
+    "083507.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00087",
+      "sha256": "c253fa3189092f05bef41d377f1ae260c37e6364de8eb0e6f7730abe0a73d5e7",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/083507.mp3",
+      "track_id": "083507"
+    },
+    "086263.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00091",
+      "sha256": "9169a1f141ad894b6e6fc041fe6c7c355a4e98e7bb5c02e8b853a6395334d75a",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/086263.mp3",
+      "track_id": "086263"
+    },
+    "093950.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00097",
+      "sha256": "61f62c3e65c270e07d7bab3071b70b0864f6b1e611f105f420953f0831ca2a83",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/093950.mp3",
+      "track_id": "093950"
+    },
+    "104227.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00105",
+      "sha256": "46d68bc3de9942cfdd8923d0f836b23ab34a40359668c783a31e72f2ad7ecd38",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/104227.mp3",
+      "track_id": "104227"
+    },
+    "106948.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00107",
+      "sha256": "11732b06135356b64d5f674008c50cbbe66dd86711ba0e16770bb18f5d2f977f",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/106948.mp3",
+      "track_id": "106948"
+    },
+    "113278.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00114",
+      "sha256": "8d78686ccd75f379f0e16823d21e078b3f6df9fd5402f4be5c84ae89de321322",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/113278.mp3",
+      "track_id": "113278"
+    },
+    "120514.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00118",
+      "sha256": "561c45963354ba060209edfce2440d46107747b52e94f293eeb142845a746952",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/120514.mp3",
+      "track_id": "120514"
+    },
+    "122456.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00122",
+      "sha256": "64888689a844c1ae0595cfec4a63b9a7412c05352a0669c017f0d0fee11a09cd",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/122456.mp3",
+      "track_id": "122456"
+    },
+    "124201.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00126",
+      "sha256": "b2e960e5267d662fa7ee0331b779b19d67201aa72be7670c877f4cca5013f116",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/124201.mp3",
+      "track_id": "124201"
+    },
+    "126516.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00129",
+      "sha256": "64606107a582183ddada7def6ccaad6abb406bcfb1496c9f34d62dadea8892a2",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/126516.mp3",
+      "track_id": "126516"
+    },
+    "127867.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.0,
+        "sample_rate": 48000,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00133",
+      "sha256": "9aac80e4d63cceba2d51130e57a73c300b5762f8442a53db0d813048086c319a",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/127867.mp3",
+      "track_id": "127867"
+    },
+    "132589.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00139",
+      "sha256": "8c870a4678309c04ef92da104c5272ab85513fea70acf577df19235ead3ffd32",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/132589.mp3",
+      "track_id": "132589"
+    },
+    "135223.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 29.988571,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00143",
+      "sha256": "27a531ef226fdfbeae7abc527ca1b97fa3a06707a97152a5c571a0445f6930ad",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/135223.mp3",
+      "track_id": "135223"
+    },
+    "140935.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00147",
+      "sha256": "f776f8495daa483610413bd1640bb3cfdee8ac2034b0ac807921814b76e832f8",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/140935.mp3",
+      "track_id": "140935"
+    },
+    "143304.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00149",
+      "sha256": "f2173f715f96e25f11c741a7e201d7f2eb55a4a589d5e5f20bf745509facd95b",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/143304.mp3",
+      "track_id": "143304"
+    },
+    "146879.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00152",
+      "sha256": "282b9514a1c8a5304e7d5d660951c9894c56b72859274fde64f1ef719e9e312a",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/146879.mp3",
+      "track_id": "146879"
+    },
+    "148303.mp3": {
+      "ffprobe": {
+        "channels": 2,
+        "duration_seconds": 30.014694,
+        "sample_rate": 44100,
+        "status": "usable"
+      },
+      "metadata_split": "validation/group-00154",
+      "sha256": "6ffd312961dac949af32d777c6b9d30c0edb1c2aec3c044c2543a6eddb394000",
+      "source_relative_path": "musicdiscovery/outputs/fma_sae_verified_20260923/audio/148303.mp3",
+      "track_id": "148303"
+    }
+  },
+  "source_audio_sha256": {
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/000459.mp3": "c7c9d2b45524189c03e530d596e231df37977d35cf7550b8667e66ee1a92ec7d",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/000602.mp3": "f7d4dd5eabbf5527f2b79bfe36da785ac2e4adacd9b7fb7ef0af10774b4e603e",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/001087.mp3": "07c98ed0e09253b2697c5a65b8194b06c495ff911cfd64b54296dedf70505e88",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/001893.mp3": "8254c99307e1340f4dea9467452021e14765f39b176647798848682d02035304",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/002012.mp3": "cb195f871e7be8656be473e5d29ecce82daaf814e01a20c18c23b394a9c040bc",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/003265.mp3": "d0725eba33dbd6250ad21dd746e883c6a1334a7dd19f95cabf921a94ea0a7446",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/004022.mp3": "3ec08120dadc8befec796618954d3c2ffa3173ebd763fe5d2a30f76fea257050",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/005191.mp3": "aad21f8753f4870444050f1ef2aacf67c2b0fd33693fa35505fc0fb5482168b2",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006358.mp3": "aab13470f9ff819dfc01630654455ceccd6ad5cbd5b3223db969bb66cb0aaaa8",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006372.mp3": "f4275ce4520fea7eccd21c8daee6056edb879e2984c082d48d4dc50768c45007",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006467.mp3": "bfd42ac64d34a70ea8148445e26ec522e55031c610ae9f60361933886c898849",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/006782.mp3": "8e73acd120b409b728be31332627f012afd7af9dc994a8f61d6df95f7b64392a",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/012188.mp3": "efae67d7a21961ce098f59085f760775be8aad2184a9f07c0933a32ab61965ad",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/013474.mp3": "606fcdfd1f23e81eeca4a056aac88d5eb5e0e748c167fa216b26f3ab4b6f1849",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/013556.mp3": "16f90cc836ca16a5da5f999326b7bf5dac3532645017cc5273e5ef2da373b16c",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/015770.mp3": "ea04527da0a76d32a6d33d97da31bec0e5ec3f7d1d5a8bd74cb4b6d78476459b",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/017345.mp3": "f58262e12f459eaa331832cc06c3d0d316cf64d2807285f6567e1aae326fd817",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/020818.mp3": "99f44aab7bb3fdd3cabbd06d99991618b4b4f72b480bf56afd72f844bc132207",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/022150.mp3": "39bb730624976df692e6ce3329b8b3678fc4372cf21c21ed35e3ec355a522881",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/023329.mp3": "e883e634f90040f444f2c9b360eede3c905073590accdf13bf30ab67fcd244d2",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/023355.mp3": "56754e9aa2134519938dd185adf730b2beac69063d3d311aed6bfd6532488a67",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/025028.mp3": "224748acf17b1c5b2d82a7fe4176cbc2bead828bbaa8bf97fe8fbc2971445712",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/028274.mp3": "67f426af6d582b0f290ea5dd9ce53fe0a5091351a3fa4d939db7888e80f9fba0",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/028376.mp3": "8731567cbb516b9935a90b198ec386be60f2ebaaa6be750c56058ffc8bcd44f3",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/035008.mp3": "78e02f790d63256884569c9582eb8ffa3d79a32d66cbff5572c40ab52a229198",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/038891.mp3": "2b23d35262cc8dee20022c6406663a5209d2b9eaf3fba66b58f7b1d83df62b84",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/041971.mp3": "5303d48e6f60cc40730c2f9bd71e0f25d624f81b6a5deca36dc99df2cab7a510",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/043691.mp3": "5b78aa20b1f6f154c5653e2e76c5eac6a2767f13bed56a0bd5bcfed5d4c77c20",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/050447.mp3": "03e834211f53842c97a8a01df34dba84d865ebe0a17b3f097a6fbc9f924ac2ba",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/051261.mp3": "83f88ceeae5c379a66a63e1cb4af7b990c53f84c1c47d841b23eb31cc02ad68d",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/051919.mp3": "115562860941c14c896e20a5102033034002b0e58bf6ab689bda0e5984d652fa",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/052452.mp3": "2bb6bbf4dcecf3dfae37ca04bd769262e3c7d79899f488f674f652a364a83056",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/054554.mp3": "33a32f4203dd75205d36ccc14b1080fa945a2306b36d2e90ecb156fb4bc0c448",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/056874.mp3": "bb3a83ece6969f974574a7f31f288c2c939883e42692e462fcc728b6ddb7e8d4",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/057891.mp3": "fe75f8a80a703f583c7b0ca967394ea390c97ece01d1215f9031edb946a156a1",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/060331.mp3": "85babe58496bdd19d2b9bd4830726e697f24145fd39cd633c514ab76803e552d",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/064515.mp3": "7e9468d4b565c107ca166095a6342cd474cd9fe4c537639e80378198483dcb0a",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/064593.mp3": "98e3f0d376e47c3dc46cfcb694220e67c10566e7a114571cf3358dc74691e5e3",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/065038.mp3": "b2c1f25d98f4da7584d918ab8d627e6cf4bbf8e039e6edbc4dcc6ce1e696310f",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/065683.mp3": "59292da54d53884340998258440ed134b3a65f64451e6e5cd3cd02bdc3162587",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/070303.mp3": "f6ef61e9985c81710f1aa04290b8ace0a468bd0497187df1a6333fd1f3aeac4a",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/072513.mp3": "0c8523ede5e6cf04ec22db8dc62f49510fed0aa33dfb24a6af33930773d88cd2",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/073763.mp3": "24a196d84bf4455349c73dfc7c9c08fd1001f0dadb591cec4c117562c0af0aee",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/075211.mp3": "b624ed62d32e287f9114e17497e5bbfbc5945e482d18da271c0005b03752550e",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/081895.mp3": "cde47bdb009d2fb33ff13d284a4d316b655c093e29d75504851a81646c9bdb3f",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/083438.mp3": "0ddef45a21f33a46b4a72466de0dd1880f68253c103d2c25d7959f1e60a3be5b",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/083507.mp3": "c253fa3189092f05bef41d377f1ae260c37e6364de8eb0e6f7730abe0a73d5e7",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/086263.mp3": "9169a1f141ad894b6e6fc041fe6c7c355a4e98e7bb5c02e8b853a6395334d75a",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/093950.mp3": "61f62c3e65c270e07d7bab3071b70b0864f6b1e611f105f420953f0831ca2a83",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/104227.mp3": "46d68bc3de9942cfdd8923d0f836b23ab34a40359668c783a31e72f2ad7ecd38",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/106948.mp3": "11732b06135356b64d5f674008c50cbbe66dd86711ba0e16770bb18f5d2f977f",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/113278.mp3": "8d78686ccd75f379f0e16823d21e078b3f6df9fd5402f4be5c84ae89de321322",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/120514.mp3": "561c45963354ba060209edfce2440d46107747b52e94f293eeb142845a746952",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/122456.mp3": "64888689a844c1ae0595cfec4a63b9a7412c05352a0669c017f0d0fee11a09cd",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/124201.mp3": "b2e960e5267d662fa7ee0331b779b19d67201aa72be7670c877f4cca5013f116",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/126516.mp3": "64606107a582183ddada7def6ccaad6abb406bcfb1496c9f34d62dadea8892a2",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/127867.mp3": "9aac80e4d63cceba2d51130e57a73c300b5762f8442a53db0d813048086c319a",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/132589.mp3": "8c870a4678309c04ef92da104c5272ab85513fea70acf577df19235ead3ffd32",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/135223.mp3": "27a531ef226fdfbeae7abc527ca1b97fa3a06707a97152a5c571a0445f6930ad",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/140935.mp3": "f776f8495daa483610413bd1640bb3cfdee8ac2034b0ac807921814b76e832f8",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/143304.mp3": "f2173f715f96e25f11c741a7e201d7f2eb55a4a589d5e5f20bf745509facd95b",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/146879.mp3": "282b9514a1c8a5304e7d5d660951c9894c56b72859274fde64f1ef719e9e312a",
+    "musicdiscovery/outputs/fma_sae_verified_20260923/audio/148303.mp3": "6ffd312961dac949af32d777c6b9d30c0edb1c2aec3c044c2543a6eddb394000"
+  },
+  "step_references": {
+    "1": "outputs/layer6_v2/01_cache_validation",
+    "2": "outputs/layer6_v2/02_temporal_analysis",
+    "3": "outputs/layer6_v2/03_track_genre_analysis",
+    "4": "outputs/layer6_v2/04_artist_aware_genre_analysis",
+    "5": "outputs/layer6_v2/05_feature_coactivation",
+    "6": "outputs/layer6_v2/06_pretopk_competition",
+    "7": "outputs/layer6_v2/07_reconstruction_analysis"
+  },
+  "step_validation_statuses": {
+    "01_cache_validation": "PASSED",
+    "02_temporal_analysis": "PASSED (provenance)",
+    "03_track_genre_analysis": "PASSED (provenance)",
+    "04_artist_aware_genre_analysis": "PASSED",
+    "05_feature_coactivation": "PASSED",
+    "06_pretopk_competition": "PASSED",
+    "07_reconstruction_analysis": "PASSED"
+  },
+  "supporting_prior_input_sha256": {
+    "outputs/layer6_v2/01_cache_validation/feature_regression_baseline.csv": "61aae8fe43456ee4c18e8ceea31afa4bb7e98c4b4fc3171642d625eb1d00ca1c",
+    "outputs/layer6_v2/01_cache_validation/verification.json": "400ca7095f5e6721d35ca9b36cfb4e10180d1e537d243933550ccd5e3509fdc4",
+    "outputs/layer6_v2/02_temporal_analysis/named_feature_temporal_summary.csv": "4ddb81db4469a6001a1e862aeef9fca0019a84c45cc0ba426f653f35771861fd",
+    "outputs/layer6_v2/02_temporal_analysis/provenance.json": "a61cfc91439259be3e0b3f37b2e1577fdf77c29d0df17083383bf80eac4c3044",
+    "outputs/layer6_v2/03_track_genre_analysis/old_candidate_feature_metric_comparison.csv": "e1ab02580ba28a3b7aa3e6e780b712d57de5cedd4426494dd4e387cebfd73a72",
+    "outputs/layer6_v2/03_track_genre_analysis/provenance.json": "0a319725c31716ddf8ba0e3c3df18fc7a7747094979507e68ac30b75378f06b9",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/key_step3_effects_artist_robustness.csv": "46dc20e6ec758f3055e8943e741fc1f00b5a6bae0c986b162b3fbf93f36ae73a",
+    "outputs/layer6_v2/04_artist_aware_genre_analysis/validation.json": "2e19b4aa589ece7813e1f2c325a6a6d93827cce69719158ba33c0b0853a8dd1c",
+    "outputs/layer6_v2/05_feature_coactivation/validation.json": "1f0324d5bb3ed22dccf56d1aa24bab128007d73d16a923dd33c24c11e245744e",
+    "outputs/layer6_v2/06_pretopk_competition/named_feature_pretopk_summary.csv": "920cde046dc59315cbb7ebf97c974a9540ec3bacd40392f012eb877d435c6be7",
+    "outputs/layer6_v2/06_pretopk_competition/validation.json": "4cd0ad60b0079432c3b5a9ba2d1765f27c23758f03d0fe80a6f43804fe8cdc39",
+    "outputs/layer6_v2/07_reconstruction_analysis/feature_reconstruction_context.csv": "124256ec99f606b65281cba3e9ff117d6a0fe139a94d14ddcbadb68c8d66979a",
+    "outputs/layer6_v2/07_reconstruction_analysis/validation.json": "450bb1dfcdaba8280daa65538883d9fa68c2e8925bf9d50acf56d9e871947886"
+  },
+  "test_data_accessed": false,
+  "timestamp_utc": "2026-10-25T16:17:57.941830+00:00",
+  "validation_cache_path": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache"
+}

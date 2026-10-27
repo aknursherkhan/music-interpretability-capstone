@@ -1,0 +1,29 @@
+{
+  "torch": "2.3.0+cu121",
+  "numpy": "1.26.4",
+  "python": "3.10.21",
+  "cuda": "12.1",
+  "cudnn": 8902,
+  "driver": [
+    "580.178.04",
+    "580.178.04"
+  ],
+  "gpus": [
+    {
+      "name": "Tesla T4",
+      "capability": [
+        7,
+        5
+      ]
+    }
+  ],
+  "deterministic_algorithms": true,
+  "deterministic_warn_only": false,
+  "cudnn_deterministic": false,
+  "cudnn_benchmark": false,
+  "matmul_allow_tf32": false,
+  "cudnn_allow_tf32": false,
+  "float32_matmul_precision": "highest",
+  "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+  "package_inventory_sha256": "aea12df675ecff1ea9d1de2976fa5ce10384ceab09a7f0c558c7d8a2a1510b69"
+}

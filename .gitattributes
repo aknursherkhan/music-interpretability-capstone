@@ -1,0 +1,2 @@
+# Preserve original CSV bytes for comparison with historical artifact hashes.
+results/layer6_v2/**/*.csv -text whitespace=cr-at-eol

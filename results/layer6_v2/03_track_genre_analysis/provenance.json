@@ -1,0 +1,32 @@
+{
+  "analysis_timestamp_utc": "2026-10-23T16:00:15+00:00",
+  "input_cache_path": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache",
+  "step1_verification_reference": "outputs/layer6_v2/01_cache_validation/verification.json",
+  "step2_reference": "outputs/layer6_v2/02_temporal_analysis/README.md",
+  "step1_manifest_sha256_reference": "b8f9bbab16a4238251b1c3365fe916504c6cf3d0554850a27d34ab9e2f3b12a1",
+  "python_version": "3.14.7",
+  "numpy_version": "2.5.4",
+  "matplotlib_version": "3.11.2",
+  "script_sha256": "12ee517c41f915cb6fdad6dd87b83fc90eb0eb1610c928baf7b921c395bdab7c",
+  "output_files": [
+    "README.md",
+    "figure_A_strongest_firing_rate_effects.pdf",
+    "figure_A_strongest_firing_rate_effects.png",
+    "figure_A_strongest_firing_rate_effects.svg",
+    "figure_B_saturated_presence_rate_examples.pdf",
+    "figure_B_saturated_presence_rate_examples.png",
+    "figure_B_saturated_presence_rate_examples.svg",
+    "figure_C_conditional_activation_magnitude_examples.pdf",
+    "figure_C_conditional_activation_magnitude_examples.png",
+    "figure_C_conditional_activation_magnitude_examples.svg",
+    "genre_support.csv",
+    "genre_track_metric_statistics_all.csv",
+    "genre_track_metric_statistics_supported.csv",
+    "old_candidate_feature_metric_comparison.csv",
+    "saturated_presence_but_rate_difference.csv",
+    "top_activation_magnitude_genre_effects.csv",
+    "top_firing_rate_genre_effects.csv",
+    "provenance.json"
+  ],
+  "test_data_accessed": false
+}

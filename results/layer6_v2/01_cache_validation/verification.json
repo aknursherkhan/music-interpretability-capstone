@@ -1,0 +1,3112 @@
+{
+  "created_utc": "2026-10-23T13:23:46.628535+00:00",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "script_sha256": "a726cc64cda95950b9d59dff39fd122d52265b04899dcef6471ff7074a440c21",
+  "scope": "Step 1 only; cache read-only; no test split opened",
+  "notes": [
+    "Preactivation maxima use *_feature_preact_max.npy and include signed preactivations; positive-only maxima can be obtained by clamping at zero.",
+    "Split isolation is supported by hashed run/postrun declarations and validation-only metadata. This audit cannot retrospectively prove every historical file access.",
+    "Metrics are reconstructed from every sparse selected event, independently of summary CSVs. Float32 aggregate rounding is reported; tolerance does not erase differences."
+  ],
+  "cache": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache",
+  "v1": "/Users/aknurserhan/Documents/Capstone/outputs/layer6_eda",
+  "arrays": {
+    "track_feature_count": {
+      "shape": [
+        2504,
+        4096
+      ],
+      "dtype": "uint16",
+      "read_only": true
+    },
+    "track_feature_sum": {
+      "shape": [
+        2504,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "track_feature_max": {
+      "shape": [
+        2504,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "track_feature_preact_positive_count": {
+      "shape": [
+        2504,
+        4096
+      ],
+      "dtype": "uint16",
+      "read_only": true
+    },
+    "track_feature_preact_positive_sum": {
+      "shape": [
+        2504,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "track_feature_preact_max": {
+      "shape": [
+        2504,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "track_input_mean": {
+      "shape": [
+        2504,
+        1024
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "track_input_variance": {
+      "shape": [
+        2504,
+        1024
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "track_residual_mean": {
+      "shape": [
+        2504,
+        1024
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "position_feature_count": {
+      "shape": [
+        1497,
+        4096
+      ],
+      "dtype": "uint16",
+      "read_only": true
+    },
+    "position_feature_sum": {
+      "shape": [
+        1497,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "position_feature_max": {
+      "shape": [
+        1497,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "position_feature_preact_positive_count": {
+      "shape": [
+        1497,
+        4096
+      ],
+      "dtype": "uint16",
+      "read_only": true
+    },
+    "position_feature_preact_positive_sum": {
+      "shape": [
+        1497,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "position_feature_preact_max": {
+      "shape": [
+        1497,
+        4096
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "position_input_mean": {
+      "shape": [
+        1497,
+        1024
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "position_input_variance": {
+      "shape": [
+        1497,
+        1024
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "position_residual_mean": {
+      "shape": [
+        1497,
+        1024
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "input_squared_norm": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "reconstruction_squared_norm": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "residual_squared_norm": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "input_reconstruction_dot": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "topk_cutoff": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "preactivation_mean": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "preactivation_std": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "preactivation_max": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "positive_preactivation_count": {
+      "shape": [
+        2504,
+        1497
+      ],
+      "dtype": "uint16",
+      "read_only": true
+    },
+    "sparse_feature_ids": {
+      "shape": [
+        2504,
+        1497,
+        32
+      ],
+      "dtype": "uint16",
+      "read_only": true
+    },
+    "sparse_feature_values": {
+      "shape": [
+        2504,
+        1497,
+        32
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "raw_activation_sample": {
+      "shape": [
+        2504,
+        32,
+        1024
+      ],
+      "dtype": "float32",
+      "read_only": true
+    },
+    "raw_sample_positions": {
+      "shape": [
+        32
+      ],
+      "dtype": "int32",
+      "read_only": true
+    }
+  },
+  "hashes": {
+    "POSTRUN_VERIFY.json": true,
+    "feature_summary_recomputed.csv": true,
+    "input_reconstruction_dot.npy": true,
+    "input_squared_norm.npy": true,
+    "position_feature_count.npy": true,
+    "position_feature_max.npy": true,
+    "position_feature_preact_max.npy": true,
+    "position_feature_preact_positive_count.npy": true,
+    "position_feature_preact_positive_sum.npy": true,
+    "position_feature_sum.npy": true,
+    "position_input_mean.npy": true,
+    "position_input_variance.npy": true,
+    "position_metadata.csv": true,
+    "position_residual_mean.npy": true,
+    "positive_preactivation_count.npy": true,
+    "preactivation_max.npy": true,
+    "preactivation_mean.npy": true,
+    "preactivation_std.npy": true,
+    "provenance/artifact.json": true,
+    "provenance/audit/run.json": true,
+    "provenance/audit/state.json": true,
+    "provenance/audit/validation/group-00000/committed.json": true,
+    "provenance/audit/validation/group-00000/uploads.json": true,
+    "provenance/audit/validation/group-00001/committed.json": true,
+    "provenance/audit/validation/group-00001/uploads.json": true,
+    "provenance/audit/validation/group-00002/committed.json": true,
+    "provenance/audit/validation/group-00002/uploads.json": true,
+    "provenance/audit/validation/group-00003/committed.json": true,
+    "provenance/audit/validation/group-00003/uploads.json": true,
+    "provenance/audit/validation/group-00004/committed.json": true,
+    "provenance/audit/validation/group-00004/uploads.json": true,
+    "provenance/audit/validation/group-00005/committed.json": true,
+    "provenance/audit/validation/group-00005/uploads.json": true,
+    "provenance/audit/validation/group-00006/committed.json": true,
+    "provenance/audit/validation/group-00006/uploads.json": true,
+    "provenance/audit/validation/group-00007/committed.json": true,
+    "provenance/audit/validation/group-00007/uploads.json": true,
+    "provenance/audit/validation/group-00008/committed.json": true,
+    "provenance/audit/validation/group-00008/uploads.json": true,
+    "provenance/audit/validation/group-00009/committed.json": true,
+    "provenance/audit/validation/group-00009/uploads.json": true,
+    "provenance/audit/validation/group-00010/committed.json": true,
+    "provenance/audit/validation/group-00010/uploads.json": true,
+    "provenance/audit/validation/group-00011/committed.json": true,
+    "provenance/audit/validation/group-00011/uploads.json": true,
+    "provenance/audit/validation/group-00012/committed.json": true,
+    "provenance/audit/validation/group-00012/uploads.json": true,
+    "provenance/audit/validation/group-00013/committed.json": true,
+    "provenance/audit/validation/group-00013/uploads.json": true,
+    "provenance/audit/validation/group-00014/committed.json": true,
+    "provenance/audit/validation/group-00014/uploads.json": true,
+    "provenance/audit/validation/group-00015/committed.json": true,
+    "provenance/audit/validation/group-00015/uploads.json": true,
+    "provenance/audit/validation/group-00016/committed.json": true,
+    "provenance/audit/validation/group-00016/uploads.json": true,
+    "provenance/audit/validation/group-00017/committed.json": true,
+    "provenance/audit/validation/group-00017/uploads.json": true,
+    "provenance/audit/validation/group-00018/committed.json": true,
+    "provenance/audit/validation/group-00018/uploads.json": true,
+    "provenance/audit/validation/group-00019/committed.json": true,
+    "provenance/audit/validation/group-00019/uploads.json": true,
+    "provenance/audit/validation/group-00020/committed.json": true,
+    "provenance/audit/validation/group-00020/uploads.json": true,
+    "provenance/audit/validation/group-00021/committed.json": true,
+    "provenance/audit/validation/group-00021/uploads.json": true,
+    "provenance/audit/validation/group-00022/committed.json": true,
+    "provenance/audit/validation/group-00022/uploads.json": true,
+    "provenance/audit/validation/group-00023/committed.json": true,
+    "provenance/audit/validation/group-00023/uploads.json": true,
+    "provenance/audit/validation/group-00024/committed.json": true,
+    "provenance/audit/validation/group-00024/uploads.json": true,
+    "provenance/audit/validation/group-00025/committed.json": true,
+    "provenance/audit/validation/group-00025/uploads.json": true,
+    "provenance/audit/validation/group-00026/committed.json": true,
+    "provenance/audit/validation/group-00026/uploads.json": true,
+    "provenance/audit/validation/group-00027/committed.json": true,
+    "provenance/audit/validation/group-00027/uploads.json": true,
+    "provenance/audit/validation/group-00028/committed.json": true,
+    "provenance/audit/validation/group-00028/uploads.json": true,
+    "provenance/audit/validation/group-00029/committed.json": true,
+    "provenance/audit/validation/group-00029/uploads.json": true,
+    "provenance/audit/validation/group-00030/committed.json": true,
+    "provenance/audit/validation/group-00030/uploads.json": true,
+    "provenance/audit/validation/group-00031/committed.json": true,
+    "provenance/audit/validation/group-00031/uploads.json": true,
+    "provenance/audit/validation/group-00032/committed.json": true,
+    "provenance/audit/validation/group-00032/uploads.json": true,
+    "provenance/audit/validation/group-00033/committed.json": true,
+    "provenance/audit/validation/group-00033/uploads.json": true,
+    "provenance/audit/validation/group-00034/committed.json": true,
+    "provenance/audit/validation/group-00034/uploads.json": true,
+    "provenance/audit/validation/group-00035/committed.json": true,
+    "provenance/audit/validation/group-00035/uploads.json": true,
+    "provenance/audit/validation/group-00036/committed.json": true,
+    "provenance/audit/validation/group-00036/uploads.json": true,
+    "provenance/audit/validation/group-00037/committed.json": true,
+    "provenance/audit/validation/group-00037/uploads.json": true,
+    "provenance/audit/validation/group-00038/committed.json": true,
+    "provenance/audit/validation/group-00038/uploads.json": true,
+    "provenance/audit/validation/group-00039/committed.json": true,
+    "provenance/audit/validation/group-00039/uploads.json": true,
+    "provenance/audit/validation/group-00040/committed.json": true,
+    "provenance/audit/validation/group-00040/uploads.json": true,
+    "provenance/audit/validation/group-00041/committed.json": true,
+    "provenance/audit/validation/group-00041/uploads.json": true,
+    "provenance/audit/validation/group-00042/committed.json": true,
+    "provenance/audit/validation/group-00042/uploads.json": true,
+    "provenance/audit/validation/group-00043/committed.json": true,
+    "provenance/audit/validation/group-00043/uploads.json": true,
+    "provenance/audit/validation/group-00044/committed.json": true,
+    "provenance/audit/validation/group-00044/uploads.json": true,
+    "provenance/audit/validation/group-00045/committed.json": true,
+    "provenance/audit/validation/group-00045/uploads.json": true,
+    "provenance/audit/validation/group-00046/committed.json": true,
+    "provenance/audit/validation/group-00046/uploads.json": true,
+    "provenance/audit/validation/group-00047/committed.json": true,
+    "provenance/audit/validation/group-00047/uploads.json": true,
+    "provenance/audit/validation/group-00048/committed.json": true,
+    "provenance/audit/validation/group-00048/uploads.json": true,
+    "provenance/audit/validation/group-00049/committed.json": true,
+    "provenance/audit/validation/group-00049/uploads.json": true,
+    "provenance/audit/validation/group-00050/committed.json": true,
+    "provenance/audit/validation/group-00050/uploads.json": true,
+    "provenance/audit/validation/group-00051/committed.json": true,
+    "provenance/audit/validation/group-00051/uploads.json": true,
+    "provenance/audit/validation/group-00052/committed.json": true,
+    "provenance/audit/validation/group-00052/uploads.json": true,
+    "provenance/audit/validation/group-00053/committed.json": true,
+    "provenance/audit/validation/group-00053/uploads.json": true,
+    "provenance/audit/validation/group-00054/committed.json": true,
+    "provenance/audit/validation/group-00054/uploads.json": true,
+    "provenance/audit/validation/group-00055/committed.json": true,
+    "provenance/audit/validation/group-00055/uploads.json": true,
+    "provenance/audit/validation/group-00056/committed.json": true,
+    "provenance/audit/validation/group-00056/uploads.json": true,
+    "provenance/audit/validation/group-00057/committed.json": true,
+    "provenance/audit/validation/group-00057/uploads.json": true,
+    "provenance/audit/validation/group-00058/committed.json": true,
+    "provenance/audit/validation/group-00058/uploads.json": true,
+    "provenance/audit/validation/group-00059/committed.json": true,
+    "provenance/audit/validation/group-00059/uploads.json": true,
+    "provenance/audit/validation/group-00060/committed.json": true,
+    "provenance/audit/validation/group-00060/uploads.json": true,
+    "provenance/audit/validation/group-00061/committed.json": true,
+    "provenance/audit/validation/group-00061/uploads.json": true,
+    "provenance/audit/validation/group-00062/committed.json": true,
+    "provenance/audit/validation/group-00062/uploads.json": true,
+    "provenance/audit/validation/group-00063/committed.json": true,
+    "provenance/audit/validation/group-00063/uploads.json": true,
+    "provenance/audit/validation/group-00064/committed.json": true,
+    "provenance/audit/validation/group-00064/uploads.json": true,
+    "provenance/audit/validation/group-00065/committed.json": true,
+    "provenance/audit/validation/group-00065/uploads.json": true,
+    "provenance/audit/validation/group-00066/committed.json": true,
+    "provenance/audit/validation/group-00066/uploads.json": true,
+    "provenance/audit/validation/group-00067/committed.json": true,
+    "provenance/audit/validation/group-00067/uploads.json": true,
+    "provenance/audit/validation/group-00068/committed.json": true,
+    "provenance/audit/validation/group-00068/uploads.json": true,
+    "provenance/audit/validation/group-00069/committed.json": true,
+    "provenance/audit/validation/group-00069/uploads.json": true,
+    "provenance/audit/validation/group-00070/committed.json": true,
+    "provenance/audit/validation/group-00070/uploads.json": true,
+    "provenance/audit/validation/group-00071/committed.json": true,
+    "provenance/audit/validation/group-00071/uploads.json": true,
+    "provenance/audit/validation/group-00072/committed.json": true,
+    "provenance/audit/validation/group-00072/uploads.json": true,
+    "provenance/audit/validation/group-00073/committed.json": true,
+    "provenance/audit/validation/group-00073/uploads.json": true,
+    "provenance/audit/validation/group-00074/committed.json": true,
+    "provenance/audit/validation/group-00074/uploads.json": true,
+    "provenance/audit/validation/group-00075/committed.json": true,
+    "provenance/audit/validation/group-00075/uploads.json": true,
+    "provenance/audit/validation/group-00076/committed.json": true,
+    "provenance/audit/validation/group-00076/uploads.json": true,
+    "provenance/audit/validation/group-00077/committed.json": true,
+    "provenance/audit/validation/group-00077/uploads.json": true,
+    "provenance/audit/validation/group-00078/committed.json": true,
+    "provenance/audit/validation/group-00078/uploads.json": true,
+    "provenance/audit/validation/group-00079/committed.json": true,
+    "provenance/audit/validation/group-00079/uploads.json": true,
+    "provenance/audit/validation/group-00080/committed.json": true,
+    "provenance/audit/validation/group-00080/uploads.json": true,
+    "provenance/audit/validation/group-00081/committed.json": true,
+    "provenance/audit/validation/group-00081/uploads.json": true,
+    "provenance/audit/validation/group-00082/committed.json": true,
+    "provenance/audit/validation/group-00082/uploads.json": true,
+    "provenance/audit/validation/group-00083/committed.json": true,
+    "provenance/audit/validation/group-00083/uploads.json": true,
+    "provenance/audit/validation/group-00084/committed.json": true,
+    "provenance/audit/validation/group-00084/uploads.json": true,
+    "provenance/audit/validation/group-00085/committed.json": true,
+    "provenance/audit/validation/group-00085/uploads.json": true,
+    "provenance/audit/validation/group-00086/committed.json": true,
+    "provenance/audit/validation/group-00086/uploads.json": true,
+    "provenance/audit/validation/group-00087/committed.json": true,
+    "provenance/audit/validation/group-00087/uploads.json": true,
+    "provenance/audit/validation/group-00088/committed.json": true,
+    "provenance/audit/validation/group-00088/uploads.json": true,
+    "provenance/audit/validation/group-00089/committed.json": true,
+    "provenance/audit/validation/group-00089/uploads.json": true,
+    "provenance/audit/validation/group-00090/committed.json": true,
+    "provenance/audit/validation/group-00090/uploads.json": true,
+    "provenance/audit/validation/group-00091/committed.json": true,
+    "provenance/audit/validation/group-00091/uploads.json": true,
+    "provenance/audit/validation/group-00092/committed.json": true,
+    "provenance/audit/validation/group-00092/uploads.json": true,
+    "provenance/audit/validation/group-00093/committed.json": true,
+    "provenance/audit/validation/group-00093/uploads.json": true,
+    "provenance/audit/validation/group-00094/committed.json": true,
+    "provenance/audit/validation/group-00094/uploads.json": true,
+    "provenance/audit/validation/group-00095/committed.json": true,
+    "provenance/audit/validation/group-00095/uploads.json": true,
+    "provenance/audit/validation/group-00096/committed.json": true,
+    "provenance/audit/validation/group-00096/uploads.json": true,
+    "provenance/audit/validation/group-00097/committed.json": true,
+    "provenance/audit/validation/group-00097/uploads.json": true,
+    "provenance/audit/validation/group-00098/committed.json": true,
+    "provenance/audit/validation/group-00098/uploads.json": true,
+    "provenance/audit/validation/group-00099/committed.json": true,
+    "provenance/audit/validation/group-00099/uploads.json": true,
+    "provenance/audit/validation/group-00100/committed.json": true,
+    "provenance/audit/validation/group-00100/uploads.json": true,
+    "provenance/audit/validation/group-00101/committed.json": true,
+    "provenance/audit/validation/group-00101/uploads.json": true,
+    "provenance/audit/validation/group-00102/committed.json": true,
+    "provenance/audit/validation/group-00102/uploads.json": true,
+    "provenance/audit/validation/group-00103/committed.json": true,
+    "provenance/audit/validation/group-00103/uploads.json": true,
+    "provenance/audit/validation/group-00104/committed.json": true,
+    "provenance/audit/validation/group-00104/uploads.json": true,
+    "provenance/audit/validation/group-00105/committed.json": true,
+    "provenance/audit/validation/group-00105/uploads.json": true,
+    "provenance/audit/validation/group-00106/committed.json": true,
+    "provenance/audit/validation/group-00106/uploads.json": true,
+    "provenance/audit/validation/group-00107/committed.json": true,
+    "provenance/audit/validation/group-00107/uploads.json": true,
+    "provenance/audit/validation/group-00108/committed.json": true,
+    "provenance/audit/validation/group-00108/uploads.json": true,
+    "provenance/audit/validation/group-00109/committed.json": true,
+    "provenance/audit/validation/group-00109/uploads.json": true,
+    "provenance/audit/validation/group-00110/committed.json": true,
+    "provenance/audit/validation/group-00110/uploads.json": true,
+    "provenance/audit/validation/group-00111/committed.json": true,
+    "provenance/audit/validation/group-00111/uploads.json": true,
+    "provenance/audit/validation/group-00112/committed.json": true,
+    "provenance/audit/validation/group-00112/uploads.json": true,
+    "provenance/audit/validation/group-00113/committed.json": true,
+    "provenance/audit/validation/group-00113/uploads.json": true,
+    "provenance/audit/validation/group-00114/committed.json": true,
+    "provenance/audit/validation/group-00114/uploads.json": true,
+    "provenance/audit/validation/group-00115/committed.json": true,
+    "provenance/audit/validation/group-00115/uploads.json": true,
+    "provenance/audit/validation/group-00116/committed.json": true,
+    "provenance/audit/validation/group-00116/uploads.json": true,
+    "provenance/audit/validation/group-00117/committed.json": true,
+    "provenance/audit/validation/group-00117/uploads.json": true,
+    "provenance/audit/validation/group-00118/committed.json": true,
+    "provenance/audit/validation/group-00118/uploads.json": true,
+    "provenance/audit/validation/group-00119/committed.json": true,
+    "provenance/audit/validation/group-00119/uploads.json": true,
+    "provenance/audit/validation/group-00120/committed.json": true,
+    "provenance/audit/validation/group-00120/uploads.json": true,
+    "provenance/audit/validation/group-00121/committed.json": true,
+    "provenance/audit/validation/group-00121/uploads.json": true,
+    "provenance/audit/validation/group-00122/committed.json": true,
+    "provenance/audit/validation/group-00122/uploads.json": true,
+    "provenance/audit/validation/group-00123/committed.json": true,
+    "provenance/audit/validation/group-00123/uploads.json": true,
+    "provenance/audit/validation/group-00124/committed.json": true,
+    "provenance/audit/validation/group-00124/uploads.json": true,
+    "provenance/audit/validation/group-00125/committed.json": true,
+    "provenance/audit/validation/group-00125/uploads.json": true,
+    "provenance/audit/validation/group-00126/committed.json": true,
+    "provenance/audit/validation/group-00126/uploads.json": true,
+    "provenance/audit/validation/group-00127/committed.json": true,
+    "provenance/audit/validation/group-00127/uploads.json": true,
+    "provenance/audit/validation/group-00128/committed.json": true,
+    "provenance/audit/validation/group-00128/uploads.json": true,
+    "provenance/audit/validation/group-00129/committed.json": true,
+    "provenance/audit/validation/group-00129/uploads.json": true,
+    "provenance/audit/validation/group-00130/committed.json": true,
+    "provenance/audit/validation/group-00130/uploads.json": true,
+    "provenance/audit/validation/group-00131/committed.json": true,
+    "provenance/audit/validation/group-00131/uploads.json": true,
+    "provenance/audit/validation/group-00132/committed.json": true,
+    "provenance/audit/validation/group-00132/uploads.json": true,
+    "provenance/audit/validation/group-00133/committed.json": true,
+    "provenance/audit/validation/group-00133/uploads.json": true,
+    "provenance/audit/validation/group-00134/committed.json": true,
+    "provenance/audit/validation/group-00134/uploads.json": true,
+    "provenance/audit/validation/group-00135/committed.json": true,
+    "provenance/audit/validation/group-00135/uploads.json": true,
+    "provenance/audit/validation/group-00136/committed.json": true,
+    "provenance/audit/validation/group-00136/uploads.json": true,
+    "provenance/audit/validation/group-00137/committed.json": true,
+    "provenance/audit/validation/group-00137/uploads.json": true,
+    "provenance/audit/validation/group-00138/committed.json": true,
+    "provenance/audit/validation/group-00138/uploads.json": true,
+    "provenance/audit/validation/group-00139/committed.json": true,
+    "provenance/audit/validation/group-00139/uploads.json": true,
+    "provenance/audit/validation/group-00140/committed.json": true,
+    "provenance/audit/validation/group-00140/uploads.json": true,
+    "provenance/audit/validation/group-00141/committed.json": true,
+    "provenance/audit/validation/group-00141/uploads.json": true,
+    "provenance/audit/validation/group-00142/committed.json": true,
+    "provenance/audit/validation/group-00142/uploads.json": true,
+    "provenance/audit/validation/group-00143/committed.json": true,
+    "provenance/audit/validation/group-00143/uploads.json": true,
+    "provenance/audit/validation/group-00144/committed.json": true,
+    "provenance/audit/validation/group-00144/uploads.json": true,
+    "provenance/audit/validation/group-00145/committed.json": true,
+    "provenance/audit/validation/group-00145/uploads.json": true,
+    "provenance/audit/validation/group-00146/committed.json": true,
+    "provenance/audit/validation/group-00146/uploads.json": true,
+    "provenance/audit/validation/group-00147/committed.json": true,
+    "provenance/audit/validation/group-00147/uploads.json": true,
+    "provenance/audit/validation/group-00148/committed.json": true,
+    "provenance/audit/validation/group-00148/uploads.json": true,
+    "provenance/audit/validation/group-00149/committed.json": true,
+    "provenance/audit/validation/group-00149/uploads.json": true,
+    "provenance/audit/validation/group-00150/committed.json": true,
+    "provenance/audit/validation/group-00150/uploads.json": true,
+    "provenance/audit/validation/group-00151/committed.json": true,
+    "provenance/audit/validation/group-00151/uploads.json": true,
+    "provenance/audit/validation/group-00152/committed.json": true,
+    "provenance/audit/validation/group-00152/uploads.json": true,
+    "provenance/audit/validation/group-00153/committed.json": true,
+    "provenance/audit/validation/group-00153/uploads.json": true,
+    "provenance/audit/validation/group-00154/committed.json": true,
+    "provenance/audit/validation/group-00154/uploads.json": true,
+    "provenance/audit/validation/group-00155/committed.json": true,
+    "provenance/audit/validation/group-00155/uploads.json": true,
+    "provenance/audit/validation/group-00156/committed.json": true,
+    "provenance/audit/validation/group-00156/uploads.json": true,
+    "provenance/build_definitive_validation_cache.py": true,
+    "provenance/feature_analysis_source/FILES.json": true,
+    "provenance/feature_analysis_source/KAGGLE.md": true,
+    "provenance/feature_analysis_source/README.md": true,
+    "provenance/feature_analysis_source/__init__.py": true,
+    "provenance/feature_analysis_source/__pycache__/__init__.cpython-313.pyc": true,
+    "provenance/feature_analysis_source/__pycache__/common.cpython-313.pyc": true,
+    "provenance/feature_analysis_source/__pycache__/data.cpython-313.pyc": true,
+    "provenance/feature_analysis_source/__pycache__/model.cpython-313.pyc": true,
+    "provenance/feature_analysis_source/common.py": true,
+    "provenance/feature_analysis_source/configs/analysis.json": true,
+    "provenance/feature_analysis_source/configs/frozen-plan.json": true,
+    "provenance/feature_analysis_source/data.py": true,
+    "provenance/feature_analysis_source/evidence/audit-cpu-tests.txt": true,
+    "provenance/feature_analysis_source/evidence/inspected-source-sha256.json": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/activation_time_1.png": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/activation_time_2.png": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/activation_traces.csv": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/coverage.csv": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/coverage.png": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/feature_summary.csv": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/firing_frequency.png": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/genre_selectivity.csv": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/genre_selectivity.png": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/run.json": true,
+    "provenance/feature_analysis_source/evidence/synthetic-cpu/top_examples.csv": true,
+    "provenance/feature_analysis_source/evidence/tests.xml": true,
+    "provenance/feature_analysis_source/evidence/validation.json": true,
+    "provenance/feature_analysis_source/export.py": true,
+    "provenance/feature_analysis_source/gate.py": true,
+    "provenance/feature_analysis_source/model.py": true,
+    "provenance/feature_analysis_source/plots.py": true,
+    "provenance/feature_analysis_source/run.py": true,
+    "provenance/feature_analysis_source/stats.py": true,
+    "provenance/feature_analysis_source/tests/fma-track.json": true,
+    "provenance/feature_analysis_source/tests/test_pipeline.py": true,
+    "provenance/feature_analysis_source/vendor/capstone_io/__init__.py": true,
+    "provenance/feature_analysis_source/vendor/capstone_io/__pycache__/__init__.cpython-313.pyc": true,
+    "provenance/feature_analysis_source/vendor/capstone_io/__pycache__/activation_loader.cpython-313.pyc": true,
+    "provenance/feature_analysis_source/vendor/capstone_io/__pycache__/activation_store.cpython-313.pyc": true,
+    "provenance/feature_analysis_source/vendor/capstone_io/activation_loader.py": true,
+    "provenance/feature_analysis_source/vendor/capstone_io/activation_store.py": true,
+    "provenance/gate.json": true,
+    "provenance/requirements-freeze.txt": true,
+    "provenance/runtime.json": true,
+    "provenance/weights.pt": true,
+    "raw_activation_sample.npy": true,
+    "raw_sample_positions.npy": true,
+    "reconstruction_squared_norm.npy": true,
+    "residual_squared_norm.npy": true,
+    "run.json": true,
+    "sparse_feature_ids.npy": true,
+    "sparse_feature_values.npy": true,
+    "topk_cutoff.npy": true,
+    "track_feature_count.npy": true,
+    "track_feature_max.npy": true,
+    "track_feature_preact_max.npy": true,
+    "track_feature_preact_positive_count.npy": true,
+    "track_feature_preact_positive_sum.npy": true,
+    "track_feature_sum.npy": true,
+    "track_input_mean.npy": true,
+    "track_input_variance.npy": true,
+    "track_metadata.csv": true,
+    "track_residual_mean.npy": true
+  },
+  "offloaded_cache_files": [],
+  "recorded_postrun": {
+    "status": "passed",
+    "split": "validation",
+    "test_accessed": false,
+    "tracks": 2504,
+    "positions_per_track": 1497,
+    "vectors": 3748488,
+    "selected_events": 119951616,
+    "observed_selected_features": 362,
+    "sparse_feature_id_min": 0,
+    "sparse_feature_id_max": 4095,
+    "sparse_activation_min": 0.027829278260469437,
+    "sparse_activation_max": 5.880554676055908,
+    "reconstruction_identity_max_relative_error": 4.152496466878708e-05,
+    "full_validation_coordinate_mse": 0.0028236679757829416,
+    "all_original_sha256_entries_verified": true
+  },
+  "manifest_sha256": "b8f9bbab16a4238251b1c3365fe916504c6cf3d0554850a27d34ab9e2f3b12a1",
+  "baseline": {
+    "tracks": 2504,
+    "positions": 1497,
+    "vectors": 3748488,
+    "selected_events": 119951616,
+    "observed_features": 362,
+    "spearman": -0.7202945867838161,
+    "concentration": {
+      "50": 89,
+      "90": 245
+    },
+    "coordinate_mse": 0.0028236679757829416,
+    "known_features": {
+      "467": {
+        "activation_count": 10461.0,
+        "activation_fraction": 0.0027907252204088687,
+        "active_tracks": 2504.0,
+        "track_prevalence": 1.0,
+        "mean_positive_activation": 1.1993241874856688,
+        "max_positive_activation": 2.9839279651641846,
+        "activation_mass": 12546.13032528758
+      },
+      "3998": {
+        "activation_count": 2040123.0,
+        "activation_fraction": 0.5442522425041777,
+        "active_tracks": 2504.0,
+        "track_prevalence": 1.0,
+        "mean_positive_activation": 0.5754208256829579,
+        "max_positive_activation": 1.4637322425842285,
+        "activation_mass": 1173929.2611547932
+      },
+      "2334": {
+        "activation_count": 1804545.0,
+        "activation_fraction": 0.4814061029407057,
+        "active_tracks": 2504.0,
+        "track_prevalence": 1.0,
+        "mean_positive_activation": 2.5920403482735814,
+        "max_positive_activation": 5.880554676055908,
+        "activation_mass": 4677453.45027535
+      },
+      "2051": {
+        "activation_count": 1316978.0,
+        "activation_fraction": 0.3513357919246373,
+        "active_tracks": 2504.0,
+        "track_prevalence": 1.0,
+        "mean_positive_activation": 1.1320510009277673,
+        "max_positive_activation": 2.8111722469329834,
+        "activation_mass": 1490886.2630998492
+      }
+    }
+  },
+  "v1_input_hashes": {
+    "tables/feature_metrics.csv": "63e6a3645ca21d957e510436962a1d06a43ebe2540d313184ab9df06151b569e",
+    "tables/spearman_correlations.csv": "5d368d07aa34de2a6d636d51f3e011b393f0c1da9d62d82a2001c87a16b8a840",
+    "REPORT.md": "313e28f7a33543509b46c26ff3a145627949d239a621bdc54e3290884bc5c442"
+  },
+  "checks": [
+    {
+      "name": "cache_fully_local",
+      "passed": true,
+      "offloaded_count": 0
+    },
+    {
+      "name": "run_validation_only",
+      "passed": true
+    },
+    {
+      "name": "postrun_validation_only",
+      "passed": true
+    },
+    {
+      "name": "run_complete",
+      "passed": true
+    },
+    {
+      "name": "postrun_passed",
+      "passed": true
+    },
+    {
+      "name": "run_tracks",
+      "passed": true
+    },
+    {
+      "name": "postrun_tracks",
+      "passed": true
+    },
+    {
+      "name": "run_positions_per_track",
+      "passed": true
+    },
+    {
+      "name": "postrun_positions_per_track",
+      "passed": true
+    },
+    {
+      "name": "run_vectors",
+      "passed": true
+    },
+    {
+      "name": "postrun_vectors",
+      "passed": true
+    },
+    {
+      "name": "run_events",
+      "passed": true
+    },
+    {
+      "name": "recorded_observed",
+      "passed": true
+    },
+    {
+      "name": "postrun_events",
+      "passed": true
+    },
+    {
+      "name": "sae_dimensions",
+      "passed": true
+    },
+    {
+      "name": "sha256:POSTRUN_VERIFY.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:feature_summary_recomputed.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:input_reconstruction_dot.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:input_squared_norm.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_feature_count.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_feature_max.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_feature_preact_max.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_feature_preact_positive_count.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_feature_preact_positive_sum.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_feature_sum.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_input_mean.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_input_variance.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_metadata.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:position_residual_mean.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:positive_preactivation_count.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:preactivation_max.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:preactivation_mean.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:preactivation_std.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/artifact.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/run.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/state.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00000/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00000/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00001/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00001/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00002/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00002/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00003/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00003/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00004/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00004/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00005/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00005/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00006/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00006/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00007/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00007/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00008/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00008/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00009/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00009/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00010/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00010/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00011/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00011/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00012/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00012/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00013/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00013/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00014/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00014/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00015/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00015/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00016/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00016/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00017/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00017/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00018/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00018/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00019/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00019/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00020/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00020/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00021/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00021/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00022/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00022/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00023/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00023/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00024/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00024/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00025/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00025/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00026/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00026/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00027/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00027/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00028/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00028/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00029/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00029/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00030/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00030/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00031/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00031/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00032/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00032/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00033/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00033/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00034/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00034/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00035/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00035/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00036/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00036/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00037/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00037/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00038/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00038/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00039/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00039/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00040/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00040/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00041/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00041/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00042/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00042/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00043/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00043/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00044/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00044/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00045/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00045/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00046/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00046/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00047/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00047/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00048/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00048/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00049/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00049/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00050/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00050/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00051/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00051/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00052/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00052/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00053/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00053/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00054/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00054/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00055/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00055/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00056/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00056/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00057/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00057/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00058/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00058/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00059/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00059/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00060/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00060/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00061/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00061/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00062/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00062/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00063/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00063/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00064/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00064/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00065/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00065/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00066/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00066/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00067/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00067/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00068/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00068/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00069/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00069/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00070/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00070/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00071/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00071/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00072/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00072/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00073/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00073/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00074/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00074/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00075/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00075/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00076/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00076/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00077/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00077/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00078/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00078/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00079/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00079/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00080/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00080/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00081/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00081/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00082/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00082/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00083/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00083/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00084/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00084/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00085/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00085/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00086/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00086/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00087/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00087/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00088/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00088/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00089/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00089/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00090/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00090/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00091/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00091/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00092/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00092/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00093/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00093/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00094/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00094/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00095/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00095/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00096/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00096/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00097/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00097/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00098/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00098/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00099/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00099/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00100/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00100/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00101/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00101/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00102/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00102/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00103/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00103/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00104/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00104/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00105/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00105/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00106/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00106/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00107/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00107/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00108/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00108/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00109/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00109/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00110/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00110/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00111/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00111/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00112/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00112/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00113/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00113/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00114/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00114/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00115/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00115/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00116/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00116/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00117/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00117/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00118/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00118/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00119/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00119/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00120/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00120/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00121/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00121/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00122/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00122/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00123/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00123/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00124/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00124/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00125/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00125/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00126/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00126/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00127/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00127/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00128/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00128/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00129/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00129/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00130/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00130/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00131/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00131/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00132/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00132/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00133/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00133/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00134/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00134/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00135/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00135/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00136/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00136/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00137/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00137/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00138/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00138/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00139/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00139/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00140/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00140/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00141/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00141/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00142/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00142/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00143/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00143/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00144/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00144/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00145/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00145/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00146/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00146/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00147/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00147/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00148/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00148/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00149/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00149/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00150/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00150/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00151/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00151/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00152/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00152/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00153/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00153/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00154/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00154/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00155/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00155/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00156/committed.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/audit/validation/group-00156/uploads.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/build_definitive_validation_cache.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/FILES.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/KAGGLE.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/README.md",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/__pycache__/__init__.cpython-313.pyc",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/__pycache__/common.cpython-313.pyc",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/__pycache__/data.cpython-313.pyc",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/__pycache__/model.cpython-313.pyc",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/common.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/configs/analysis.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/configs/frozen-plan.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/data.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/audit-cpu-tests.txt",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/inspected-source-sha256.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/activation_time_1.png",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/activation_time_2.png",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/activation_traces.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/coverage.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/coverage.png",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/feature_summary.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/firing_frequency.png",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/genre_selectivity.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/genre_selectivity.png",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/run.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/synthetic-cpu/top_examples.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/tests.xml",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/evidence/validation.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/export.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/gate.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/model.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/plots.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/run.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/stats.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/tests/fma-track.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/tests/test_pipeline.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/vendor/capstone_io/__init__.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/vendor/capstone_io/__pycache__/__init__.cpython-313.pyc",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/vendor/capstone_io/__pycache__/activation_loader.cpython-313.pyc",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/vendor/capstone_io/__pycache__/activation_store.cpython-313.pyc",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/vendor/capstone_io/activation_loader.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/feature_analysis_source/vendor/capstone_io/activation_store.py",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/gate.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/requirements-freeze.txt",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/runtime.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:provenance/weights.pt",
+      "passed": true
+    },
+    {
+      "name": "sha256:raw_activation_sample.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:raw_sample_positions.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:reconstruction_squared_norm.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:residual_squared_norm.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:run.json",
+      "passed": true
+    },
+    {
+      "name": "sha256:sparse_feature_ids.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:sparse_feature_values.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:topk_cutoff.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_feature_count.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_feature_max.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_feature_preact_max.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_feature_preact_positive_count.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_feature_preact_positive_sum.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_feature_sum.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_input_mean.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_input_variance.npy",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_metadata.csv",
+      "passed": true
+    },
+    {
+      "name": "sha256:track_residual_mean.npy",
+      "passed": true
+    },
+    {
+      "name": "schema:track_feature_count",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_feature_count",
+      "passed": true
+    },
+    {
+      "name": "finite:track_feature_count",
+      "passed": true
+    },
+    {
+      "name": "schema:track_feature_sum",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_feature_sum",
+      "passed": true
+    },
+    {
+      "name": "finite:track_feature_sum",
+      "passed": true
+    },
+    {
+      "name": "schema:track_feature_max",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_feature_max",
+      "passed": true
+    },
+    {
+      "name": "finite:track_feature_max",
+      "passed": true
+    },
+    {
+      "name": "schema:track_feature_preact_positive_count",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_feature_preact_positive_count",
+      "passed": true
+    },
+    {
+      "name": "finite:track_feature_preact_positive_count",
+      "passed": true
+    },
+    {
+      "name": "schema:track_feature_preact_positive_sum",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_feature_preact_positive_sum",
+      "passed": true
+    },
+    {
+      "name": "finite:track_feature_preact_positive_sum",
+      "passed": true
+    },
+    {
+      "name": "schema:track_feature_preact_max",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_feature_preact_max",
+      "passed": true
+    },
+    {
+      "name": "finite:track_feature_preact_max",
+      "passed": true
+    },
+    {
+      "name": "schema:track_input_mean",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_input_mean",
+      "passed": true
+    },
+    {
+      "name": "finite:track_input_mean",
+      "passed": true
+    },
+    {
+      "name": "schema:track_input_variance",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_input_variance",
+      "passed": true
+    },
+    {
+      "name": "finite:track_input_variance",
+      "passed": true
+    },
+    {
+      "name": "schema:track_residual_mean",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:track_residual_mean",
+      "passed": true
+    },
+    {
+      "name": "finite:track_residual_mean",
+      "passed": true
+    },
+    {
+      "name": "schema:position_feature_count",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_feature_count",
+      "passed": true
+    },
+    {
+      "name": "finite:position_feature_count",
+      "passed": true
+    },
+    {
+      "name": "schema:position_feature_sum",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_feature_sum",
+      "passed": true
+    },
+    {
+      "name": "finite:position_feature_sum",
+      "passed": true
+    },
+    {
+      "name": "schema:position_feature_max",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_feature_max",
+      "passed": true
+    },
+    {
+      "name": "finite:position_feature_max",
+      "passed": true
+    },
+    {
+      "name": "schema:position_feature_preact_positive_count",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_feature_preact_positive_count",
+      "passed": true
+    },
+    {
+      "name": "finite:position_feature_preact_positive_count",
+      "passed": true
+    },
+    {
+      "name": "schema:position_feature_preact_positive_sum",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_feature_preact_positive_sum",
+      "passed": true
+    },
+    {
+      "name": "finite:position_feature_preact_positive_sum",
+      "passed": true
+    },
+    {
+      "name": "schema:position_feature_preact_max",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_feature_preact_max",
+      "passed": true
+    },
+    {
+      "name": "finite:position_feature_preact_max",
+      "passed": true
+    },
+    {
+      "name": "schema:position_input_mean",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_input_mean",
+      "passed": true
+    },
+    {
+      "name": "finite:position_input_mean",
+      "passed": true
+    },
+    {
+      "name": "schema:position_input_variance",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_input_variance",
+      "passed": true
+    },
+    {
+      "name": "finite:position_input_variance",
+      "passed": true
+    },
+    {
+      "name": "schema:position_residual_mean",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:position_residual_mean",
+      "passed": true
+    },
+    {
+      "name": "finite:position_residual_mean",
+      "passed": true
+    },
+    {
+      "name": "schema:input_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:input_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "finite:input_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "schema:reconstruction_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:reconstruction_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "finite:reconstruction_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "schema:residual_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:residual_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "finite:residual_squared_norm",
+      "passed": true
+    },
+    {
+      "name": "schema:input_reconstruction_dot",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:input_reconstruction_dot",
+      "passed": true
+    },
+    {
+      "name": "finite:input_reconstruction_dot",
+      "passed": true
+    },
+    {
+      "name": "schema:topk_cutoff",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:topk_cutoff",
+      "passed": true
+    },
+    {
+      "name": "finite:topk_cutoff",
+      "passed": true
+    },
+    {
+      "name": "schema:preactivation_mean",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:preactivation_mean",
+      "passed": true
+    },
+    {
+      "name": "finite:preactivation_mean",
+      "passed": true
+    },
+    {
+      "name": "schema:preactivation_std",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:preactivation_std",
+      "passed": true
+    },
+    {
+      "name": "finite:preactivation_std",
+      "passed": true
+    },
+    {
+      "name": "schema:preactivation_max",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:preactivation_max",
+      "passed": true
+    },
+    {
+      "name": "finite:preactivation_max",
+      "passed": true
+    },
+    {
+      "name": "schema:positive_preactivation_count",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:positive_preactivation_count",
+      "passed": true
+    },
+    {
+      "name": "finite:positive_preactivation_count",
+      "passed": true
+    },
+    {
+      "name": "schema:sparse_feature_ids",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:sparse_feature_ids",
+      "passed": true
+    },
+    {
+      "name": "finite:sparse_feature_ids",
+      "passed": true
+    },
+    {
+      "name": "schema:sparse_feature_values",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:sparse_feature_values",
+      "passed": true
+    },
+    {
+      "name": "finite:sparse_feature_values",
+      "passed": true
+    },
+    {
+      "name": "schema:raw_activation_sample",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:raw_activation_sample",
+      "passed": true
+    },
+    {
+      "name": "finite:raw_activation_sample",
+      "passed": true
+    },
+    {
+      "name": "schema:raw_sample_positions",
+      "passed": true
+    },
+    {
+      "name": "manifest_coverage:raw_sample_positions",
+      "passed": true
+    },
+    {
+      "name": "finite:raw_sample_positions",
+      "passed": true
+    },
+    {
+      "name": "track_metadata",
+      "passed": true
+    },
+    {
+      "name": "position_metadata",
+      "passed": true
+    },
+    {
+      "name": "sample_positions",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "raw_sample_record",
+      "passed": true
+    },
+    {
+      "name": "sparse_valid_unique_positive",
+      "passed": true
+    },
+    {
+      "name": "sparse_track_summaries",
+      "passed": true,
+      "failed_track_rows": [],
+      "sum_rtol": 2e-06,
+      "sum_atol": 1e-07
+    },
+    {
+      "name": "sparse_track_sum",
+      "passed": true,
+      "rtol": 2e-06,
+      "atol": 1e-07,
+      "max_absolute_difference": 6.1005353927612305e-05,
+      "nonzero_difference_count": 828543,
+      "max_relative_difference": 5.9598875726808287e-08,
+      "mismatches": [],
+      "interpretation": "Float32 storage/accumulation rounding; exact sparse counts and maxima agree."
+    },
+    {
+      "name": "topk_cutoff_exact",
+      "passed": true
+    },
+    {
+      "name": "sparse_position_count",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "sparse_position_sum",
+      "passed": true,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "max_absolute_difference": 0.03238821029663086,
+      "nonzero_difference_count": 533627,
+      "max_relative_difference": 3.195002690999166e-06,
+      "mismatches": [],
+      "interpretation": "Float32 storage/accumulation rounding; exact sparse counts and maxima agree."
+    },
+    {
+      "name": "sparse_position_max",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "selected_events",
+      "passed": true,
+      "actual": 119951616
+    },
+    {
+      "name": "observed_features",
+      "passed": true,
+      "actual": 362
+    },
+    {
+      "name": "track_preactivation_bounds",
+      "passed": true
+    },
+    {
+      "name": "track_variance_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "position_preactivation_bounds",
+      "passed": true
+    },
+    {
+      "name": "position_variance_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "preactivation_count_axis_totals",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "preactivation_sum_axis_totals",
+      "passed": true,
+      "rtol": 1e-05,
+      "atol": 1e-07,
+      "max_absolute_difference": 0.10004279762506485,
+      "nonzero_difference_count": 446,
+      "max_relative_difference": 1.9469068285764094e-07,
+      "mismatches": [],
+      "interpretation": "Float32 storage/accumulation rounding; exact sparse counts and maxima agree."
+    },
+    {
+      "name": "preactivation_max_axis_totals",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "per_vector_preactivation_bounds",
+      "passed": true
+    },
+    {
+      "name": "preactivation_track_totals",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "preactivation_position_totals",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "norms_nonnegative",
+      "passed": true
+    },
+    {
+      "name": "reconstruction_identity",
+      "passed": true,
+      "max_relative_error": 4.152496466878708e-05,
+      "tolerance": 0.0001
+    },
+    {
+      "name": "postrun_mse",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "concentration_50",
+      "passed": true,
+      "actual": 89
+    },
+    {
+      "name": "concentration_90",
+      "passed": true,
+      "actual": 245
+    },
+    {
+      "name": "spearman_approx",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0.0005,
+      "max_absolute_difference": 0.0002945867838161087,
+      "nonzero_difference_count": 1,
+      "max_relative_difference": 0.00040914831085570654,
+      "mismatches": [],
+      "interpretation": "Expected difference from the three-decimal reference -0.720."
+    },
+    {
+      "name": "v1_feature_ids",
+      "passed": true
+    },
+    {
+      "name": "v1:known_feature_467_firing_fraction",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 1e-15,
+      "max_absolute_difference": 6.852157730108388e-17,
+      "nonzero_difference_count": 1,
+      "max_relative_difference": 2.4553322842385204e-14,
+      "mismatches": [],
+      "interpretation": "Tiny decimal CSV/binary floating-point round-trip or calculation difference."
+    },
+    {
+      "name": "v1:known_feature_3998_firing_fraction",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 1e-15,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "v1:known_feature_2334_firing_fraction",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 1e-15,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "v1:known_feature_2051_firing_fraction",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 1e-15,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "v1:activation_count",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "v1:activation_fraction",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 1e-15,
+      "max_absolute_difference": 9.71445146547012e-17,
+      "nonzero_difference_count": 307,
+      "max_relative_difference": 2.4553322842385204e-14,
+      "mismatches": [],
+      "interpretation": "Tiny decimal CSV/binary floating-point round-trip or calculation difference."
+    },
+    {
+      "name": "v1:active_tracks",
+      "passed": true,
+      "rtol": 0,
+      "atol": 0,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "v1:track_prevalence",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 1e-15,
+      "max_absolute_difference": 0.0,
+      "nonzero_difference_count": 0,
+      "max_relative_difference": 0.0,
+      "mismatches": []
+    },
+    {
+      "name": "v1:mean_positive_activation",
+      "passed": true,
+      "rtol": 2e-06,
+      "atol": 1e-07,
+      "max_absolute_difference": 2.220446049250313e-16,
+      "nonzero_difference_count": 137,
+      "max_relative_difference": 3.8133752355710897e-16,
+      "mismatches": [],
+      "interpretation": "Tiny decimal CSV/binary floating-point round-trip or calculation difference."
+    },
+    {
+      "name": "v1:max_positive_activation",
+      "passed": true,
+      "rtol": 1e-12,
+      "atol": 1e-15,
+      "max_absolute_difference": 4.440892098500626e-16,
+      "nonzero_difference_count": 56,
+      "max_relative_difference": 2.193828841955879e-16,
+      "mismatches": [],
+      "interpretation": "Tiny decimal CSV/binary floating-point round-trip or calculation difference."
+    },
+    {
+      "name": "v1:activation_mass",
+      "passed": true,
+      "rtol": 2e-06,
+      "atol": 1e-07,
+      "max_absolute_difference": 2.3283064365386963e-10,
+      "nonzero_difference_count": 156,
+      "max_relative_difference": 4.024117474233724e-16,
+      "mismatches": [],
+      "interpretation": "Tiny decimal CSV/binary floating-point round-trip or calculation difference."
+    },
+    {
+      "name": "v1:spearman",
+      "passed": true,
+      "rtol": 0,
+      "atol": 1e-12,
+      "max_absolute_difference": 1.1102230246251565e-16,
+      "nonzero_difference_count": 1,
+      "max_relative_difference": 1.5413457840665e-16,
+      "mismatches": [],
+      "interpretation": "Tiny decimal CSV/binary floating-point round-trip or calculation difference."
+    }
+  ],
+  "all_checks_passed": true,
+  "eda_v2_can_proceed": true,
+  "failed_check_count": 0,
+  "discrepancy_summary": {
+    "failed_checks": 0,
+    "nonexact_comparisons_within_tolerance": 10,
+    "interpretation": "No substantive discrepancies."
+  }
+}
