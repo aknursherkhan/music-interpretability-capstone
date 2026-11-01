@@ -1,10 +1,10 @@
 # Music interpretability capstone
 
-This study investigates sparse autoencoder representations of MusicGen-small using FMA-medium audio. The completed production conditions are Layer 6 and Layer 22, each with 1,024 input coordinates, 4,096 dictionary features, TopK k=32 and seed 42. Validation analyses characterize dictionary use, temporal localization, genre associations, artist sensitivity, coactivation and reconstruction. Blinded audio comparisons support subsequent human interpretation. Causal steering and cross-cultural experiments remain planned.
+This study investigates sparse autoencoder representations of MusicGen-small using FMA-medium audio. The completed conditions are Layer 6 and Layer 22, each with 1,024 input coordinates, 4,096 dictionary features, TopK k=32 and seed 42. Validation analyses characterize dictionary use, temporal localization, genre associations, artist sensitivity, coactivation and reconstruction.
 
-## Study status: 27 October 2026
+## Study status
 
-Production extraction retained 24,976 of 25,000 tracks after 24 documented source-audio exclusions. Five layers were extracted: 2, 6, 12, 18 and 22. Each track contributes 1,497 positions from a 30-second excerpt. Both completed SAEs use 19,901 training tracks, a requested horizon of 29,791,797 vectors and actual exposure of 29,791,808 vectors across 930,994 optimizer updates. Buffer mixing and recycling make exposure distinct from unique corpus coverage.
+Extraction retained 24,976 of 25,000 tracks after 24 documented source-audio exclusions. Five layers were extracted: 2, 6, 12, 18 and 22. Each track contributes 1,497 positions from a 30-second excerpt. Both completed SAEs use 19,901 training tracks, 29,791,797 vectors and actual exposure of 29,791,808 vectors across 930,994 optimizer updates. 
 
 | Stage | Completed evidence |
 | --- | --- |
@@ -23,9 +23,9 @@ Production extraction retained 24,976 of 25,000 tracks after 24 documented sourc
 
 ## Principal validation results
 
-Both caches cover 2,504 tracks and 3,748,488 positions. Layer 6 selects 362 of 4,096 features at least once; 2,322 remain nonpositive throughout validation and 1,412 become positive without selection. Its full-validation coordinate MSE is 0.00282366798. The completed Layer 22 cache selects 432 features and has coordinate MSE 0.00348163294. Layer-specific representation scales require care in interpreting raw cross-layer MSE differences.
+Both caches cover 2,504 tracks and 3,748,488 positions. Layer 6 selects 362 of 4,096 features at least once; 2,322 remain nonpositive throughout validation and 1,412 become positive without selection. Its full-validation coordinate MSE is 0.00282366798. The completed Layer 22 cache selects 432 features and has coordinate MSE 0.00348163294. 
 
-Layer 6 features 2794 and 684 concentrate near excerpt beginnings, while 467 concentrates near endings. Feature 3411's Rock firing-rate difference remains approximately +0.430 after equal artist weighting. Classical associations are constrained by six-artist support and substantial track imbalance. These observations identify interpretation candidates. Human labels and controlled generation effects remain open research questions.
+Layer 6 features 2794 and 684 concentrate near excerpt beginnings, while 467 concentrates near endings. Feature 3411's Rock firing-rate difference remains approximately +0.430 after equal artist weighting. Classical associations are constrained by six-artist support and substantial track imbalance. These observations identify interpretation candidates. 
 
 ![Layer 6 dictionary use](results/layer6_v2/06_pretopk_competition/figure_A_dictionary_status.png)
 
