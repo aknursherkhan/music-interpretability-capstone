@@ -1,0 +1,140 @@
+{
+  "conditions": [
+    {
+      "condition": "01_ambient_short_k50",
+      "prompt": "dreamy ambient electronic music with soft pads, distant vocals, and a slow cinematic build",
+      "seed": 42,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 128,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "condition": "02_ambient_short_k250",
+      "prompt": "dreamy ambient electronic music with soft pads, distant vocals, and a slow cinematic build",
+      "seed": 42,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 128,
+        "top_k": 250,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "condition": "03_simple_short_k50",
+      "prompt": "Simple melody",
+      "seed": 42,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 128,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "condition": "04_simple_short_k250",
+      "prompt": "Simple melody",
+      "seed": 42,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 128,
+        "top_k": 250,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "condition": "05_ambient_long_k50_s42",
+      "prompt": "dreamy ambient electronic music with soft pads, distant vocals, and a slow cinematic build",
+      "seed": 42,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "condition": "06_ambient_long_k50_s123",
+      "prompt": "dreamy ambient electronic music with soft pads, distant vocals, and a slow cinematic build",
+      "seed": 123,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "condition": "07_dance_long_k50_s42",
+      "prompt": "upbeat electronic dance music with warm synths and a steady four-on-the-floor beat",
+      "seed": 42,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "condition": "08_dance_long_k50_s123",
+      "prompt": "upbeat electronic dance music with warm synths and a steady four-on-the-floor beat",
+      "seed": 123,
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    }
+  ],
+  "screen_flags": {
+    "below60_pct_gte": 50.0,
+    "above8k_pct_gte": 50.0,
+    "frame_locked_pct_gte": 20.0,
+    "above_unity_fraction_gte": 0.01,
+    "rms_lte": 1e-05
+  },
+  "screen_note": "Exploratory gross anomaly flags only; no flag does not establish music quality. Retain every clip; listening required. All decisions frozen before generation. Historical defaults/revision uncertain."
+}

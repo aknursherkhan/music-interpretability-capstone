@@ -1,0 +1,68 @@
+{
+  "files": {
+    "all_margin_deltas.csv": {
+      "sha256": "4c5540e529e262edfc18078745fff59f94ea622fddb1a1763b07bc0b4d5fb6f1",
+      "bytes": 787740
+    },
+    "all_text_scores.csv": {
+      "sha256": "e2311b5754f15aabe64c07d83af6e63214e4eb56405fdb1a8cdc8f1c53b99015",
+      "bytes": 3135754
+    },
+    "audio_embeddings_raw_resampled.npz": {
+      "sha256": "f32e634d0f4c66286d1c445c650d3633567c21622ec773dbc173fce1e2dac1ac",
+      "bytes": 285697
+    },
+    "audio_embeddings_rms_matched.npz": {
+      "sha256": "344a41f8596372a341116a48d5d09c4e3d08643f593e0a4c3fae84a2492a57dc",
+      "bytes": 285652
+    },
+    "direction_contrast_summary.csv": {
+      "sha256": "d2420e77a5c2d07ad29598b4c082befc7d6ad182842559936000467948664722",
+      "bytes": 79736
+    },
+    "embedding_drift.csv": {
+      "sha256": "9ca6785659cccea995d90caa270570b056a3a011ae61bb638419ee6ea9f193af",
+      "bytes": 37534
+    },
+    "group_contrast_summary.csv": {
+      "sha256": "3b7fc0e46a67436038fd533988cb9c57e2e5225c3d6be87fbec05b0f0fabf3c5",
+      "bytes": 13051
+    },
+    "matched_control_comparisons.csv": {
+      "sha256": "89b1970cb7c9d7780c9fd554d649d1b0477dd94e52679f9f010cc647645bdb31",
+      "bytes": 2495
+    },
+    "plan.json": {
+      "sha256": "0fbf087b8f02e4771997e52dbda51ba3a84079b59861ea9891b53856642d5f8a",
+      "bytes": 11707
+    },
+    "prompt_adherence.csv": {
+      "sha256": "6a956337e566a1f3470405232be1ee6715472bda2f6f6675aaf075c6ac6a1b07",
+      "bytes": 48979
+    },
+    "provenance.json": {
+      "sha256": "53000cb1cbd7bc94055f1919009cbd78c2371a6c999dfeba30f383b329fd5980",
+      "bytes": 1726
+    },
+    "random_direction_comparisons.csv": {
+      "sha256": "71619d7a8e714c4586951ded99e244147cd6da264b3fc25edb0f9979a13d2c77",
+      "bytes": 6144
+    },
+    "recording_index.csv": {
+      "sha256": "4c8373f772c61a686dbf443f1d1d33ddded8e9c96b8ce66571416f137421e4f9",
+      "bytes": 30666
+    },
+    "status.json": {
+      "sha256": "37b437a9879246531424a6f222683c1d0ab025a1233da2c87c0d472f56cd346c",
+      "bytes": 672
+    },
+    "text_embeddings.npz": {
+      "sha256": "64dae25ab3d83240f2098f6136fa90b64b4a9b5f0c4b5447060e1cd30abc3039",
+      "bytes": 95115
+    },
+    "text_index.csv": {
+      "sha256": "a49a238a79fd20dae5c86856374ed9172f9a9fe599bedc414195108f01a60c35",
+      "bytes": 3060
+    }
+  }
+}

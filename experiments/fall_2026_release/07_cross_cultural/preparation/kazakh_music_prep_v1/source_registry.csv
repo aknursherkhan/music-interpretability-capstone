@@ -1,0 +1,7 @@
+source_id,source_url,coverage,rights_status,decision
+rtrk,https://huggingface.co/datasets/rtrk/kazakh-traditional-audio,"Küy, zhyr/terme, folk/composed songs, lullabies, retro, spoken tales","Dataset card CC BY-NC 4.0; item review pending",Primary metadata inventory; exclude spoken tales
+sazalem,https://sazalem.com/en,"Traditional and new-generation Kazakh music, reported 35000+ recordings",Listening access not a verified ML or download license,Contact for research access; no scraping
+genre_study,https://journal.astanait.edu.kz/index.php/ojs/article/view/476,"Kazakh genre classification, contemporary styles",No verified public licensed audio download; paper abstract and body report different counts,Contact authors for data and documentation
+muz_kz,https://huggingface.co/datasets/01gumano1d/muz-kz,"30-second music segments in public viewer",Rights and original-track provenance not verified,Hold pending permission and provenance
+songs_asr,https://huggingface.co/datasets/yeshpanovrustem/kazakh_songs_asr,"195 songs by 36 artists, pop/pop-estrada/folk-pop/R&B, lyric-line segments",Gated noncommercial; vocal separation,Not suitable for full-mix pilot
+crem,https://archives.crem-cnrs.fr/archives/collections/CNRSMH_E_2014_037_001/,"Kazakh epic songs and dombra kyuis",Access and item rights need review,Potential provenance-rich supplementary source

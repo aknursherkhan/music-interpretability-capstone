@@ -1,0 +1,110 @@
+{
+  "run_id": "musicgen_seed42_dec07_colab_v1",
+  "input_manifest_sha256": "5ea5efdd5986a4b09f29293ec91c96f05eaa6a4770c6afa86cc33d2f9ccab573",
+  "files": {
+    "colab_runtime.json": {
+      "sha256": "055cc187abf3e0b4f86a8505f4edeff5e21a1e2044d7f1856834b7be883414ce",
+      "bytes": 1955
+    },
+    "december_environment.json": {
+      "sha256": "c7d1f6d27311e3f97f3d711da165030f5d75019908abcc9b3a6a5407e290a213",
+      "bytes": 879
+    },
+    "december_seed42.record.json": {
+      "sha256": "07dfe18113e87bc4681fff7c0182bb4e3afa2bbb1013e51cbdfb6bc410cac98f",
+      "bytes": 1194
+    },
+    "diagnostic.log": {
+      "sha256": "c1f799a98ea63dac819e6a3ac8b65ee35abf537107bdd7c83607cac4f5e52259",
+      "bytes": 1879
+    },
+    "input_manifest.json": {
+      "sha256": "5ea5efdd5986a4b09f29293ec91c96f05eaa6a4770c6afa86cc33d2f9ccab573",
+      "bytes": 1198
+    },
+    "reference_provenance.json": {
+      "sha256": "66c52e4ee1ca9f903bcbdfccf64130aedf9968ed199e35c92f537bedddb187da",
+      "bytes": 798
+    },
+    "results/alignment.json": {
+      "sha256": "ac0635c14da6ef7a5f7740232a2998f9c2b97d2ee90fe6546cf62c63242d5859",
+      "bytes": 711
+    },
+    "results/frame_folds.npz": {
+      "sha256": "3af33e177fe8d3a9d3a0d18192a1b3bb52e19b33c88f2faa38847e48b5c6da8d",
+      "bytes": 35774
+    },
+    "results/generated_tokens.npz": {
+      "sha256": "ee714b41a76ab2f212497841def83b52d95825ed520c15b0ecacadb994f67b93",
+      "bytes": 5008
+    },
+    "results/generation_observers.json": {
+      "sha256": "cddafff7ddb031b5d50f9c52aed6a553999d8923b5591e4e3080cd0b5936c859",
+      "bytes": 167
+    },
+    "results/generation_receipt.json": {
+      "sha256": "2d058d35a1d481c7ab9126d681b33492ef7d6696c28faff0bf671fd624be1c52",
+      "bytes": 302
+    },
+    "results/provenance.json": {
+      "sha256": "85334ce5337acdc5142c8dc4aeb40c5eb78a0a3d152f67ae5f53ad43bf62c393",
+      "bytes": 5682
+    },
+    "results/real_reference_codec.json": {
+      "sha256": "ff3e7b580a5d8910d43503ae14fd54641e2cb0038d37a403b44edacb3d69809e",
+      "bytes": 189
+    },
+    "results/real_reference_input.wav": {
+      "sha256": "9b2b3dc48caccc706ac97b0c4a4bfd1646363090799838c0cb66465cd392fc49",
+      "bytes": 640080
+    },
+    "results/real_reference_tokens.npz": {
+      "sha256": "a77928ade420c7cbdc45f89d0208c00f2fe0a6617e9a8a3f9a9713fdbc92352a",
+      "bytes": 2821
+    },
+    "results/real_roundtrip_cpu.wav": {
+      "sha256": "9b1b3b6485355d0500dd1e45589029fab7ed37f99ea8141a2b8ff6d3eda46182",
+      "bytes": 640080
+    },
+    "results/real_roundtrip_cuda.wav": {
+      "sha256": "042e4198d47e3900c0593e4598e71866d9aa4a1c09e12952c880758a344298ca",
+      "bytes": 640080
+    },
+    "results/seed42_native_cuda.wav": {
+      "sha256": "21606b12c7436d699e7b4f191cec191dfd28443a01f47e0f16a91e40e3c54c4b",
+      "bytes": 1024080
+    },
+    "results/seed42_redecode_cpu.wav": {
+      "sha256": "065b9d678481949bc00b7718596f86ea61800c131451ad5d096fd2e30adc9b2a",
+      "bytes": 1024080
+    },
+    "results/seed42_redecode_cuda.wav": {
+      "sha256": "4465cdc5f46c42372388d083d3366c14aa7c9ebbf74ab4ec6cbee16649abca38",
+      "bytes": 1024080
+    },
+    "results/spectra.json": {
+      "sha256": "943e3c50cf9c79f2936ab56af09824f8a6524cd042c9c1903cd51e2a1330aa19",
+      "bytes": 42638
+    },
+    "results/status.json": {
+      "sha256": "105119ec71f558c1e225c95c901a7c2ebb86d7cd5e5be91886bcfa84e9e0506e",
+      "bytes": 54
+    },
+    "results/token_statistics.csv": {
+      "sha256": "e834a1453e5d7859b26f599615132021d8b580e941517c46ae1b4b8d76834a2a",
+      "bytes": 980
+    },
+    "results/waveform_comparisons.csv": {
+      "sha256": "92e36b78fbc6723dc5563a9f961c9aceaddc5f57f86a513d827ba56e98aff928",
+      "bytes": 1502
+    },
+    "results/waveform_spectra.csv": {
+      "sha256": "956fe342956fad575f16d33c231f0e2acd7c90ec2bb8b19cb740664c88880bcb",
+      "bytes": 2303
+    },
+    "setup.log": {
+      "sha256": "31687ea343ea38da0e8d5a6d0f02db7fa41b22e6f68c8dd864e62e92df0e5938",
+      "bytes": 1831
+    }
+  }
+}

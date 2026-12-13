@@ -1,0 +1,35 @@
+{
+  "functional_steering_v1_results.zip": {
+    "sha256": "0a9f30bab3fd157c9a4e9d01dec5e393fa4201e77f2d37f87130b078622bcf68",
+    "verified_members": 1220
+  },
+  "gate0_intermediate_v1_results.zip": {
+    "sha256": "bbf6479fa976f2028dbd39dd56e39eaae2a37633d89f7e174a368038c667e14e",
+    "verified_members": 104
+  },
+  "functional_clap_eval_v1_corrected_analysis.zip": {
+    "sha256": "485ded1392cde74b4798007ceaa5bfb10633edf52ebfd59db6a46d80a2e24a5c",
+    "verified_members": 10
+  },
+  "functional_clap_eval_v1_results.zip": {
+    "sha256": "4d7230623c3dc0c587851cbe94117db32fff5283aea5034ebdcda970906ec2c5"
+  },
+  "feature_assessment.csv": {
+    "sha256": "53f2e73715204686ba978594c72a37359b2989eb3e7279db66b8a27b6864552a"
+  },
+  "prevalence_8192_features.csv": {
+    "sha256": "0db4bc06593008780390834b25b39a8f9bcc4b3b2d38934147ff5466b42e1b34"
+  },
+  "acoustic_group_summary.csv": {
+    "sha256": "75b4aa52b8b52d48e325462b7a19cad579d1aac5aaf8d0d57d0824d32f988f98"
+  },
+  "activation_gap_summary.csv": {
+    "sha256": "9e725df1973a9fd45d72b503047c77547ba3bd3158e05e26ab7ebe8f1eeb4342"
+  },
+  "kazakh_music_inventory_v1_1.zip": {
+    "sha256": "2414979b8cca4d14bd3ad238df9ac41aef852303ed24473f35ac5faa2d83a0de"
+  },
+  "kazakh_music_pilot_v1_2_proposed.csv": {
+    "sha256": "9665106c6605ee5beb5fcd211ed9feb6ee754d99c654ca51663e38b5c154761c"
+  }
+}

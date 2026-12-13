@@ -1,0 +1,74 @@
+{
+  "previous": {
+    "python": "3.10.19",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.3.0+cu121",
+      "transformers": "4.38.1",
+      "numpy": "1.26.4",
+      "soundfile": "0.12.1",
+      "sentencepiece": "0.2.0",
+      "tokenizers": "0.15.2",
+      "huggingface-hub": "0.23.5",
+      "safetensors": "0.4.3"
+    },
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "gpu": "Tesla T4",
+    "visible_gpu_count": 1,
+    "vram_bytes": 15637086208,
+    "device": "cuda:0",
+    "device_capability": [
+      7,
+      5
+    ],
+    "nvidia_smi": "Tesla T4, 580.82.07",
+    "cudnn_enabled": true,
+    "cpu_threads": 4,
+    "reproducibility": {
+      "deterministic_algorithms": true,
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false,
+      "cuda_matmul_tf32": false,
+      "cudnn_tf32": false,
+      "cublas_workspace": ":4096:8"
+    }
+  },
+  "current": {
+    "python": "3.10.19",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.3.0+cu121",
+      "transformers": "4.38.1",
+      "numpy": "1.26.4",
+      "soundfile": "0.12.1",
+      "sentencepiece": "0.2.0",
+      "tokenizers": "0.15.2",
+      "huggingface-hub": "0.23.5",
+      "safetensors": "0.4.3"
+    },
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "gpu": "Tesla T4",
+    "visible_gpu_count": 1,
+    "vram_bytes": 15637086208,
+    "device": "cuda:0",
+    "device_capability": [
+      7,
+      5
+    ],
+    "nvidia_smi": "Tesla T4, 580.82.07",
+    "cudnn_enabled": true,
+    "cpu_threads": 4,
+    "reproducibility": {
+      "deterministic_algorithms": true,
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false,
+      "cuda_matmul_tf32": false,
+      "cudnn_tf32": false,
+      "cublas_workspace": ":4096:8"
+    }
+  },
+  "host_changes": {},
+  "note": "Fresh VM host differences allowed and recorded. Pinned versions, T4 architecture and execution settings required."
+}

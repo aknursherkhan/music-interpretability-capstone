@@ -1,0 +1,49 @@
+{
+  "original_clap_zip_sha256": "4d7230623c3dc0c587851cbe94117db32fff5283aea5034ebdcda970906ec2c5",
+  "source_steering_zip_sha256": "0a9f30bab3fd157c9a4e9d01dec5e393fa4201e77f2d37f87130b078622bcf68",
+  "correction": "Replace pandas Series.flags metadata with actual source quality flags; recompute summaries using frozen worker logic. No model inference, audio generation, or score changes. Original archives unchanged.",
+  "n_flagged": 25,
+  "n_unflagged": 119,
+  "files": {
+    "all_margin_deltas.csv": {
+      "sha256": "13503861860b6c52893c90e73c763454eb9eff5f27288e2d722b1e7ad8d5c4be",
+      "bytes": 647720
+    },
+    "all_text_scores.csv": {
+      "sha256": "93b1b868ff56c118a3301007ef206e1f51494fca84b8f160c1c45304e53f4324",
+      "bytes": 2605187
+    },
+    "direction_contrast_summary.csv": {
+      "sha256": "2ea677b76814231f4b609b2f2f47668aafe6d1dc24bd5fc3ab673bdb4942efa6",
+      "bytes": 155104
+    },
+    "embedding_drift.csv": {
+      "sha256": "e3656e4f6b734e42bfedbece61d8fed6758679d3632e7cdfe3cfe320e8b38b4e",
+      "bytes": 27293
+    },
+    "group_contrast_summary.csv": {
+      "sha256": "3e40c1e5cfce471fb1edfeb1da166bd4f095a0c106b26586cccf962778a17cd2",
+      "bytes": 26647
+    },
+    "matched_control_comparisons.csv": {
+      "sha256": "6f71058e3a848ffeb3e1223c4b104a86c06aa9dee2b4dc04d94e9a1b3795af6c",
+      "bytes": 2876
+    },
+    "plan.json": {
+      "sha256": "0fbf087b8f02e4771997e52dbda51ba3a84079b59861ea9891b53856642d5f8a",
+      "bytes": 11707
+    },
+    "prompt_adherence.csv": {
+      "sha256": "7e15d4065342b122400ff6a4519069f554f9664344e40b79de54bf07a544f586",
+      "bytes": 38475
+    },
+    "random_direction_comparisons.csv": {
+      "sha256": "438219dfa6d4a720973e7735e3011ceaf9b8ad6293cd4127ec358e3be73a87da",
+      "bytes": 12378
+    },
+    "recording_index.csv": {
+      "sha256": "b5464f5c00fb2c8eb42be85b04877784755adbb6ba1b14bb8a56547635c150d2",
+      "bytes": 25388
+    }
+  }
+}

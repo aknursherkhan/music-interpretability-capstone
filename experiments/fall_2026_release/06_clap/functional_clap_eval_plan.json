@@ -1,0 +1,479 @@
+{
+  "run_id": "functional_steering_v1_clap_exploratory",
+  "source_sha256": "0a9f30bab3fd157c9a4e9d01dec5e393fa4201e77f2d37f87130b078622bcf68",
+  "source_plan_sha256": "c07637ea2081fbc5ac1daa9b464987f9ad0e1aebf7f1856f6d46dc1d599d41ef",
+  "model_id": "laion/clap-htsat-unfused",
+  "revision": "8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a",
+  "transformers": "4.57.2",
+  "sample_rate": 48000,
+  "normalization": {
+    "primary": "global scalar RMS match after resample_poly, no clipping/limiting; DC retained",
+    "target_rms": 0.07,
+    "sensitivity": "native amplitude resampled float, including values outside unity; no clipping"
+  },
+  "padding": "repeatpad",
+  "truncation": "rand_trunc (inputs exactly 8 seconds, no cropping)",
+  "contrasts": {
+    "distortion": {
+      "features": [
+        "C"
+      ],
+      "positive": [
+        "music with distorted electric guitar",
+        "music with a saturated high-gain electric guitar tone"
+      ],
+      "negative": [
+        "music with clean electric guitar",
+        "music with an undistorted electric guitar tone"
+      ]
+    },
+    "noise": {
+      "features": [
+        "G"
+      ],
+      "positive": [
+        "music with audible steady noise",
+        "music with a noisy sustained texture"
+      ],
+      "negative": [
+        "music with clear pitched tones and little noise",
+        "music with a clean sustained texture"
+      ]
+    },
+    "high_band_noise": {
+      "features": [
+        "H"
+      ],
+      "positive": [
+        "music with high-frequency hiss",
+        "music with persistent bright high-frequency noise"
+      ],
+      "negative": [
+        "music with little high-frequency hiss",
+        "music with clear tones and little high-frequency noise"
+      ]
+    },
+    "narrowband_tone": {
+      "features": [
+        "G"
+      ],
+      "positive": [
+        "music with a sustained narrowband tone",
+        "music with a steady pitched tone"
+      ],
+      "negative": [
+        "music with diffuse broadband noise",
+        "music with a broad unpitched noise texture"
+      ]
+    },
+    "synth": {
+      "features": [
+        "J",
+        "R"
+      ],
+      "positive": [
+        "music with electronic synthesizer sounds",
+        "music with synthetic electronic instrument timbre"
+      ],
+      "negative": [
+        "music with acoustic instrument sounds",
+        "music with natural acoustic instrument timbre"
+      ]
+    },
+    "pulse": {
+      "features": [
+        "J"
+      ],
+      "positive": [
+        "music with a regular rhythmic pulse",
+        "music with a steady repeated beat"
+      ],
+      "negative": [
+        "music with an irregular rhythmic pulse",
+        "music without a steady repeated beat"
+      ]
+    },
+    "vocals": {
+      "features": [
+        "O"
+      ],
+      "positive": [
+        "music with audible singing or human voice",
+        "music with a prominent human vocal sound"
+      ],
+      "negative": [
+        "instrumental music without singing",
+        "music with instruments and no human voice"
+      ]
+    },
+    "reverb": {
+      "features": [
+        "O",
+        "T"
+      ],
+      "positive": [
+        "music with audible room reverberation",
+        "music with a spacious reverberant sound"
+      ],
+      "negative": [
+        "music with a dry close-recorded sound",
+        "music with little room reverberation"
+      ]
+    },
+    "sustain": {
+      "features": [
+        "R"
+      ],
+      "positive": [
+        "music with long sustained notes",
+        "music with continuous held notes"
+      ],
+      "negative": [
+        "music with short detached notes",
+        "music with staccato notes"
+      ]
+    },
+    "tension": {
+      "features": [
+        "S"
+      ],
+      "positive": [
+        "music with tense dissonant harmony",
+        "music with unresolved harmonic tension"
+      ],
+      "negative": [
+        "music with consonant resolved harmony",
+        "music with relaxed stable harmony"
+      ]
+    },
+    "loudness_proxy": {
+      "features": [],
+      "positive": [
+        "loud intense music",
+        "music with a powerful loud sound"
+      ],
+      "negative": [
+        "quiet gentle music",
+        "music with a soft subdued sound"
+      ]
+    },
+    "artifact_proxy": {
+      "features": [],
+      "positive": [
+        "audio dominated by harsh buzzing and noise",
+        "music with severe audio artifacts"
+      ],
+      "negative": [
+        "clear coherent music",
+        "music with a clean coherent sound"
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "id": "guitar_42",
+      "name": "guitar",
+      "seed": 42,
+      "prompt": "A clean electric guitar playing a melodic rock riff with a steady drum rhythm",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "guitar_123",
+      "name": "guitar",
+      "seed": 123,
+      "prompt": "A clean electric guitar playing a melodic rock riff with a steady drum rhythm",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "guitar_456",
+      "name": "guitar",
+      "seed": 456,
+      "prompt": "A clean electric guitar playing a melodic rock riff with a steady drum rhythm",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "piano_42",
+      "name": "piano",
+      "seed": 42,
+      "prompt": "A soft solo acoustic piano piece with a gentle melodic progression",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "piano_123",
+      "name": "piano",
+      "seed": 123,
+      "prompt": "A soft solo acoustic piano piece with a gentle melodic progression",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "piano_456",
+      "name": "piano",
+      "seed": 456,
+      "prompt": "A soft solo acoustic piano piece with a gentle melodic progression",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    }
+  ],
+  "cases": [
+    {
+      "layer": 6,
+      "id": 3411,
+      "direction": "C",
+      "kind": "purposive",
+      "matched_reference": "C",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 873,
+      "direction": "R-C",
+      "kind": "matched_random",
+      "matched_reference": "C",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 442,
+      "direction": "G",
+      "kind": "purposive",
+      "matched_reference": "G",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 1274,
+      "direction": "R-G",
+      "kind": "matched_random",
+      "matched_reference": "G",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 915,
+      "direction": "O",
+      "kind": "purposive",
+      "matched_reference": "O",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 413,
+      "direction": "R-O",
+      "kind": "matched_random",
+      "matched_reference": "O",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 1744,
+      "direction": "S",
+      "kind": "purposive",
+      "matched_reference": "S",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 470,
+      "direction": "R-S",
+      "kind": "matched_random",
+      "matched_reference": "S",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_0",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 0,
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_1",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 1,
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_2",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 2,
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_3",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 3,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 3298,
+      "direction": "J",
+      "kind": "purposive",
+      "matched_reference": "J",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 489,
+      "direction": "R-J",
+      "kind": "matched_random",
+      "matched_reference": "J",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 2428,
+      "direction": "H",
+      "kind": "purposive",
+      "matched_reference": "H",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 3930,
+      "direction": "R-H",
+      "kind": "matched_random",
+      "matched_reference": "H",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 2358,
+      "direction": "R",
+      "kind": "purposive",
+      "matched_reference": "R",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 1225,
+      "direction": "R-R",
+      "kind": "matched_random",
+      "matched_reference": "R",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 1218,
+      "direction": "T",
+      "kind": "purposive",
+      "matched_reference": "T",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 3444,
+      "direction": "R-T",
+      "kind": "matched_random",
+      "matched_reference": "T",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_0",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 0,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_1",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 1,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_2",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 2,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_3",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 3,
+      "dose": 0.05
+    }
+  ],
+  "interpretation": "Post-steering exploratory protocol frozen before CLAP scoring; text contrasts operationalize provisional discovery hypotheses, not validated semantic detectors. All directions scored on all contrasts. All outputs retained; unflagged subset sensitivity only. No p-values or claims of independent validation. No comparison to earlier CLAP absolute scores without verified checkpoint/preprocessing equivalence."
+}

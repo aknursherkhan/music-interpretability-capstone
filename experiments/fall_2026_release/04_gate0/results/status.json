@@ -1,0 +1,23 @@
+{
+  "state": "complete",
+  "eligible": [
+    "guitar",
+    "piano"
+  ],
+  "teacher_contexts": [
+    "exposed_real_reference_no_text",
+    "guitar_42_fixed_conditional",
+    "piano_42_fixed_conditional"
+  ],
+  "teacher_features": [
+    "C",
+    "G",
+    "R-C",
+    "R-G",
+    "J",
+    "R",
+    "R-J",
+    "R-R"
+  ],
+  "note": "Exploratory readiness data only; no steered WAVs or semantic validation."
+}

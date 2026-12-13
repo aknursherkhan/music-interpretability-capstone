@@ -1,0 +1,185 @@
+{
+  "environment": {
+    "python": "3.10.19",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.3.0+cu121",
+      "transformers": "4.38.1",
+      "numpy": "1.26.4",
+      "soundfile": "0.12.1",
+      "sentencepiece": "0.2.0",
+      "tokenizers": "0.15.2",
+      "huggingface-hub": "0.23.5",
+      "safetensors": "0.4.3"
+    },
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "gpu": "Tesla T4",
+    "visible_gpu_count": 1,
+    "vram_bytes": 15637086208,
+    "device": "cuda:0",
+    "device_capability": [
+      7,
+      5
+    ],
+    "nvidia_smi": "Tesla T4, 580.82.07",
+    "cudnn_enabled": true,
+    "cpu_threads": 4,
+    "reproducibility": {
+      "deterministic_algorithms": true,
+      "cudnn_deterministic": false,
+      "cudnn_benchmark": false,
+      "cuda_matmul_tf32": false,
+      "cudnn_tf32": false,
+      "cublas_workspace": ":4096:8"
+    }
+  },
+  "model": "facebook/musicgen-small",
+  "revision": "4c8334b02c6ec4e8664a91979669a501ec497792",
+  "snapshot_source": "kaggle_hub_download",
+  "snapshot_path": "/content/capstone_musicgen_seed42_scratch/hf/hub/models--facebook--musicgen-small/snapshots/4c8334b02c6ec4e8664a91979669a501ec497792",
+  "snapshot_files_sha256": {
+    "config.json": "36bba569a817511fa54ddd1c42b157c24c8f6a178b7b85484d7475e71ce30f6d",
+    "generation_config.json": "3126e10627aad71cce75772137b1043bae6a066751f0aaebf7a1ba440a5fc3c4",
+    "model.safetensors": "1bdc99d43eb6c775967df24b65b0a9f847c0907e95664698d93b5a1c35f5090d",
+    "preprocessor_config.json": "3f820c9214aed413cde1d72fe2bed2f5ce5e5929d4ac2cc12bfddaf0ba0b8465",
+    "special_tokens_map.json": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+    "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "tokenizer.json": "5f0ed8ab5b8cfa9812bb73752f1d80c292e52bcf5a87a144dc9ab2d251056cbb",
+    "tokenizer_config.json": "88922cb67999604f60f3176db748b20975efc9ea7f72d5c80211be02d93c3b92"
+  },
+  "pinned_hub_metadata": {
+    "config.json": {
+      "etag": "9664ce3a7ca28d1084f10413971b54481198589a",
+      "bytes": 7866
+    },
+    "generation_config.json": {
+      "etag": "45e996eaadd56e1cdaab46cb5e97d295541d40a3",
+      "bytes": 224
+    },
+    "model.safetensors": {
+      "etag": "1bdc99d43eb6c775967df24b65b0a9f847c0907e95664698d93b5a1c35f5090d",
+      "bytes": 2364427288
+    },
+    "preprocessor_config.json": {
+      "etag": "296a202be3a7ff052df56d1639995608e4f075f0",
+      "bytes": 275
+    },
+    "special_tokens_map.json": {
+      "etag": "2c19eb6e3b583f52d34b903b5978d3d30b6b7682",
+      "bytes": 2201
+    },
+    "spiece.model": {
+      "etag": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+      "bytes": 791656
+    },
+    "tokenizer.json": {
+      "etag": "698d7a6a181bc68bbeb97703edc841c911e39a0c",
+      "bytes": 2422095
+    },
+    "tokenizer_config.json": {
+      "etag": "7e32cb31870e521addd427d5f5198e43e03a0473",
+      "bytes": 2366
+    }
+  },
+  "input_manifest_sha256": "5ea5efdd5986a4b09f29293ec91c96f05eaa6a4770c6afa86cc33d2f9ccab573",
+  "diagnostic_source_sha256": "8108e1c2c48f0833925f360605df8f3a87f93161a65021351913e19eba2c7c48",
+  "original_wav_sha256": "c495ca05b15c83927f8722bb0148533beabd79f22f0260548804445bd07546eb",
+  "prompt": "Simple melody",
+  "seed": 42,
+  "dtype": "float32",
+  "attn_implementation": "eager",
+  "settings": {
+    "do_sample": true,
+    "guidance_scale": 3.0,
+    "max_new_tokens": 403,
+    "top_k": 250,
+    "top_p": 1.0,
+    "temperature": 1.0,
+    "use_cache": true,
+    "num_beams": 1,
+    "return_dict_in_generate": false
+  },
+  "snapshot_generation_config": {
+    "_from_model_config": true,
+    "bos_token_id": 2048,
+    "decoder_start_token_id": 2048,
+    "do_sample": true,
+    "guidance_scale": 3.0,
+    "max_length": 1500,
+    "pad_token_id": 2048,
+    "transformers_version": "4.31.0.dev0"
+  },
+  "loaded_generation_config": {
+    "max_length": 1500,
+    "max_new_tokens": null,
+    "min_length": 0,
+    "min_new_tokens": null,
+    "early_stopping": false,
+    "max_time": null,
+    "do_sample": true,
+    "num_beams": 1,
+    "num_beam_groups": 1,
+    "penalty_alpha": null,
+    "use_cache": true,
+    "temperature": 1.0,
+    "top_k": 50,
+    "top_p": 1.0,
+    "typical_p": 1.0,
+    "epsilon_cutoff": 0.0,
+    "eta_cutoff": 0.0,
+    "diversity_penalty": 0.0,
+    "repetition_penalty": 1.0,
+    "encoder_repetition_penalty": 1.0,
+    "length_penalty": 1.0,
+    "no_repeat_ngram_size": 0,
+    "bad_words_ids": null,
+    "force_words_ids": null,
+    "renormalize_logits": false,
+    "constraints": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": false,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "forced_decoder_ids": null,
+    "sequence_bias": null,
+    "guidance_scale": 3.0,
+    "low_memory": null,
+    "num_return_sequences": 1,
+    "output_attentions": false,
+    "output_hidden_states": false,
+    "output_scores": false,
+    "output_logits": null,
+    "return_dict_in_generate": false,
+    "pad_token_id": 2048,
+    "bos_token_id": 2048,
+    "eos_token_id": null,
+    "encoder_no_repeat_ngram_size": 0,
+    "decoder_start_token_id": 2048,
+    "num_assistant_tokens": 5,
+    "num_assistant_tokens_schedule": "heuristic",
+    "cache_implementation": null,
+    "prompt_lookup_num_tokens": null,
+    "generation_kwargs": {},
+    "_from_model_config": true,
+    "transformers_version": "4.38.1"
+  },
+  "processor_output": {
+    "input_ids": [
+      [
+        9415,
+        27832,
+        1
+      ]
+    ],
+    "attention_mask": [
+      [
+        1,
+        1,
+        1
+      ]
+    ]
+  }
+}

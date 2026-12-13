@@ -1,0 +1,6 @@
+PASS: parse embedded worker, summary and cell; 24 directions x 6 blocks
+PASS: 104 Gate 0 files verified; required baseline and random-direction identities exact
+PASS: actual SAE tensor hashes/config/decoder norms verified
+PASS: all 24 direction doses and target/off-target calculations on real captured activations; zero dose exact locally
+PASS: descriptor calculation on all six archived WAVs; partial summary and zero-shift handling on synthetic receipts
+LIMITATION: CPU tests only; actual GPU hook execution, full zero-dose replay, Colab export/resume, and generated results not yet tested.

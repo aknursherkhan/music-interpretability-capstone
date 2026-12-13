@@ -1,0 +1,27 @@
+{
+  "eligible_prompts": [
+    "guitar",
+    "piano"
+  ],
+  "calibration_conditions": [
+    "guitar_42",
+    "guitar_123",
+    "guitar_456",
+    "piano_42",
+    "piano_123",
+    "piano_456"
+  ],
+  "median_norm": {
+    "6": 11.970809936523438,
+    "22": 9.611912727355957
+  },
+  "prior_r2": {
+    "6": 0.738064,
+    "22": 0.718343
+  },
+  "prior_mse": {
+    "6": 0.002823667975782942,
+    "22": 0.003481632936
+  },
+  "readiness_note": "Fidelity and intervention summaries require scientific review; no automatic semantic/fidelity pass threshold."
+}

@@ -1,0 +1,41 @@
+{
+  "C": {
+    "layer": 6,
+    "block_index": 5,
+    "feature_id": 3411,
+    "beta": 0.8287373185157776,
+    "statistics_sha256": "20357e4ebc434147eebc74c0beaf4271b28071b4b211371746cc463ada7ea5db",
+    "weights_sha256": "18e6a006ca206b5ba691d47f8f42e20a2be5065e6636c0147219f116a55e1dc5",
+    "statistics_row": {
+      "feature_id": "3411",
+      "activation_count": "648598",
+      "activation_fraction": "0.17302923205303045",
+      "active_tracks": "1658",
+      "mean_positive_activation": "0.2761124998284179",
+      "max_positive_activation": "0.8287373185157776"
+    },
+    "statistics_scope": "maximum post-TopK positive activation across 2504 validation tracks, 3748488 retained positions; not selected-excerpt recalibration",
+    "label": "distorted/high-gain guitar-like texture"
+  },
+  "J": {
+    "layer": 22,
+    "block_index": 21,
+    "feature_id": 3298,
+    "beta": 0.9692339301109314,
+    "statistics_sha256": "737d8774f6c8e8c4edd24962b148c6024b1536c924106d21856d88129db1c4e8",
+    "weights_sha256": "65202b7f670c4801c44e095b25d41f0a0dd342ab6d40058e465a350198f51dda",
+    "statistics_row": {
+      "feature_id": "3298",
+      "activation_count": "681483",
+      "activation_fraction": "0.18180210260777147",
+      "active_tracks": "2504",
+      "mean_positive_activation": "0.27359289344584864",
+      "max_positive_activation": "0.9692339301109314",
+      "preactivation_positive_count": "2303135",
+      "preactivation_positive_fraction": "0.6144170662944632",
+      "preactivation_max": "0.9692339301109314"
+    },
+    "statistics_scope": "maximum post-TopK positive activation across 2504 validation tracks, 3748488 retained positions; not selected-excerpt recalibration",
+    "label": "synth-like texture with regular dance pulse"
+  }
+}

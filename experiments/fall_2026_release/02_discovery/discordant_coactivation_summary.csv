@@ -1,0 +1,9 @@
+code,partner,pool,discordant_windows,eligible_artists,time_genre_matched_discordant_pairs
+O,Q,discovery,172,24,3
+O,Q,reserve_numeric_only,35,2,0
+Q,O,discovery,53,9,3
+Q,O,reserve_numeric_only,9,1,0
+P,R,discovery,49,1,0
+P,R,reserve_numeric_only,0,0,0
+R,P,discovery,0,0,0
+R,P,reserve_numeric_only,0,0,0

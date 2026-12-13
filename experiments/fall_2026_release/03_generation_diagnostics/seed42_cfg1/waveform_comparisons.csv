@@ -1,0 +1,2 @@
+comparison,sample_equal,max_abs_difference,rms_difference,waveform_correlation,folded_correlation,peak_hz_shift,centroid_hz_shift,power_below_60_pct_delta_pp,power_below_500_pct_delta_pp,power_49p5_to_50p5_pct_delta_pp,power_below_60_excluding_line_pct_delta_pp
+cfg1_minus_cfg3,False,2.3102800846099854,0.6583895367570173,-0.0015942346311786772,-0.008826609576774891,12350.0,8987.5383568956,-83.64458457705152,-78.50932936507445,-7.242777965096757,-82.48324780005584

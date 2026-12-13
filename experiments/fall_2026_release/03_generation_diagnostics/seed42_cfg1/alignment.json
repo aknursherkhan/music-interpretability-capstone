@@ -1,0 +1,43 @@
+{
+  "delayed_shape": [
+    4,
+    404
+  ],
+  "mask_shape": [
+    4,
+    404
+  ],
+  "applied_shape": [
+    4,
+    404
+  ],
+  "codec_shape": [
+    1,
+    1,
+    4,
+    400
+  ],
+  "expected_codec_shape": [
+    1,
+    1,
+    4,
+    400
+  ],
+  "native_active_slots_per_row": [
+    400,
+    400,
+    400,
+    400
+  ],
+  "checks": {
+    "mask_matches_expected_rows": true,
+    "all_nonactive_mask_positions_are_pad": true,
+    "applied_equals_independent_mask_application": true,
+    "no_special_or_out_of_range_ids_in_active_slots": true,
+    "captured_codes_in_range": true,
+    "exact_codec_shape": true,
+    "per_row_unmask_matches_codec": true,
+    "native_pad_filter_matches_codec": true
+  },
+  "passed": true
+}

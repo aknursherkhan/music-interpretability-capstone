@@ -1,0 +1,8 @@
+3.0 84.05146825345605 0.1067615878418297 6.750053190625661 sub60;above_unity
+1.0 0.4068836764044718 69.56624096062717 23.156760802772407 highband;frame_locked
+fake capture passed 128
+fake capture passed 403
+synthetic 50 sub60;frame_locked
+synthetic 12400 highband;frame_locked
+synthetic 1000 frame_locked
+PASS: offline only; not a GPU execution

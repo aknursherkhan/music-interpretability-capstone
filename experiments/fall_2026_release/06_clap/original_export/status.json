@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "audio_recordings": 150,
+  "variants": [
+    "rms_matched",
+    "raw_resampled"
+  ],
+  "audio_embeddings": 300,
+  "text_count": 50,
+  "score_rows": 15000,
+  "margin_rows": 3456,
+  "elapsed_scoring_seconds": 147.6231074333191,
+  "note": "Post-steering exploratory protocol frozen before CLAP scoring; text contrasts operationalize provisional discovery hypotheses, not validated semantic detectors. All directions scored on all contrasts. All outputs retained; unflagged subset sensitivity only. No p-values or claims of independent validation. No comparison to earlier CLAP absolute scores without verified checkpoint/preprocessing equivalence."
+}

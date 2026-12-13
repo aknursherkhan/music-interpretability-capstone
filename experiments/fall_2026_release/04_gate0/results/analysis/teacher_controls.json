@@ -1,0 +1,26 @@
+[
+  {
+    "context": "exposed_real_reference_no_text",
+    "frames": 250,
+    "positions": 246,
+    "baseline_nll": 5.598111629486084,
+    "zero_checks": "exact at both layers",
+    "conditioning": "decoder without cross-attention input"
+  },
+  {
+    "context": "guitar_42_fixed_conditional",
+    "frames": 400,
+    "positions": 396,
+    "baseline_nll": 2.5972862243652344,
+    "zero_checks": "exact at both layers",
+    "conditioning": "explicit saved branch"
+  },
+  {
+    "context": "piano_42_fixed_conditional",
+    "frames": 400,
+    "positions": 396,
+    "baseline_nll": 2.4728639125823975,
+    "zero_checks": "exact at both layers",
+    "conditioning": "explicit saved branch"
+  }
+]

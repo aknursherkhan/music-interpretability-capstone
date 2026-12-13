@@ -1,0 +1,8 @@
+PASS: both real frozen SAE weights, all tensor hashes, shapes, FP32, unit decoder norms and all input manifest hashes
+PASS: 40 distinct frozen feature identities; eight preselected teacher cases, four/layer (two purposive and two matched controls)
+PASS: L 6 direct affine vs analytic projection, TopK, zero perturbation, fidelity, local learned/random contrasts and off-target decomposition (synthetic residuals)
+PASS: L 22 direct affine vs analytic projection, TopK, zero perturbation, fidelity, local learned/random contrasts and off-target decomposition (synthetic residuals)
+PASS: delayed real-token input/next-token alignment independently tested on saved reference codes; native API comparison remains runtime-only
+PASS: generation alignment function reused and checked against all 8 historical-grid token captures
+PASS: syntax of both paste-ready cells and embedded worker
+NOT TESTED: actual Transformers 4.38.1 / CUDA forward, CFG branch observer, native teacher-forced mask API, GPU time, hosted restore. These are guarded by runtime checks; no GPU generation or SAE training run here.

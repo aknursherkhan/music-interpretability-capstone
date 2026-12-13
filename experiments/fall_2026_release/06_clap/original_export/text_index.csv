@@ -1,0 +1,51 @@
+text_id,contrast,polarity,text
+0,distortion,positive,music with distorted electric guitar
+1,distortion,positive,music with a saturated high-gain electric guitar tone
+2,distortion,negative,music with clean electric guitar
+3,distortion,negative,music with an undistorted electric guitar tone
+4,noise,positive,music with audible steady noise
+5,noise,positive,music with a noisy sustained texture
+6,noise,negative,music with clear pitched tones and little noise
+7,noise,negative,music with a clean sustained texture
+8,high_band_noise,positive,music with high-frequency hiss
+9,high_band_noise,positive,music with persistent bright high-frequency noise
+10,high_band_noise,negative,music with little high-frequency hiss
+11,high_band_noise,negative,music with clear tones and little high-frequency noise
+12,narrowband_tone,positive,music with a sustained narrowband tone
+13,narrowband_tone,positive,music with a steady pitched tone
+14,narrowband_tone,negative,music with diffuse broadband noise
+15,narrowband_tone,negative,music with a broad unpitched noise texture
+16,synth,positive,music with electronic synthesizer sounds
+17,synth,positive,music with synthetic electronic instrument timbre
+18,synth,negative,music with acoustic instrument sounds
+19,synth,negative,music with natural acoustic instrument timbre
+20,pulse,positive,music with a regular rhythmic pulse
+21,pulse,positive,music with a steady repeated beat
+22,pulse,negative,music with an irregular rhythmic pulse
+23,pulse,negative,music without a steady repeated beat
+24,vocals,positive,music with audible singing or human voice
+25,vocals,positive,music with a prominent human vocal sound
+26,vocals,negative,instrumental music without singing
+27,vocals,negative,music with instruments and no human voice
+28,reverb,positive,music with audible room reverberation
+29,reverb,positive,music with a spacious reverberant sound
+30,reverb,negative,music with a dry close-recorded sound
+31,reverb,negative,music with little room reverberation
+32,sustain,positive,music with long sustained notes
+33,sustain,positive,music with continuous held notes
+34,sustain,negative,music with short detached notes
+35,sustain,negative,music with staccato notes
+36,tension,positive,music with tense dissonant harmony
+37,tension,positive,music with unresolved harmonic tension
+38,tension,negative,music with consonant resolved harmony
+39,tension,negative,music with relaxed stable harmony
+40,loudness_proxy,positive,loud intense music
+41,loudness_proxy,positive,music with a powerful loud sound
+42,loudness_proxy,negative,quiet gentle music
+43,loudness_proxy,negative,music with a soft subdued sound
+44,artifact_proxy,positive,audio dominated by harsh buzzing and noise
+45,artifact_proxy,positive,music with severe audio artifacts
+46,artifact_proxy,negative,clear coherent music
+47,artifact_proxy,negative,music with a clean coherent sound
+48,prompt_guitar,prompt,A clean electric guitar playing a melodic rock riff with a steady drum rhythm
+49,prompt_piano,prompt,A soft solo acoustic piano piece with a gentle melodic progression

@@ -1,0 +1,46 @@
+{
+  "repo": "rtrk/kazakh-traditional-audio",
+  "revision": "a90a94c46ec4d1390431c057a68c7293aecc7ad3",
+  "requested_revision": "main",
+  "retrieved_at_utc": "2026-12-12T17:51:26.362306+00:00",
+  "metadata_source_path": "data/metadata.jsonl",
+  "inventory_code_version": "1.1",
+  "metadata_sha256": "79c1b5efb8408be9860b2f194dcb5585af017d4c24d91c5e8990ed7f7c9ef471",
+  "card_sha256": "7ae3d82007ca57e09dd8cc180bddf09292fecf682e54d2f98458edf27602f2cd",
+  "metadata_rows": 1500,
+  "audio_paths_in_tree": 1500,
+  "source_category_counts": {
+    "kui": 400,
+    "zhyr_terme": 300,
+    "an_kompozitor": 400,
+    "ertegi": 100,
+    "besik": 50,
+    "retro": 250
+  },
+  "metadata_keys": [
+    "duration",
+    "file_name",
+    "language",
+    "title",
+    "type"
+  ],
+  "source_artist_field_present": 0,
+  "eligibility_counts": {
+    "eligible_for_review": 1399,
+    "excluded_or_unknown_category": 100,
+    "missing_or_short_duration": 1
+  },
+  "candidate_counts": {
+    "kui": 12,
+    "zhyr_terme": 12,
+    "an_kompozitor": 12,
+    "besik": 1,
+    "retro": 12
+  },
+  "candidate_source_bytes": 2402644106,
+  "seed": "kazakh-pilot-v1-20261212",
+  "cap_per_category": 12,
+  "audio_downloaded": 0,
+  "model_inference": false,
+  "status": "candidate_review_only"
+}

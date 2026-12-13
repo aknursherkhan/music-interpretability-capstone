@@ -206,6 +206,11 @@ model-cache/
 /output/
 /tmp/
 /cache/
+/import_inbox_2026-12-12/
+activation_cache/
+private_evidence/
+*listening*key*
+*listening*notes*
 /metadata/audit/
 *.h5
 *.hdf5

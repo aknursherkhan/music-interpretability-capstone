@@ -1,0 +1,383 @@
+{
+  "prompts": {
+    "ambient": "dreamy ambient electronic music with soft pads, distant vocals, and a slow cinematic build",
+    "dance": "upbeat electronic dance music with warm synths and a steady four-on-the-floor beat",
+    "guitar": "A clean electric guitar playing a melodic rock riff with a steady drum rhythm",
+    "piano": "A soft solo acoustic piano piece with a gentle melodic progression"
+  },
+  "seeds": [
+    42,
+    123,
+    456
+  ],
+  "settings": {
+    "do_sample": true,
+    "guidance_scale": 3.0,
+    "max_new_tokens": 403,
+    "top_k": 50,
+    "top_p": 1.0,
+    "temperature": 1.0,
+    "use_cache": true,
+    "num_beams": 1,
+    "return_dict_in_generate": false
+  },
+  "flags": {
+    "below60_pct_gte": 50.0,
+    "above8k_pct_gte": 50.0,
+    "frame_locked_pct_gte": 20.0,
+    "above_unity_fraction_gte": 0.01,
+    "rms_lte": 1e-05
+  },
+  "eligibility": "3/3 gross-screen passes per prompt; report all clips; not proof of future 90% reliability",
+  "features": [
+    {
+      "code": "A",
+      "layer": 6,
+      "id": 2646,
+      "group": "purposive",
+      "selection_category": "artist_positive"
+    },
+    {
+      "code": "B",
+      "layer": 22,
+      "id": 155,
+      "group": "purposive",
+      "selection_category": "artist_positive"
+    },
+    {
+      "code": "C",
+      "layer": 6,
+      "id": 3411,
+      "group": "purposive",
+      "selection_category": "artist_positive"
+    },
+    {
+      "code": "D",
+      "layer": 22,
+      "id": 774,
+      "group": "purposive",
+      "selection_category": "artist_positive"
+    },
+    {
+      "code": "E",
+      "layer": 6,
+      "id": 2375,
+      "group": "purposive",
+      "selection_category": "artist_positive"
+    },
+    {
+      "code": "F",
+      "layer": 22,
+      "id": 3999,
+      "group": "purposive",
+      "selection_category": "artist_positive"
+    },
+    {
+      "code": "G",
+      "layer": 6,
+      "id": 442,
+      "group": "purposive",
+      "selection_category": "artist_negative"
+    },
+    {
+      "code": "H",
+      "layer": 22,
+      "id": 2428,
+      "group": "purposive",
+      "selection_category": "artist_negative"
+    },
+    {
+      "code": "I",
+      "layer": 6,
+      "id": 2794,
+      "group": "purposive",
+      "selection_category": "temporal_early"
+    },
+    {
+      "code": "J",
+      "layer": 22,
+      "id": 3298,
+      "group": "purposive",
+      "selection_category": "temporal_early"
+    },
+    {
+      "code": "K",
+      "layer": 6,
+      "id": 467,
+      "group": "purposive",
+      "selection_category": "temporal_late"
+    },
+    {
+      "code": "L",
+      "layer": 22,
+      "id": 3078,
+      "group": "purposive",
+      "selection_category": "temporal_late"
+    },
+    {
+      "code": "O",
+      "layer": 6,
+      "id": 915,
+      "group": "purposive",
+      "selection_category": "coactivation"
+    },
+    {
+      "code": "P",
+      "layer": 22,
+      "id": 2281,
+      "group": "purposive",
+      "selection_category": "coactivation"
+    },
+    {
+      "code": "Q",
+      "layer": 6,
+      "id": 2786,
+      "group": "purposive",
+      "selection_category": "coactivation"
+    },
+    {
+      "code": "R",
+      "layer": 22,
+      "id": 2358,
+      "group": "purposive",
+      "selection_category": "coactivation"
+    },
+    {
+      "code": "S",
+      "layer": 6,
+      "id": 1744,
+      "group": "purposive",
+      "selection_category": "paper_shortfall_artist"
+    },
+    {
+      "code": "T",
+      "layer": 22,
+      "id": 1218,
+      "group": "purposive",
+      "selection_category": "paper_shortfall_artist"
+    },
+    {
+      "code": "U",
+      "layer": 6,
+      "id": 684,
+      "group": "purposive",
+      "selection_category": "quota_shortfall_temporal"
+    },
+    {
+      "code": "W",
+      "layer": 6,
+      "id": 1195,
+      "group": "historical_random_reference",
+      "selection_category": "random_reference"
+    },
+    {
+      "code": "X",
+      "layer": 22,
+      "id": 3539,
+      "group": "historical_random_reference",
+      "selection_category": "random_reference"
+    },
+    {
+      "code": "R-I",
+      "layer": 6,
+      "id": 21,
+      "group": "matched_random",
+      "matched_reference": "I",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-K",
+      "layer": 6,
+      "id": 1441,
+      "group": "matched_random",
+      "matched_reference": "K",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-O",
+      "layer": 6,
+      "id": 413,
+      "group": "matched_random",
+      "matched_reference": "O",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-Q",
+      "layer": 6,
+      "id": 37,
+      "group": "matched_random",
+      "matched_reference": "Q",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-U",
+      "layer": 6,
+      "id": 3015,
+      "group": "matched_random",
+      "matched_reference": "U",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-A",
+      "layer": 6,
+      "id": 3258,
+      "group": "matched_random",
+      "matched_reference": "A",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-C",
+      "layer": 6,
+      "id": 873,
+      "group": "matched_random",
+      "matched_reference": "C",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-E",
+      "layer": 6,
+      "id": 828,
+      "group": "matched_random",
+      "matched_reference": "E",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-S",
+      "layer": 6,
+      "id": 470,
+      "group": "matched_random",
+      "matched_reference": "S",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-G",
+      "layer": 6,
+      "id": 1274,
+      "group": "matched_random",
+      "matched_reference": "G",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-L",
+      "layer": 22,
+      "id": 3784,
+      "group": "matched_random",
+      "matched_reference": "L",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-P",
+      "layer": 22,
+      "id": 3210,
+      "group": "matched_random",
+      "matched_reference": "P",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-R",
+      "layer": 22,
+      "id": 1225,
+      "group": "matched_random",
+      "matched_reference": "R",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-B",
+      "layer": 22,
+      "id": 3478,
+      "group": "matched_random",
+      "matched_reference": "B",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-J",
+      "layer": 22,
+      "id": 489,
+      "group": "matched_random",
+      "matched_reference": "J",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-D",
+      "layer": 22,
+      "id": 3127,
+      "group": "matched_random",
+      "matched_reference": "D",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-F",
+      "layer": 22,
+      "id": 855,
+      "group": "matched_random",
+      "matched_reference": "F",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-H",
+      "layer": 22,
+      "id": 3930,
+      "group": "matched_random",
+      "matched_reference": "H",
+      "selection_category": "stratified_random_active"
+    },
+    {
+      "code": "R-T",
+      "layer": 22,
+      "id": 3444,
+      "group": "matched_random",
+      "matched_reference": "T",
+      "selection_category": "stratified_random_active"
+    }
+  ],
+  "local_doses": [
+    -0.15,
+    -0.05,
+    0.05,
+    0.15
+  ],
+  "teacher_doses": [
+    -0.15,
+    0.05,
+    0.15
+  ],
+  "teacher_features": [
+    "C",
+    "G",
+    "R-C",
+    "R-G",
+    "J",
+    "R",
+    "R-J",
+    "R-R"
+  ],
+  "random_seed": 20261212,
+  "random_per_layer": 4,
+  "teacher_random_per_layer": 2,
+  "calibration": "fixed median per-token residual L2 norm pooled across both branches and eligible prompts at each layer; identical norm across directions",
+  "primary_generation_positions": "4..399 inclusive; full 0..402 sensitivity",
+  "teacher": "one already-exposed real 5s reference, plus one generated fixed-prefix context from each of first two eligible prompts, conditional only; real reference no cross-attention input, not asserted to reproduce historical extraction",
+  "prior_r2": {
+    "6": 0.738064,
+    "22": 0.718343
+  },
+  "prior_mse": {
+    "6": 0.002823667975782942,
+    "22": 0.003481632936
+  },
+  "source_hash": "82afbd3bd059668e7e6df2aaa41a664367d4fe3b9887674760013ead4915e29c",
+  "steering_manifest": "d6ae6cd237690d870549bc30d714699465997aba8a2a8c53bf8c9b2c469b3d9f",
+  "input_manifest": "5ea5efdd5986a4b09f29293ec91c96f05eaa6a4770c6afa86cc33d2f9ccab573",
+  "prior_manifest": "ca700226f07b7a0ce0755ffe28918be901e08764f694be88a1463a301f669237",
+  "feature_manifest": "b5cfe543610fa425ab4a2ae86c5a0bb6c66d6c38199aa5ce4656955981425109",
+  "model_hashes": {
+    "config.json": "36bba569a817511fa54ddd1c42b157c24c8f6a178b7b85484d7475e71ce30f6d",
+    "generation_config.json": "3126e10627aad71cce75772137b1043bae6a066751f0aaebf7a1ba440a5fc3c4",
+    "model.safetensors": "1bdc99d43eb6c775967df24b65b0a9f847c0907e95664698d93b5a1c35f5090d",
+    "preprocessor_config.json": "3f820c9214aed413cde1d72fe2bed2f5ce5e5929d4ac2cc12bfddaf0ba0b8465",
+    "special_tokens_map.json": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+    "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "tokenizer.json": "5f0ed8ab5b8cfa9812bb73752f1d80c292e52bcf5a87a144dc9ab2d251056cbb",
+    "tokenizer_config.json": "88922cb67999604f60f3176db748b20975efc9ea7f72d5c80211be02d93c3b92"
+  }
+}

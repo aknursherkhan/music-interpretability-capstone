@@ -1,0 +1,64 @@
+{
+  "verification": [
+    {
+      "file": "functional_clap_eval_v1_results.zip",
+      "sha256": "4d7230623c3dc0c587851cbe94117db32fff5283aea5034ebdcda970906ec2c5",
+      "verified": true
+    },
+    {
+      "file": "functional_steering_v1_results.zip",
+      "sha256": "0a9f30bab3fd157c9a4e9d01dec5e393fa4201e77f2d37f87130b078622bcf68",
+      "verified": true
+    },
+    {
+      "file": "gate0_intermediate_v1_capture.zip",
+      "sha256": "2ca55ab29cc745aeabd159be783cdb317f402affeb72669f4a2ac590fb0e74e5",
+      "verified": true
+    },
+    {
+      "file": "gate0_intermediate_v1_results.zip",
+      "sha256": "bbf6479fa976f2028dbd39dd56e39eaae2a37633d89f7e174a368038c667e14e",
+      "verified": true
+    },
+    {
+      "file": "musicgen_historical_grid_v1_results.zip",
+      "sha256": "19e39a7f64098c063fb00a653e896ac4550f73d032feca23f83d29232c3985d7",
+      "verified": true
+    },
+    {
+      "file": "musicgen_seed42_cfg1_colab_v1_results.zip",
+      "sha256": "d95ba86bf5b5bfacfb6b0a614ab7d699186391c2cbc13130e9ad98456b603bc3",
+      "verified": true
+    },
+    {
+      "file": "musicgen_seed42_dec07_colab_v1_results.zip",
+      "sha256": "2e5011b68740cbc77f759d379b975a57bd2d522a12cfc2753effea1decf87926",
+      "verified": true
+    },
+    {
+      "file": "musicgen_seed42_dec07_colab_v1_results.zip",
+      "manifest_members_verified": 26
+    },
+    {
+      "file": "musicgen_seed42_cfg1_colab_v1_results.zip",
+      "manifest_members_verified": 15
+    },
+    {
+      "file": "musicgen_historical_grid_v1_results.zip",
+      "manifest_members_verified": 64
+    },
+    {
+      "file": "gate0_intermediate_v1_results.zip",
+      "manifest_members_verified": 104
+    },
+    {
+      "file": "functional_steering_v1_results.zip",
+      "manifest_members_verified": 1220
+    },
+    {
+      "file": "functional_clap_eval_v1_results.zip",
+      "manifest_members_verified": 16
+    }
+  ],
+  "public_release_note": "Archive-level verification records are retained. The source index omitted member-level inventories because they include restricted evidence, listening materials, audio assets, and unpublished deliverables; none of those members are included in this public release."
+}

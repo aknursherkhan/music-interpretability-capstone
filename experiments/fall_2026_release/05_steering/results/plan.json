@@ -1,0 +1,484 @@
+{
+  "run_id": "functional_steering_v1",
+  "design": "exploratory fixed positive-dose, paired baseline, 2 prompts x 3 seeds x 24 directions; no confirmatory claims",
+  "blocks": [
+    {
+      "id": "guitar_42",
+      "name": "guitar",
+      "seed": 42,
+      "prompt": "A clean electric guitar playing a melodic rock riff with a steady drum rhythm",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "guitar_123",
+      "name": "guitar",
+      "seed": 123,
+      "prompt": "A clean electric guitar playing a melodic rock riff with a steady drum rhythm",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "guitar_456",
+      "name": "guitar",
+      "seed": 456,
+      "prompt": "A clean electric guitar playing a melodic rock riff with a steady drum rhythm",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "piano_42",
+      "name": "piano",
+      "seed": 42,
+      "prompt": "A soft solo acoustic piano piece with a gentle melodic progression",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "piano_123",
+      "name": "piano",
+      "seed": 123,
+      "prompt": "A soft solo acoustic piano piece with a gentle melodic progression",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    },
+    {
+      "id": "piano_456",
+      "name": "piano",
+      "seed": 456,
+      "prompt": "A soft solo acoustic piano piece with a gentle melodic progression",
+      "settings": {
+        "do_sample": true,
+        "guidance_scale": 3.0,
+        "max_new_tokens": 403,
+        "top_k": 50,
+        "top_p": 1.0,
+        "temperature": 1.0,
+        "use_cache": true,
+        "num_beams": 1,
+        "return_dict_in_generate": false
+      }
+    }
+  ],
+  "cases": [
+    {
+      "layer": 6,
+      "id": 3411,
+      "direction": "C",
+      "kind": "purposive",
+      "matched_reference": "C",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 873,
+      "direction": "R-C",
+      "kind": "matched_random",
+      "matched_reference": "C",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 442,
+      "direction": "G",
+      "kind": "purposive",
+      "matched_reference": "G",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 1274,
+      "direction": "R-G",
+      "kind": "matched_random",
+      "matched_reference": "G",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 915,
+      "direction": "O",
+      "kind": "purposive",
+      "matched_reference": "O",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 413,
+      "direction": "R-O",
+      "kind": "matched_random",
+      "matched_reference": "O",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 1744,
+      "direction": "S",
+      "kind": "purposive",
+      "matched_reference": "S",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": 470,
+      "direction": "R-S",
+      "kind": "matched_random",
+      "matched_reference": "S",
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_0",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 0,
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_1",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 1,
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_2",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 2,
+      "dose": 0.05
+    },
+    {
+      "layer": 6,
+      "id": null,
+      "direction": "null_l6_3",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 3,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 3298,
+      "direction": "J",
+      "kind": "purposive",
+      "matched_reference": "J",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 489,
+      "direction": "R-J",
+      "kind": "matched_random",
+      "matched_reference": "J",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 2428,
+      "direction": "H",
+      "kind": "purposive",
+      "matched_reference": "H",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 3930,
+      "direction": "R-H",
+      "kind": "matched_random",
+      "matched_reference": "H",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 2358,
+      "direction": "R",
+      "kind": "purposive",
+      "matched_reference": "R",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 1225,
+      "direction": "R-R",
+      "kind": "matched_random",
+      "matched_reference": "R",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 1218,
+      "direction": "T",
+      "kind": "purposive",
+      "matched_reference": "T",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": 3444,
+      "direction": "R-T",
+      "kind": "matched_random",
+      "matched_reference": "T",
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_0",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 0,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_1",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 1,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_2",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 2,
+      "dose": 0.05
+    },
+    {
+      "layer": 22,
+      "id": null,
+      "direction": "null_l22_3",
+      "kind": "random_residual",
+      "matched_reference": null,
+      "random_index": 3,
+      "dose": 0.05
+    }
+  ],
+  "features": [
+    {
+      "code": "C",
+      "layer": 6,
+      "id": 3411,
+      "group": "purposive",
+      "selection_category": "artist_positive",
+      "candidate_hypothesis": "Distorted guitar-like texture"
+    },
+    {
+      "code": "R-C",
+      "layer": 6,
+      "id": 873,
+      "group": "matched_random",
+      "matched_reference": "C",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    },
+    {
+      "code": "G",
+      "layer": 6,
+      "id": 442,
+      "group": "purposive",
+      "selection_category": "artist_negative",
+      "candidate_hypothesis": "Sustained narrowband tone or texture with steady noise"
+    },
+    {
+      "code": "R-G",
+      "layer": 6,
+      "id": 1274,
+      "group": "matched_random",
+      "matched_reference": "G",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    },
+    {
+      "code": "O",
+      "layer": 6,
+      "id": 915,
+      "group": "purposive",
+      "selection_category": "coactivation",
+      "candidate_hypothesis": "Voice with room/reverb"
+    },
+    {
+      "code": "R-O",
+      "layer": 6,
+      "id": 413,
+      "group": "matched_random",
+      "matched_reference": "O",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    },
+    {
+      "code": "S",
+      "layer": 6,
+      "id": 1744,
+      "group": "purposive",
+      "selection_category": "paper_shortfall_artist",
+      "candidate_hypothesis": "Tonal tension as a weak hypothesis"
+    },
+    {
+      "code": "R-S",
+      "layer": 6,
+      "id": 470,
+      "group": "matched_random",
+      "matched_reference": "S",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    },
+    {
+      "code": "J",
+      "layer": 22,
+      "id": 3298,
+      "group": "purposive",
+      "selection_category": "temporal_early",
+      "candidate_hypothesis": "Early-position response, with synth timbre and regular pulse as separable content hypotheses"
+    },
+    {
+      "code": "R-J",
+      "layer": 22,
+      "id": 489,
+      "group": "matched_random",
+      "matched_reference": "J",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    },
+    {
+      "code": "H",
+      "layer": 22,
+      "id": 2428,
+      "group": "purposive",
+      "selection_category": "artist_negative",
+      "candidate_hypothesis": "Persistent high-band noise"
+    },
+    {
+      "code": "R-H",
+      "layer": 22,
+      "id": 3930,
+      "group": "matched_random",
+      "matched_reference": "H",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    },
+    {
+      "code": "R",
+      "layer": 22,
+      "id": 2358,
+      "group": "purposive",
+      "selection_category": "coactivation",
+      "candidate_hypothesis": "Long sustain with synth timbre"
+    },
+    {
+      "code": "R-R",
+      "layer": 22,
+      "id": 1225,
+      "group": "matched_random",
+      "matched_reference": "R",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    },
+    {
+      "code": "T",
+      "layer": 22,
+      "id": 1218,
+      "group": "purposive",
+      "selection_category": "paper_shortfall_artist",
+      "candidate_hypothesis": "Reverberant or spacious texture"
+    },
+    {
+      "code": "R-T",
+      "layer": 22,
+      "id": 3444,
+      "group": "matched_random",
+      "matched_reference": "T",
+      "selection_category": "stratified_random_active",
+      "candidate_hypothesis": null
+    }
+  ],
+  "calibration_norm": {
+    "6": 11.970809936523438,
+    "22": 9.611912727355957
+  },
+  "model_hashes": {
+    "config.json": "36bba569a817511fa54ddd1c42b157c24c8f6a178b7b85484d7475e71ce30f6d",
+    "generation_config.json": "3126e10627aad71cce75772137b1043bae6a066751f0aaebf7a1ba440a5fc3c4",
+    "model.safetensors": "1bdc99d43eb6c775967df24b65b0a9f847c0907e95664698d93b5a1c35f5090d",
+    "preprocessor_config.json": "3f820c9214aed413cde1d72fe2bed2f5ce5e5929d4ac2cc12bfddaf0ba0b8465",
+    "special_tokens_map.json": "5c87151ef0f72a99d1f766a4c418bd2a1f90aaa30a8e22fe5eca9641daebb64f",
+    "spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+    "tokenizer.json": "5f0ed8ab5b8cfa9812bb73752f1d80c292e52bcf5a87a144dc9ab2d251056cbb",
+    "tokenizer_config.json": "88922cb67999604f60f3176db748b20975efc9ea7f72d5c80211be02d93c3b92"
+  },
+  "positions": "cached hook calls 4..399 inclusive; both CFG branches; same fixed norm on every eligible position",
+  "selection": "C/J continuity from original pilot; G/H artist-negative; O/R coactivation representatives (O higher firing than Q; R shared lexical marker versus P); S/T artist-shortfall. Four purposive per layer, exact previously frozen controls. No ranking by Gate0 effect or steering outcomes. J has moderate temporal association and remains exploratory. All tested features are a purposive sample.",
+  "baseline_assessment": "User clarified all three guitar recordings recognizable but musically unpleasant, not technical anomaly; piano reasonable and similar across seeds. Retain original numerical 3/3 eligibility for guitar/piano; ambient/dance 2/3 excluded. Informal single-listener assessment.",
+  "random_directions": "Reuse the four frozen Gate0 isotropic directions per layer, equal L2 dose; not new independent null sample.",
+  "descriptor_scales": {
+    "crest_db": 3.0,
+    "centroid_hz": 500.0,
+    "bandwidth95_hz": 2000.0,
+    "flatness": 0.05
+  },
+  "descriptor_note": "New explicit frame-based estimator, not assumed identical to historical discovery descriptors. Shape vector excludes RMS; raw RMS separately. 2048 Hann, hop512, active raw RMS >= -50 dBFS, median frame power centroid, central 95% power width, flatness, whole clip crest. Global scalar gain to RMS .1 capped peak .99; no nonlinear limiting. Missing shape if <10% active frames or undefined; flags retained; unflagged sensitivity. Scales fixed heuristics, not fitted to outcome. Direction-level pairwise cosine and median standardized shift; descriptive only. Historical semantic alignment assessed separately; no CLAP model download.",
+  "gross_flags": {
+    "below60_pct_gte": 50.0,
+    "above8k_pct_gte": 50.0,
+    "frame_locked_pct_gte": 20.0,
+    "above_unity_fraction_gte": 0.01,
+    "rms_lte": 1e-05
+  },
+  "source_gate0_manifest": "e81375d6173d48ee456a985f57d64117d7509d5329b5401e0520a4be65d673d3",
+  "gate0_results_sha256": "bbf6479fa976f2028dbd39dd56e39eaae2a37633d89f7e174a368038c667e14e",
+  "zero_checks": "Two full-duration zero-dose runs at guitar_42 (one per layer); require exact original raw samples and tokens before any nonzero interventions.",
+  "stop": "Stop on mechanical/integrity errors, preserve partial. Quality flags do not trigger dropping or stopping completed conditions. Resumable complete blocks; no replacement seeds."
+}

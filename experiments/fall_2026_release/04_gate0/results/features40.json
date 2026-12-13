@@ -1,0 +1,301 @@
+[
+  {
+    "code": "A",
+    "layer": 6,
+    "id": 2646,
+    "group": "purposive",
+    "selection_category": "artist_positive"
+  },
+  {
+    "code": "B",
+    "layer": 22,
+    "id": 155,
+    "group": "purposive",
+    "selection_category": "artist_positive"
+  },
+  {
+    "code": "C",
+    "layer": 6,
+    "id": 3411,
+    "group": "purposive",
+    "selection_category": "artist_positive"
+  },
+  {
+    "code": "D",
+    "layer": 22,
+    "id": 774,
+    "group": "purposive",
+    "selection_category": "artist_positive"
+  },
+  {
+    "code": "E",
+    "layer": 6,
+    "id": 2375,
+    "group": "purposive",
+    "selection_category": "artist_positive"
+  },
+  {
+    "code": "F",
+    "layer": 22,
+    "id": 3999,
+    "group": "purposive",
+    "selection_category": "artist_positive"
+  },
+  {
+    "code": "G",
+    "layer": 6,
+    "id": 442,
+    "group": "purposive",
+    "selection_category": "artist_negative"
+  },
+  {
+    "code": "H",
+    "layer": 22,
+    "id": 2428,
+    "group": "purposive",
+    "selection_category": "artist_negative"
+  },
+  {
+    "code": "I",
+    "layer": 6,
+    "id": 2794,
+    "group": "purposive",
+    "selection_category": "temporal_early"
+  },
+  {
+    "code": "J",
+    "layer": 22,
+    "id": 3298,
+    "group": "purposive",
+    "selection_category": "temporal_early"
+  },
+  {
+    "code": "K",
+    "layer": 6,
+    "id": 467,
+    "group": "purposive",
+    "selection_category": "temporal_late"
+  },
+  {
+    "code": "L",
+    "layer": 22,
+    "id": 3078,
+    "group": "purposive",
+    "selection_category": "temporal_late"
+  },
+  {
+    "code": "O",
+    "layer": 6,
+    "id": 915,
+    "group": "purposive",
+    "selection_category": "coactivation"
+  },
+  {
+    "code": "P",
+    "layer": 22,
+    "id": 2281,
+    "group": "purposive",
+    "selection_category": "coactivation"
+  },
+  {
+    "code": "Q",
+    "layer": 6,
+    "id": 2786,
+    "group": "purposive",
+    "selection_category": "coactivation"
+  },
+  {
+    "code": "R",
+    "layer": 22,
+    "id": 2358,
+    "group": "purposive",
+    "selection_category": "coactivation"
+  },
+  {
+    "code": "S",
+    "layer": 6,
+    "id": 1744,
+    "group": "purposive",
+    "selection_category": "paper_shortfall_artist"
+  },
+  {
+    "code": "T",
+    "layer": 22,
+    "id": 1218,
+    "group": "purposive",
+    "selection_category": "paper_shortfall_artist"
+  },
+  {
+    "code": "U",
+    "layer": 6,
+    "id": 684,
+    "group": "purposive",
+    "selection_category": "quota_shortfall_temporal"
+  },
+  {
+    "code": "W",
+    "layer": 6,
+    "id": 1195,
+    "group": "historical_random_reference",
+    "selection_category": "random_reference"
+  },
+  {
+    "code": "X",
+    "layer": 22,
+    "id": 3539,
+    "group": "historical_random_reference",
+    "selection_category": "random_reference"
+  },
+  {
+    "code": "R-I",
+    "layer": 6,
+    "id": 21,
+    "group": "matched_random",
+    "matched_reference": "I",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-K",
+    "layer": 6,
+    "id": 1441,
+    "group": "matched_random",
+    "matched_reference": "K",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-O",
+    "layer": 6,
+    "id": 413,
+    "group": "matched_random",
+    "matched_reference": "O",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-Q",
+    "layer": 6,
+    "id": 37,
+    "group": "matched_random",
+    "matched_reference": "Q",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-U",
+    "layer": 6,
+    "id": 3015,
+    "group": "matched_random",
+    "matched_reference": "U",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-A",
+    "layer": 6,
+    "id": 3258,
+    "group": "matched_random",
+    "matched_reference": "A",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-C",
+    "layer": 6,
+    "id": 873,
+    "group": "matched_random",
+    "matched_reference": "C",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-E",
+    "layer": 6,
+    "id": 828,
+    "group": "matched_random",
+    "matched_reference": "E",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-S",
+    "layer": 6,
+    "id": 470,
+    "group": "matched_random",
+    "matched_reference": "S",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-G",
+    "layer": 6,
+    "id": 1274,
+    "group": "matched_random",
+    "matched_reference": "G",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-L",
+    "layer": 22,
+    "id": 3784,
+    "group": "matched_random",
+    "matched_reference": "L",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-P",
+    "layer": 22,
+    "id": 3210,
+    "group": "matched_random",
+    "matched_reference": "P",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-R",
+    "layer": 22,
+    "id": 1225,
+    "group": "matched_random",
+    "matched_reference": "R",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-B",
+    "layer": 22,
+    "id": 3478,
+    "group": "matched_random",
+    "matched_reference": "B",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-J",
+    "layer": 22,
+    "id": 489,
+    "group": "matched_random",
+    "matched_reference": "J",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-D",
+    "layer": 22,
+    "id": 3127,
+    "group": "matched_random",
+    "matched_reference": "D",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-F",
+    "layer": 22,
+    "id": 855,
+    "group": "matched_random",
+    "matched_reference": "F",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-H",
+    "layer": 22,
+    "id": 3930,
+    "group": "matched_random",
+    "matched_reference": "H",
+    "selection_category": "stratified_random_active"
+  },
+  {
+    "code": "R-T",
+    "layer": 22,
+    "id": 3444,
+    "group": "matched_random",
+    "matched_reference": "T",
+    "selection_category": "stratified_random_active"
+  }
+]

@@ -1,0 +1,3 @@
+layer,dictionary_size,observed_features,unobserved_features,median_track_prevalence_observed
+6,4096.0,362.0,3734.0,0.996405750798722
+22,4096.0,432.0,3664.0,0.9664536741214056

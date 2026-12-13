@@ -1,0 +1,66 @@
+{
+  "run_id": "musicgen_seed42_cfg1_colab_v1",
+  "baseline_run": "/content/musicgen_seed42_dec07_colab_v1",
+  "files": {
+    "ablation_worker.py": {
+      "bytes": 9131,
+      "sha256": "54a90b1194187b646b40c316df149a061a85d041712d5922aec790e943250ca4"
+    },
+    "alignment.json": {
+      "bytes": 711,
+      "sha256": "ac0635c14da6ef7a5f7740232a2998f9c2b97d2ee90fe6546cf62c63242d5859"
+    },
+    "diagnostic.log": {
+      "bytes": 1289,
+      "sha256": "5a9fe5e954a00fd887fcb69d8da7d89c42c67e692f2185bef845c736beb99760"
+    },
+    "frame_folds.npz": {
+      "bytes": 10232,
+      "sha256": "4870f3bb57abedc9a85728d9c306c476bceb783218bc1d7b84617488fa0ef773"
+    },
+    "generated_tokens.npz": {
+      "bytes": 6975,
+      "sha256": "446a5928990c0b8c5e89faf7f04bc9ae10b49b8ab97f5b7048e9cea07053b5da"
+    },
+    "generation_observers.json": {
+      "bytes": 167,
+      "sha256": "cddafff7ddb031b5d50f9c52aed6a553999d8923b5591e4e3080cd0b5936c859"
+    },
+    "generation_receipt.json": {
+      "bytes": 195,
+      "sha256": "474a5e40532f6da3679ef6bc6f0e21cf23d64e12bcf558ab96a13d48619e5360"
+    },
+    "provenance.json": {
+      "bytes": 6574,
+      "sha256": "9d2e5d2459d9e7dd9ba25bfd00089e99db6f8327e0136b3f869919414b6a0f71"
+    },
+    "seed42_native_cuda.wav": {
+      "bytes": 1024080,
+      "sha256": "5a412827a07a67c146ebc7352a9900626d484e56471776ebe778f4e4265c104b"
+    },
+    "spectra.json": {
+      "bytes": 12787,
+      "sha256": "f03f5b529e50c4e7a92d2f45ff3c1f249e7583212f2e5e7d6936a7c85e559032"
+    },
+    "status.json": {
+      "bytes": 54,
+      "sha256": "105119ec71f558c1e225c95c901a7c2ebb86d7cd5e5be91886bcfa84e9e0506e"
+    },
+    "token_comparisons.csv": {
+      "bytes": 1414,
+      "sha256": "854925b427ff5389009c6ffbdec01b5cc41b79aae6b05ed39817f540a47c1155"
+    },
+    "token_statistics.csv": {
+      "bytes": 993,
+      "sha256": "bc765fe2274c67090ea1e988468beaae731342a3631e18cffa5d42f00c62660e"
+    },
+    "waveform_comparisons.csv": {
+      "bytes": 469,
+      "sha256": "0ca402bc64ff618df26ed37afa7f3883643600cc3b5f5ca36d8ee9b01a9bf4d0"
+    },
+    "waveform_spectra.csv": {
+      "bytes": 839,
+      "sha256": "ab391fbb4687f16d1b7eaaf017e345d230b52c48375f23c048dec0a4bc55971a"
+    }
+  }
+}
