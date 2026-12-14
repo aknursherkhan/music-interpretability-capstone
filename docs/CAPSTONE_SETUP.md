@@ -4,7 +4,7 @@
 
 **Edit on the Mac → save a version to your GitHub repository → run that version in Colab → keep large files on Drive.**
 
-Your code stays in `/Users/aknurserhan/Documents/Capstone/musicdiscovery`.
+Run the commands from the root of this checkout.
 The existing pilot and verified outputs stay where they are. This setup does not relocate, delete, or regenerate them.
 
 ### Run the small local check
@@ -37,7 +37,7 @@ Drive preparation is intentionally small: copy only the ten MP3 filenames in `co
 
 ## GitHub setup and safe saving
 
-The current `origin` is the paper authors' `PapayaResearch/musicdiscovery`. Your personal destination is configured as `capstone`: `https://github.com/aknursherkhan/music-interpretability-capstone.git`. No commit or push is performed by this setup.
+This repository's publication remote is `origin`, pointing to the [capstone repository](https://github.com/aknursherkhan/music-interpretability-capstone). The [paper authors' repository](https://github.com/PapayaResearch/musicdiscovery) is the upstream source.
 
 Repository-local settings:
 
@@ -48,7 +48,7 @@ Repository-local settings:
 
 The pre-push hook blocks the authors' repository. The pre-commit hook rejects staged audio, arrays, model weights, local settings, data/output paths and files over 10 MiB. It checks the actual staged blobs. Ignore rules prevent common data, cache, environment and secret files from appearing as new source files. These are practical guardrails, not a full secret scanner; inspect the staged diff before committing. Hooks are local Git configuration and must be enabled in a future development clone with `git config --local core.hooksPath .githooks`.
 
-The `capstone` remote is ready; `origin` remains the upstream reference. Commit the reviewed source and setup files, then explicitly push to `capstone`. Paste that new commit SHA into the notebook before running it. Do not use a blanket add of all untracked files: the older experimental source also needs deliberate inclusion and provenance review. The existing code has no committed record of its historical execution; a new commit must not be presented as that missing historical snapshot.
+Review `git remote -v` before publishing changes. Paste that new commit SHA into the notebook before running it. Do not use a blanket add of all untracked files: the older experimental source also needs deliberate inclusion and provenance review. The existing code has no committed record of its historical execution; a new commit must not be presented as that missing historical snapshot.
 
 ## Colab: five small cells
 

@@ -1,6 +1,6 @@
 # Layer 6 Step 08a: Blinded strong-versus-weak listening preparation
 
-The completed package contains 48 blinded pairs, six for each feature 3411, 2794, 684, 467, 1751, 2646, 3370 and 1858. Each pair contains two five-second clips, giving 96 excerpts. A/B assignment uses seed 42. Human annotations, independent musical labels and unblinded interpretation results remain pending.
+The completed package contains 48 blinded pairs, six for each feature 3411, 2794, 684, 467, 1751, 2646, 3370 and 1858. Each pair contains two five-second clips, giving 96 excerpts. A/B assignment uses seed 42. This is the historical Step 08a packet. See the [later exploratory listening and MOSS assessment](../../../experiments/fall_2026_release/02_discovery/README.md) for a separate packet and coded outcomes. Independent labeling remains pending.
 
 Only 240 of the 2,504 validation audio sources were locally available. No Classical track occurs in that audio subset, which limits interpretation of Classical-associated candidates. Strong windows are ranked by firing fraction, mean activation and maximum activation. Controls prioritize same-track, same-artist or same-genre matches, with close temporal matching for boundary-localized features. The generator checks activity order, source-window reuse, durations and split identity.
 

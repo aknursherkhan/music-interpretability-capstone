@@ -1,0 +1,17 @@
+genre,tracks,artists,largest_artist_tracks,outside_disjoint_artists,excluded_outside_tracks,supported
+Blues,8,1,8,529,0,False
+Classical,62,6,54,524,0,True
+Country,18,2,14,528,2,False
+Easy Listening,2,1,2,529,0,False
+Electronic,631,138,70,392,78,True
+Experimental,225,81,29,449,43,True
+Folk,152,30,22,500,5,True
+Hip-Hop,220,31,69,499,46,True
+Instrumental,131,17,47,513,78,True
+International,102,25,24,505,22,True
+Jazz,39,9,18,521,0,False
+Old-Time / Historic,51,33,12,497,0,True
+Pop,122,26,53,504,2,True
+Rock,711,149,46,381,35,True
+Soul-RnB,18,1,18,529,0,False
+Spoken,12,4,8,526,30,False

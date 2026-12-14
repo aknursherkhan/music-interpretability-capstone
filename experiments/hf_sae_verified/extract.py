@@ -26,9 +26,7 @@ rows = json.loads((OUT / "planned_tracks.json").read_text())
 model = load_model()
 device = "mps" if torch.backends.mps.is_available() else "cpu"
 # Verify the optimized path against the complete conditional-generation wrapper.
-old = Path(
-    "/Users/aknurserhan/Documents/Capstone/musicdiscovery/outputs/hf_sae_pilot/20260923_core"
-)
+old = (Path(__file__).resolve().parents[2] / "outputs/hf_sae_pilot/20260923_core")
 sample = next((old / "clips").glob("*.wav"))
 y, sr = sf.read(sample, dtype="float32")
 p, k = encode(model, y)

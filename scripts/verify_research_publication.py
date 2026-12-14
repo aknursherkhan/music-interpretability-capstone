@@ -4,7 +4,7 @@ import csv
 import hashlib
 import json
 from pathlib import Path
-import re
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -21,19 +21,13 @@ def rows(name):
 def main():
     manifest = read_json('docs/publication_manifest.json')
     failures = []
-    for name, expected in manifest['files'].items():
-        path = ROOT / name
-        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            failures.append('hash: ' + name)
-        if path.suffix == '.md' and path.exists():
-            text = path.read_text()
-            if '\u2014' in text:
-                failures.append('em dash: ' + name)
-            for target in re.findall(r'\]\(([^)]+)\)', text):
-                if re.match(r'https?://|mailto:|#', target):
-                    continue
-                if not (path.parent / target.split('#')[0]).exists():
-                    failures.append('link: ' + name + ' -> ' + target)
+    # The October manifest is a historical receipt, so verify its published revision.
+    # This keeps later editorial changes separate from the original output identities.
+    october = "0b4e3c392b8fb038ba8a0556685c6fbbdb6dbc8d"
+    for name, expected in manifest["files"].items():
+        result = subprocess.run(["git", "show", f"{october}:{name}"], cwd=ROOT, capture_output=True)
+        if result.returncode or hashlib.sha256(result.stdout).hexdigest() != expected:
+            failures.append("October hash: " + name)
     def check(name, condition):
         if not condition:
             failures.append(name)

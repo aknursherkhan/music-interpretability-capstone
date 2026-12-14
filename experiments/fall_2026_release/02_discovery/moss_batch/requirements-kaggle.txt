@@ -1,0 +1,18 @@
+# Core values verified in pilot run.json / successful debugging transcript.
+# Use Python 3.12; install PyTorch/CUDA trio from the cu128 index FIRST.
+torch==2.9.1+cu128
+torchaudio==2.9.1+cu128
+torchcodec==0.9.1+cu128
+transformers==4.57.1
+accelerate==1.16.0
+bitsandbytes==0.50.2
+nvidia-npp-cu12==12.4.1.87
+# Minimal ancillary pins: selected for compatibility, NOT recovered pilot freeze.
+numpy==2.2.6
+scipy==1.15.3
+soundfile==0.13.1
+tiktoken==0.12.0
+einops==0.8.1
+safetensors==0.6.2
+huggingface-hub==0.36.0
+tokenizers==0.22.1

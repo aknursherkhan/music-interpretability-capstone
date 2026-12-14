@@ -12,7 +12,7 @@ Run identifier: `8595f80382f94bbbaaf09b0a3a598038`. The research log records rec
 
 The raw-recovery export has weight SHA-256 `65202b7f670c4801c44e095b25d41f0a0dd342ab6d40058e465a350198f51dda`. A separate decoder-normalized export preserves distinct reconstruction semantics. The saved final report records a passing export gate and cache verification.
 
-An earlier cache attempt stopped at 2,025 of 2,504 tracks when the Kaggle session ended. The [October 27 log](https://app.notion.com/p/406623f498498156a092d17a5c0252a2) records restarting export/cache/verification/finalization from the completed model and rebuilding the cache from the beginning.
+An earlier cache attempt stopped at 2,025 of 2,504 tracks when the Kaggle session ended. The October 27 recovery record documents restarting export/cache/verification/finalization from the completed model and rebuilding the cache from the beginning.
 
 The completed cache contains 2,504 tracks, 1,497 positions per track, 3,748,488 vectors and 119,951,616 positive selected events. It observes 432 features, leaving 3,664 unobserved after selection. Full-validation coordinate MSE is **0.0034816329355558365**. The fixed diagnostic cohort's final MSE is **0.0036203493364155293**; its sampling scope is separate.
 

@@ -1,10 +1,10 @@
-# Fall capstone quantitative evidence packet — pre-listening
+# Fall capstone quantitative results
 
-**Do not inspect until the condition-masked listening notes are complete.** This is a derived analysis, not new inference or a replacement for source archives.
+These tables derive from saved statistical, Gate 0, steering and CLAP results. The condition-masked listening evaluation is pending.
 
 ## Scope
 - Validation representation utilization from cached FMA validation statistics; non-observed is not proof of dead training latents.
-- Retrospective observations are hypothesis-generating, not validation. Read REPORT(2).md, REPORT(3).md and ADDENDUM.md together; reused track 025028 affects the flatness comparison, so do not claim a robust null separation.
+- Retrospective observations are hypothesis-generating, not validation. See the [discovery audit](../02_discovery/README.md) for the reused-track flatness sensitivity.
 - Gate 0 fidelity table uses eligible six guitar/piano contexts and primary positions only; distinguish generated contexts from historical validation.
 - Steering: two layers, four directions/group/layer, two prompts and three seeds, same baseline within each block, fixed positive dose (5% of calibrated median layer norm). Report 144 nonzero outputs plus six baselines and two zero verification generations separately. No independent clip-level tests or confirmatory p-values.
 - Target activation measures compare the residual immediately before and after the same hook, not independently sampled unsteered runs. Random residual directions do not have a designated SAE target.
@@ -24,4 +24,4 @@ Each plot has editable SVG and 300-dpi PNG. Captions need final review with the 
 The RTRK inventory has 1,500 metadata rows; 1,399 eligible for review, excluding 100 fairy tales and one short clip. Metadata lacks performer/composer fields. A proposed 60-file engineering pilot uses a size limit and permits generic lullaby title repeats; not the final inferential sample. No audio acquired or cross-cultural inference conducted. Full eligibility, composition/performer deduplication and licensing review remain pending.
 
 ## Reproduce
-Run `python build_fall_quantitative_packet.py --inputs PATH_TO_SAVED_ARTIFACTS --output PATH_TO_DERIVED_OUTPUTS` with pandas, numpy and matplotlib. See source_receipt.json for exact input hashes and verified archive member counts. Historical CSVs are hashed as received, not regenerated from historical raw datasets. No changes to the authoritative Mac repository.
+Run `python build_fall_quantitative_packet.py --inputs PATH_TO_SAVED_ARTIFACTS --output PATH_TO_DERIVED_OUTPUTS` with pandas, numpy and matplotlib. See source_receipt.json for exact input hashes and verified archive member counts. Historical CSVs are hashed as received, not regenerated from historical raw datasets. Use a fresh output directory. Original source checksums are recorded separately from this public builder.

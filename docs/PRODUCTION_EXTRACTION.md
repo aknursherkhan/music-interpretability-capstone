@@ -14,7 +14,7 @@ The lockfile pins all dependencies, including azure-identity 1.25.0,
 azure-storage-blob 12.26.0 and azure-core 1.41.0, and the validated model packages.
 
 ```sh
-cd /Users/aknurserhan/Documents/Capstone/musicdiscovery
+# Run from the repository root.
 UV_PROJECT_ENVIRONMENT="$HOME/.venvs/musicdiscovery-capstone-prod" \
   uv sync --locked --extra model --extra production \
   --python /opt/anaconda3/envs/musicdiscovery/bin/python
@@ -55,7 +55,7 @@ are accepted as pipeline arguments or configuration. The uploader explicitly use
 **Later, only when ready to start the full run**, the exact command is:
 
 ```sh
-cd /Users/aknurserhan/Documents/Capstone/musicdiscovery
+# Run from the repository root.
 
 $HOME/.venvs/musicdiscovery-capstone-prod/bin/python \
   -m capstone.extract_activations \

@@ -1,0 +1,65 @@
+{
+  "scope": "November 3 executed validation analysis",
+  "original_source_sha256": {
+    "run_analysis.py": "ff340c6de9d2748788a2612f8574b5af6a9aab8e9021d56356c8ca60d955c57c",
+    "finish_analysis.py": "7ce33739ddf00a126570b83f68d19dea877fe0bfcf366659b0ea63c6ade8cf78",
+    "supplement.py": "c9f07aa49ee49cfb81daf11984b305a8f53f7dae4404d293266443410f61af83"
+  },
+  "files": {
+    "artist_robustness.csv": {
+      "source_member": "04_artist_aware_genre_analysis/artist_robustness.csv",
+      "sha256": "6df957efc6dca5ae5533940e0a06c1818e195b03de567e1a727a010277dbd526",
+      "verification": "matches historical output manifest"
+    },
+    "coactivation_layer_comparison.csv": {
+      "source_member": "coactivation_layer_comparison.csv",
+      "sha256": "27fab0cfeac0652659d649fd8e558c6a77ba505512d77a48774841c67d97361b",
+      "verification": "matches historical output manifest"
+    },
+    "competition_error_correlations.csv": {
+      "source_member": "07_reconstruction_analysis/competition_error_correlations.csv",
+      "sha256": "1b045cff5157eb6d29faeea3480e8b0ecd60aa5581bc71450e4578ec489b10e3",
+      "verification": "matches historical output manifest"
+    },
+    "component_membership.csv": {
+      "source_member": "05_feature_coactivation/component_membership.csv",
+      "sha256": "42b34c77f34f307aa53d57f864287ca7f4ff4253ba9b5087dd80001332882b26",
+      "verification": "matches historical output manifest"
+    },
+    "feature_summary.csv": {
+      "source_member": "01_cache_validation/feature_summary.csv",
+      "sha256": "c97bf95555ad0dad0187adfb82f4c4bc4d66549c7822213a1b5799fcb2ca0f4c",
+      "verification": "resident table verified at publication; historical hash unavailable"
+    },
+    "genre_reconstruction.csv": {
+      "source_member": "07_reconstruction_analysis/genre_reconstruction.csv",
+      "sha256": "afe96f8daaa1c7e4282d512c0eaad1da5bb37730211689d288d27e719715e4f4",
+      "verification": "matches historical output manifest"
+    },
+    "genre_support.csv": {
+      "source_member": "03_track_genre_analysis/genre_support.csv",
+      "sha256": "1b6f4eb271de89f36218c64fbc43829f9d44e61f96919c612f159f86b6af9896",
+      "verification": "matches historical output manifest"
+    },
+    "layer_comparison.csv": {
+      "source_member": "layer_comparison.csv",
+      "sha256": "6a542748b46c9f87ba95e2e7eb2b470caa9bd7614461e6409b4087cfa4d52029",
+      "verification": "matches historical output manifest"
+    },
+    "temporal_feature_metrics.csv": {
+      "source_member": "02_temporal_analysis/temporal_feature_metrics.csv",
+      "sha256": "cd250cc6620044a3622d57f2c015e7f0b6a6d888a52f9f66db7b2ced77742b19",
+      "verification": "matches historical output manifest"
+    },
+    "top_supported_pairs.csv": {
+      "source_member": "05_feature_coactivation/top_supported_pairs.csv",
+      "sha256": "b6977c554a79a6313f398bf2a6ca455c447b13c0d3586f70c0daa7478333d30e",
+      "verification": "matches historical output manifest"
+    },
+    "top_track_genre_associations.csv": {
+      "source_member": "03_track_genre_analysis/top_track_genre_associations.csv",
+      "sha256": "479f798534be36b7235a58386b9dcd414c34d8ae1df202dd612979ad59257934",
+      "verification": "matches historical output manifest"
+    }
+  }
+}

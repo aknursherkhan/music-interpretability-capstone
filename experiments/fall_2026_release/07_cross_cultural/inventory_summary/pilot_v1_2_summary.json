@@ -1,0 +1,14 @@
+{
+  "source_artifact": "kazakh_music_pilot_v1_2_proposed.csv",
+  "sha256": "9665106c6605ee5beb5fcd211ed9feb6ee754d99c654ca51663e38b5c154761c",
+  "candidate_counts": {
+    "kui": 12,
+    "zhyr_terme": 12,
+    "an_kompozitor": 12,
+    "besik": 12,
+    "retro": 12
+  },
+  "source_bytes": 953693838,
+  "status": "proposal_all_pending",
+  "audio_acquired": 0
+}

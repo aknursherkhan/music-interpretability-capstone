@@ -1,0 +1,11 @@
+metric,layer6,layer22
+Selected dictionary features,362,432
+Never positive features,2322,2707
+Positive but never selected features,1412,957
+Median positive candidates per position,127,169.0
+Median survival among selected features,0.23904912873662265,0.1501099744488691
+Pooled positive-event survival,0.2517113597510195,0.18831737273389823
+Coordinate MSE (layer-specific scale),0.0028236679757829416,0.0034816329355558365
+Centered R²,0.7380644884554108,0.7183428964029042
+Uncentered energy preservation,0.9676361447999245,0.933238909160878
+Mean cosine,0.9814798330619993,0.9571882466442754

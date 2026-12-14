@@ -1,10 +1,10 @@
 {
   "timestamp_utc": "2026-10-24T20:19:55.406391+00:00",
-  "input_cache_path": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache",
+  "input_cache_path": "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache",
   "references_to_steps_1_2_3": [
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/01_cache_validation",
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/02_temporal_analysis",
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/03_track_genre_analysis"
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/01_cache_validation",
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/02_temporal_analysis",
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/03_track_genre_analysis"
   ],
   "python_version": "3.14.7",
   "numpy_version": "2.5.4",
@@ -13,10 +13,10 @@
   "bootstrap_replicates": 5000,
   "script_sha256": "dcce178c2a2c8aec9426e3e838b54d117c592fcb0d2f33d0d061dac6feb5f1c6",
   "input_sha256": {
-    "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_count.npy": "9e2cd5fea2318134a3b69fca42f0b67a588bafd087425bf0cd06184034a6b688",
-    "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_sum.npy": "9063d9ebc1232870804f9f9b70790e957537de449e6a5bcbfa6271189babf759",
-    "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_max.npy": "660ac4bec901431b436679bd69cbe54fdd28f7b5db81974766e04366bc78f6c1",
-    "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_metadata.csv": "a60dc4e583926e6f2eea824c67e9676efa89af605f1cd63eaebefb63b7a82870"
+    "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_count.npy": "9e2cd5fea2318134a3b69fca42f0b67a588bafd087425bf0cd06184034a6b688",
+    "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_sum.npy": "9063d9ebc1232870804f9f9b70790e957537de449e6a5bcbfa6271189babf759",
+    "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_feature_max.npy": "660ac4bec901431b436679bd69cbe54fdd28f7b5db81974766e04366bc78f6c1",
+    "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache/track_metadata.csv": "a60dc4e583926e6f2eea824c67e9676efa89af605f1cd63eaebefb63b7a82870"
   },
   "prior_output_sha256": {
     "outputs/layer6_v2/01_cache_validation/README.md": "46c3a6b602acb4e4ef9e044facc25a0b3aae0aeac0aa521be016aa8f03447135",

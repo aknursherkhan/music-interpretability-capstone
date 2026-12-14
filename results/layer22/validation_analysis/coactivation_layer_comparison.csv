@@ -1,0 +1,4 @@
+lift_threshold,minimum_overlap,layer6_components,layer6_largest,layer22_components,layer22_largest
+2,500,39,322,33,394
+4,500,200,135,177,225
+8,500,295,40,375,8

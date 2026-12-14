@@ -10,23 +10,17 @@ Status as of 12 December 2026. Additive release; earlier repository code and dat
 - CLAP: exploratory, 150 analytical clips under two amplitude conditions. Use the corrected analysis; original export has a flag metadata bug, and is preserved privately unchanged. No completed new listening assessment.
 - Kazakh archive: metadata inventoried, proposed pilot only; no audio acquisition or transfer evaluation.
 
-## Layout
-| Folder | Contents |
-|---|---|
-| `01_representation` | Validation prevalence, utilization and config evidence |
-| `02_discovery` | Retrospective aggregate comparisons and null results |
-| `03_generation_diagnostics` | Historical diagnostic code, notebooks, grid and summary outputs |
-| `04_gate0` | Recovery, exact worker, frozen plan and calibration/teacher-forced tables |
-| `05_steering` | Frozen functional protocol, Colab runner, source code and full numeric outcome tables; historical intervention code kept separate |
-| `06_clap` | Evaluator notebook, original receipts, corrected numeric outputs and correction script |
-| `07_cross_cultural` | Metadata-only preparation and source inventory receipts |
-| `08_integrated_results` | Derived manuscript figures, tables and reproducible analysis script |
+## Experiment guides
 
-## Reproduction and privacy
-The archived notebooks and scripts are preserved as executed; they may reference Colab-specific paths or private input ZIPs. Do not silently rewrite historical code or run expensive experiments. `FILE_MANIFEST.csv` verifies the 128 manifest-listed artifacts. `source_archive_index.json` retains archive-level verification but omits private member-level records for restricted listening materials, source audio and unpublished deliverables. The input copy in `import_inbox_2026-12-12/` remains unchanged and is not part of this release.
+- [Representation and competition](01_representation/README.md)
+- [Feature discovery, one-listener evidence, MOSS and retrospective controls](02_discovery/README.md)
+- [Generation anomaly and prompt-dependent diagnostics](03_generation_diagnostics/README.md)
+- [Gate 0 and teacher-forced intervention](04_gate0/README.md)
+- [Controlled steering and the historical C/J pilot](05_steering/README.md)
+- [Exploratory CLAP, amplitude sensitivity and correction](06_clap/README.md)
+- [Kazakh metadata inventory and proposed pilot](07_cross_cultural/README.md)
+- [Integrated numerical results and plotting code](08_integrated_results/README.md)
 
-This snapshot contains no model weights, raw recordings, activation arrays, listener notes, blind keys, reserved test data, full FMA/Kazakh inventories, or unpublished manuscripts. Individual human notes are not included; the published human/MOSS evidence is aggregate and exploratory. Full replication requires authorized access to private archives; some historical training/extraction code remains in the authoritative repository. See the existing [`docs/ARCHIVE_INDEX.md`](../../docs/ARCHIVE_INDEX.md) before concluding any historical artifact is missing.
+The [import manifest](FILE_MANIFEST.csv) documents the 128 original imported payloads at the December publication commit. It includes three aliases now represented by canonical files and documentation revised in this audit. [The current verifier](../../scripts/verify_fall_release.py) reads historical bytes at the recorded Git commit and checks the compact publication results separately. The [archive source index](source_archive_index.json) verifies whole archives and the [artifact register](../../docs/ARTIFACTS.md) describes the choice of authorized inputs. Original run manifests can list omitted members.
 
-The MOSS-assisted comparison's provenance and limits are in [`02_discovery/README.md`](02_discovery/README.md). MusicGen and CLAP checkpoints are externally licensed assets and are not redistributed. The Kazakh archive is metadata-only here; its source-level CC BY-NC 4.0 label is not item-level permission to download or redistribute recordings. See the [attribution and licensing notes](../../README.md#attribution-and-licensing).
-
-The `FILE_MANIFEST.csv` links each copied file to its exact source and hash; archived ZIP manifests refer to full original archives, not this extracted subset. Do not interpret omissions as missing original evidence.
+Research outputs described here exclude source audio, weights, activation caches, raw listening notes and keys, reserve identities, unpublished drafts and internal academic records. The public reproduction paths preserve numerical methods and isolate authorized evidence from the Git checkout's tracked files. [Publication coverage and gaps](../../docs/PUBLICATION_AUDIT.md)

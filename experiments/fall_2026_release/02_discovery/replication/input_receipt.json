@@ -1,0 +1,30 @@
+{
+  "input_sha256": {
+    "comparison_full.json": "f67d0b1343552e3d7bcf7edaeaa5d0f11c35ae493c19b53e2d9f36a4bb8322aa",
+    "discovery_acoustic_sources.json": "d9d9c51da0903b2c3169bf072844705d27953d110d1d08247a5fd0af3dc71a68",
+    "discovery_acoustics.csv": "ac416c0ec8591e5c03f436a974285c1d971feec63afb72a05aedf21e993f9efd",
+    "discovery_audio_pool.csv": "c81b8b32bb13e0bd98f9112eb9ccec731d728ba612dee8e796273fdf116e59ad",
+    "feature_evidence.json": "f3e369ad72c43300eed43c60e7f739eb9343e7ea4b37c3053f3330d477855c10",
+    "human_moss_clip_join.json": "740698145796b93a6e4b57f15803578ad03b5c18e28c3bbfcf287f450d036c21",
+    "human_original_evidence.json": "ef458f014970e3fa7c46b9a845f0b4fcbbf9de140b2f3be47ab577bce8dc93ff",
+    "listening_window_preactivation_bounds.csv": "7de707cfc4e1676f99e7548f5f079ee70b71bab5bf022185f76854b42f5a5084",
+    "master_features_794.csv": "b4495ea904605bfd0f122ebc503cc5aee76c7ccbf9089f342611ae74aabc27d6",
+    "random_feature_freeze.json": "9a8e9f71d65bfc74dce6d14ef2b861861f6ffab18bbadfed029bb15c4c90fd23",
+    "research_shortlist_24.csv": "eba6bf1da733badf8d45895a2023825c3d873cae726b619ed288e54e7f832731"
+  },
+  "original_source_sha256": {
+    "analysis.py": "e27eab69e586729cfa7becc7f0cf3b6897d6b2f2710066e49d569a6ae66dd44a",
+    "shared.py": "c079cfba259166ef2c692a778eeda1fd197c4a69c1fc116de8e496ecc45aa2db",
+    "acoustic_null.py": "2741f3fdc68b5cfe84a30a9ef8c833ed1b3619aaa0d5b66885d96934843d1093",
+    "activation_gaps.py": "fced227bc5f3195ca60fff43fcad8f40e7219909e8b8efe170dce13169e2bd54",
+    "permutation.py": "1ff4912627d44949255431e296f5030a761c2c2503b5b262633accd29f653180",
+    "figures.py": "7c2ba81acdf1edf35b5587bbc2e87c37416becb446136909d7b24d9e3deae59c",
+    "hypotheses.py": "6f6f8c798a08dd8850a3f77580594c768893f712bbd41ffb0f17c341bcaf0e4c"
+  },
+  "reference_runtime": {
+    "python": "3.14.7",
+    "numpy": "2.5.4",
+    "matplotlib": "3.11.2",
+    "ffmpeg": "8.0"
+  }
+}

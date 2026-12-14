@@ -6,7 +6,7 @@ Training replay requires the original complete deployment package, its pinned ru
 
 ## Compute transition
 
-Local production training encountered storage and memory pressure on the Mac. Compute moved to Kaggle CUDA while Azure retained the activation corpus and durable checkpoint generations. The exact day of the local failure is unresolved in the retrospective [research log](https://app.notion.com/p/406623f498498136bdc6c34f70078237). The transition preserved the intended corpus and frozen scientific recipe. Recovery retains model, optimizer, sampler/buffer and random-number state. The final RNG guard isolates storage operations from training randomness.
+Local production training encountered storage and memory pressure on the Mac. Compute moved to Kaggle CUDA while Azure retained the activation corpus and durable checkpoint generations. The exact day of the local failure is unresolved in the retrospective run records. The transition preserved the intended corpus and frozen scientific recipe. Recovery retains model, optimizer, sampler/buffer and random-number state. The final RNG guard isolates storage operations from training randomness.
 
 ## Executed condition
 

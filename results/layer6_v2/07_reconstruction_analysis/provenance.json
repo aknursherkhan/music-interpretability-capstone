@@ -31,7 +31,7 @@
     "track_metadata.csv": "a60dc4e583926e6f2eea824c67e9676efa89af605f1cd63eaebefb63b7a82870",
     "track_residual_mean.npy": "b5df16eac63b0cfb2d1912db4f7475a8bcccda27e9374cdad7eff85e07852981"
   },
-  "input_cache_path": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache",
+  "input_cache_path": "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache",
   "matplotlib_version": "3.8.4",
   "notes": [
     "Cache arrays opened with mmap_mode='r'; no model or SAE was rerun.",

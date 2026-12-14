@@ -1,0 +1,4 @@
+Source: OpenMOSS/MOSS-Music
+Revision: fb6f00169c3b6d469c8c22720df949e047aad1e5
+https://github.com/OpenMOSS/MOSS-Music/tree/fb6f00169c3b6d469c8c22720df949e047aad1e5
+The six src/*.py files are unmodified and SHA256-verified against the user's successful pilot run. README.md and pyproject.toml retained for upstream attribution/context. Source executes through explicit local custom classes, as in the original successful pilot.

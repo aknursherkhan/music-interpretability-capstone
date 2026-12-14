@@ -6,9 +6,7 @@ import torch
 from extraction_core import load_model, encode, hidden, sync
 
 ROOT = Path(__file__).resolve().parent
-OLD = Path(
-    "/Users/aknurserhan/Documents/Capstone/musicdiscovery/outputs/hf_sae_pilot/20260923_core"
-)
+OLD = (Path(__file__).resolve().parents[2] / "outputs/hf_sae_pilot/20260923_core")
 model = load_model()
 track = json.loads((OLD / "tracks.json").read_text())[0]["track_id"]
 y, sr = sf.read(OLD / "clips" / f"{track}.wav", dtype="float32")

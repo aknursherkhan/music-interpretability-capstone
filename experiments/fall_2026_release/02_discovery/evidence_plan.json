@@ -1,0 +1,26 @@
+{
+  "note": "The marker examines only a component of the existing candidate. A null marker denotes no suitable common literal term for the primary structural claim.",
+  "features": {
+    "A": {"primary": "reverb", "secondary": []},
+    "B": {"primary": "vocals", "secondary": ["lo_fi"]},
+    "C": {"primary": "distortion", "secondary": ["guitar", "reverb", "brightness"], "archived_caption_candidate": "G2"},
+    "D": {"primary": "brightness", "secondary": ["distortion", "guitar", "noise"]},
+    "E": {"primary": "noise", "secondary": ["distortion", "lo_fi"]},
+    "F": {"primary": "vocals", "secondary": ["percussion", "pulse"]},
+    "G": {"primary": "noise", "secondary": ["synth"]},
+    "H": {"primary": "noise", "secondary": ["brightness"]},
+    "I": {"primary": null, "secondary": []},
+    "J": {"primary": "synth", "secondary": ["pulse", "brightness", "bass", "120_bpm"], "archived_caption_candidate": "S4"},
+    "K": {"primary": "percussion", "secondary": []},
+    "L": {"primary": "percussion", "secondary": ["brightness"]},
+    "O": {"primary": "vocals", "secondary": ["reverb"]},
+    "P": {"primary": "reverb", "secondary": ["synth"]},
+    "Q": {"primary": null, "secondary": ["vocals", "pulse"]},
+    "R": {"primary": "synth", "secondary": ["reverb", "distortion"]},
+    "S": {"primary": null, "secondary": ["noise", "vocals", "lo_fi"]},
+    "T": {"primary": "reverb", "secondary": []},
+    "U": {"primary": "reverb", "secondary": []},
+    "W": {"primary": "guitar", "secondary": ["brightness", "reverb"]},
+    "X": {"primary": "reverb", "secondary": ["noise"]}
+  }
+}

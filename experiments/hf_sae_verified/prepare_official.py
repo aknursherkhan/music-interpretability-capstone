@@ -59,9 +59,7 @@ if not (ROOT / "tracks.csv").exists():
 tracks = pd.read_csv(ROOT / "tracks.csv", header=[0, 1], index_col=0, low_memory=False)
 small = tracks[tracks[("set", "subset")] == "small"]
 old = json.loads(
-    Path(
-        "/Users/aknurserhan/Documents/Capstone/musicdiscovery/outputs/hf_sae_pilot/20260923_core/tracks.json"
-    ).read_text()
+    (Path(__file__).resolve().parents[2] / "outputs/hf_sae_pilot/20260923_core" / "tracks.json").read_text()
 )
 old_tracks = {int(r["track_id"]) for r in old}
 rng = np.random.default_rng(20260923)

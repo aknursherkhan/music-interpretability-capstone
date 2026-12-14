@@ -1,6 +1,6 @@
 {
   "analysis_timestamp_utc": "2026-10-23T16:00:15+00:00",
-  "input_cache_path": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache",
+  "input_cache_path": "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache",
   "step1_verification_reference": "outputs/layer6_v2/01_cache_validation/verification.json",
   "step2_reference": "outputs/layer6_v2/02_temporal_analysis/README.md",
   "step1_manifest_sha256_reference": "b8f9bbab16a4238251b1c3365fe916504c6cf3d0554850a27d34ab9e2f3b12a1",

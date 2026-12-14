@@ -1,0 +1,40 @@
+{
+  "features": 21,
+  "clip_slots": 168,
+  "evidence_agreement": {
+    "unresolved": 19,
+    "shared_high_direction": 1,
+    "discordant_with_high_hypothesis": 1
+  },
+  "provisional_status": {
+    "unresolved": 11,
+    "structural association with content unresolved": 5,
+    "coactivation with individual interpretation unresolved": 4,
+    "mixed component evidence": 1
+  },
+  "recurrent_original_level_imbalance": [
+    "A",
+    "B",
+    "C",
+    "G",
+    "I",
+    "S",
+    "X"
+  ],
+  "layer_validation_survival_ranges": {
+    "6": [
+      0.03493731255552364,
+      0.7118387885672441
+    ],
+    "22": [
+      0.025560086600855313,
+      0.5665771299169596
+    ]
+  },
+  "low_preactivation_classes": {
+    "track_positive_max_below_window_cutoffs": 9,
+    "post_topk_only": 30,
+    "window_sign_and_suppression_unresolved": 44,
+    "certified_nonpositive": 1
+  }
+}

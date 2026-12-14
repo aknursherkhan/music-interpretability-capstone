@@ -5,9 +5,7 @@ from pathlib import Path
 import numpy as np, pandas as pd, torch
 
 ROOT = Path(__file__).resolve().parent
-OLD = Path(
-    "/Users/aknurserhan/Documents/Capstone/musicdiscovery/outputs/hf_sae_pilot/20260923_core"
-)
+OLD = (Path(__file__).resolve().parents[2] / "outputs/hf_sae_pilot/20260923_core")
 from sae import TopKSAE
 
 torch.set_num_threads(4)

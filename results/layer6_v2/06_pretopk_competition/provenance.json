@@ -1,12 +1,12 @@
 {
   "timestamp_utc": "2026-10-25T13:19:28.020723+00:00",
-  "input_cache_path": "/Users/aknurserhan/Documents/Capstone/data/validation-cache/l6-4x-k32-definitive-validation-cache",
+  "input_cache_path": "$CAPSTONE_ARTIFACTS/data/validation-cache/l6-4x-k32-definitive-validation-cache",
   "references_to_steps_1_5": [
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/01_cache_validation",
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/02_temporal_analysis",
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/03_track_genre_analysis",
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/04_artist_aware_genre_analysis",
-    "/Users/aknurserhan/Documents/Capstone/outputs/layer6_v2/05_feature_coactivation"
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/01_cache_validation",
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/02_temporal_analysis",
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/03_track_genre_analysis",
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/04_artist_aware_genre_analysis",
+    "$CAPSTONE_ARTIFACTS/outputs/layer6_v2/05_feature_coactivation"
   ],
   "python_version": "3.14.7",
   "numpy_version": "2.5.4",

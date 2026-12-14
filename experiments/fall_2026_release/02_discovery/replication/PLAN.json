@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-11",
+  "status": "Rules frozen before computing the new statistics. This is retrospective.",
+  "activation": {
+    "source": "Existing 80 discovery pairs. One gap is (high count - low count)/250, reported in percentage points.",
+    "feature_statistic": "Mean of the two gap values. Compare randomized control to its frozen matched purposive feature.",
+    "summary": "Median and interquartile range across pair slots, feature means and matched differences. Keep W and X separate."
+  },
+  "acoustic": {
+    "seed": 20261212,
+    "replicates_per_template": 512,
+    "max_attempts_per_feature_draw": 2048,
+    "workers": 6,
+    "source": "Resident tracks listed in the December 10 discovery_audio_pool.csv. Select independently of feature activation. Pool membership and the frozen timing templates reflect past discovery.",
+    "templates": "Copy each observed pair's genre and both exact start times, in its existing slot order. Keep the 5-second duration, same temporal band (start positions <100, 100–1100 inclusive, >1100) and <=0.5-second start difference. Choose four different artists across each feature's two pairs. Sample uniformly by eligible track within each slot, rejecting the entire tuple when artists repeat.",
+    "orientation": "Reference pseudo-high and pseudo-low inherit the template start-time slots. No activation data for sampled tracks is read or scored. Reuse across feature templates and replicates is allowed and counted.",
+    "audio": "Use the existing measurements() and decode_discovery() implementations. Try batching full-track decodes and slicing in memory only if every one of the 160 previously measured slot values is reproduced at abs/relative tolerance 1e-10 against the same source hash. Otherwise use the existing exact FFmpeg clip path for all null windows. Cache measured descriptors in this run only.",
+    "failures": "Use resident sources and the existing audio QC. Report invalid windows and source decode failures by reason. A feature draw with an empty slot or exhausted attempts is missing with no constraint relaxation. Group replicate statistics require all templates in that group.",
+    "summary": "Use the retrospective magnitude and strict same-sign definitions. Report per-feature, group and matched group-difference distributions. Use median, 2.5th and 97.5th percentiles and empirical fraction of draws at or below observed, as descriptive comparisons only.",
+    "sensitivity": "Repeat summaries on the same draws after omitting the five purposive temporal-route features and their matched controls. Also summarize templates whose two pairs have only interior starts. W/X appear separately as historical references."
+  },
+  "permutation": {
+    "seed": 20261213,
+    "monte_carlo_draws": 50000,
+    "exact_max_components": 14,
+    "source": "All 84 original listening pairs in the saved clip-level join. Apply the frozen retrospective literal markers and agreement rubric. The same swap applies jointly to human and MOSS within a pair, and all markers on that pair. Keep each clip's missing/parse status with its observations.",
+    "views": ["all_four_pairs", "main_three_pairs"],
+    "modes": [
+      "naive independent pair swaps",
+      "connected components of pairs sharing a waveform or source track",
+      "connected components of pairs sharing a waveform, source track or artist",
+      "nonreused sensitivity keeping the first available main pairs ordered by pair number and feature code, greedily disallowing reused waveforms, tracks or artists"
+    ],
+    "scope": "Primary outcomes count all 21 features, with missing primary markers unresolved. Secondary outcomes count each frozen feature-marker component separately. Keep primary and secondary distributions separate. Retain both reversed-high agreement and cross-source disagreement as details of the rubric's conflicting outcome.",
+    "interpretation": "Descriptive reference distributions only. Retrospective marker choice, uncertain reveal timing, nonrandom historical selection and correlated assets preclude confirmatory inference."
+  }
+}

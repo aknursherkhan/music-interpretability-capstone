@@ -1,2 +1,5 @@
 # Preserve original CSV bytes for comparison with historical artifact hashes.
 results/layer6_v2/**/*.csv -text whitespace=cr-at-eol
+results/layer22/competition/*.csv -text whitespace=cr-at-eol
+experiments/fall_2026_release/01_representation/prevalence_window_summary.csv -text whitespace=cr-at-eol
+results/layer22/validation_analysis/*.csv -text whitespace=cr-at-eol

@@ -1,0 +1,4 @@
+32000 Hz, 8 s | peak 50.0 Hz | centroid 240.0 Hz | <60 Hz 80.0% | <500 Hz 80.0% | AC power 2.50 | DC power 2.25 | rectangular, Hann and Welch pass
+44100 Hz, 5 s | peak 50.0 Hz | centroid 240.0 Hz | <60 Hz 80.0% | <500 Hz 80.0% | AC power 2.50 | DC power 2.25 | rectangular, Hann and Welch pass
+Strict 60/500 Hz edges, even-length Nyquist, and odd-length highest bin pass.
+640-sample folding retains a phase-locked 50 Hz tone and cancels the 52.125 Hz control.

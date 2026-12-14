@@ -872,7 +872,7 @@
     "modified_for_publication": false
   },
   {
-    "source": "/Users/aknurserhan/MusicCapstone/activation-production-v2/state.json",
+    "source": "$PRODUCTION_ARTIFACTS/activation-production-v2/state.json",
     "path": "results/production_extraction/state.json",
     "source_sha256": "192d52f07e933a2573e39744c3df6a03e9afd9bfa19c8789d9ceef0e1cb5cd09",
     "bytes": 337,
